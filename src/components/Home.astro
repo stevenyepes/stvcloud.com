@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
+import Sigil from './Sigil.astro';
+import { languages, homePath, useTranslations, type Lang, type UiKey } from '../i18n/ui';
 import { profile, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
-import { featured, privateProjects, githubUser, youtubeChannelId } from '../data/projects';
+import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
 import { fetchVideos } from '../lib/youtube';
 
@@ -11,164 +12,278 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
+const langs = Object.keys(languages) as Lang[];
 
-const [repos, videos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId)]);
+const [repos, allVideos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId, 4)]);
+const videos = allVideos;
 const byName = new Map(repos.map((r) => [r.name, r]));
-const projects = featured.map((f) => {
-  const r = byName.get(f.repo);
-  return {
-    name: f.repo,
-    description: f.description[lang],
-    url: r?.html_url ?? `https://github.com/${githubUser}/${f.repo}`,
-    language: r?.language ?? null,
-    stars: r?.stargazers_count ?? 0,
-    pushed: r?.pushed_at ?? null,
-  };
-});
+const ghUrl = (repo: string) => byName.get(repo)?.html_url ?? `https://github.com/${githubUser}/${repo}`;
 
 const locale = lang === 'es' ? 'es-CO' : 'en-US';
+const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style: 'long' });
+function ago(iso?: string) {
+  if (!iso) return '';
+  const days = Math.round((Date.parse(iso) - Date.now()) / 86_400_000);
+  if (days > -7) return rtf.format(days, 'day');
+  if (days > -60) return rtf.format(Math.round(days / 7), 'week');
+  if (days > -365) return rtf.format(Math.round(days / 30), 'month');
+  return rtf.format(Math.round(days / 365), 'year');
+}
 const fmtMonth = (ym: string) =>
-  new Date(`${ym}-01T12:00:00Z`).toLocaleDateString(locale, { month: 'short', year: 'numeric' });
+  new Date(`${ym}-01T12:00:00Z`).toLocaleDateString(locale, { month: 'short', year: 'numeric' }).replace('.', '');
 const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+
+const projects = pantheon.map((p) => {
+  const r = p.repo ? byName.get(p.repo) : undefined;
+  return { ...p, url: p.repo ? ghUrl(p.repo) : null, stars: r?.stargazers_count ?? 0, updated: ago(r?.pushed_at) };
+});
+const building = pantheon.filter((p) => p.status !== 'private').map((p) => p.name.toLowerCase());
+
+// The thread: jobs and studies on one line, newest first; the oldest is the start.
+const thread = [
+  ...experience.map((j) => ({
+    kind: 'job' as const,
+    start: j.start,
+    end: j.end,
+    title: j.role[lang],
+    org: j.company,
+    text: j.bullets.map((b) => b[lang]).join(' '),
+  })),
+  ...education.map((e) => ({
+    kind: 'study' as const,
+    start: e.start,
+    end: e.end,
+    title: e.title[lang],
+    org: e.school,
+    text: '',
+  })),
+].sort((a, b) => b.start.localeCompare(a.start));
+
+const [taglineHead, taglineEm, taglineTail] = profile.tagline[lang].split('*');
+const [contactLine1, contactLine2] = t('contact.title').split('\n');
 ---
 
 <Base lang={lang}>
   <header class="topbar no-print">
-    <nav>
-      <a href="#about">{t('nav.about')}</a>
-      <a href="#experience">{t('nav.experience')}</a>
-      <a href="#projects">{t('nav.projects')}</a>
-      <a href="#channel">{t('nav.channel')}</a>
-      <a href="#contact">{t('nav.contact')}</a>
-    </nav>
-    <a class="lang" href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}>
-      {otherLang.toUpperCase()}
-    </a>
-  </header>
-
-  <main>
-    <section class="hero" id="about">
-      <p class="eyebrow">{profile.location}</p>
-      <h1>{profile.name}</h1>
-      <p class="headline">{profile.headline[lang]}</p>
-      <p class="summary">{profile.summary[lang]}</p>
-      <div class="actions no-print">
-        <button type="button" class="btn primary" id="print">{t('cta.pdf')}</button>
-        <a class="btn" href={profile.links.github}>GitHub</a>
-        <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
-        <a class="btn" href={profile.links.youtube}>YouTube</a>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2>{t('experience.title')}</h2>
-      <ol class="timeline">
-        {experience.map((job) => (
-          <li>
-            <div class="when">
-              {fmtMonth(job.start)} — {job.end ? fmtMonth(job.end) : t('experience.present')}
-            </div>
-            <div>
-              <h3>{job.role[lang]} <span class="at">· {job.company}</span></h3>
-              <ul>{job.bullets.map((b) => <li>{b[lang]}</li>)}</ul>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <section class="two-col">
-      <div>
-        <h2>{t('skills.title')}</h2>
-        {skills.map((s) => (
-          <div class="skill-group">
-            <h3>{s.group[lang]}</h3>
-            <ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-      <div>
-        <h2>{t('education.title')}</h2>
-        {education.map((e) => (
-          <div class="edu">
-            <h3>{e.title[lang]}</h3>
-            <p class="muted">{e.school} · {e.year}</p>
-          </div>
-        ))}
-        <h2 class="sub">{t('certs.title')}</h2>
-        <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
-        <h2 class="sub">{t('langs.title')}</h2>
-        <ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
-      </div>
-    </section>
-
-    <section id="projects">
-      <h2>{t('projects.title')}</h2>
-      <div class="grid">
-        {projects.map((p) => (
-          <a class="card" href={p.url}>
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            <p class="meta">
-              {p.language && <span class="lang-dot">{p.language}</span>}
-              {p.stars > 0 && <span>★ {p.stars}</span>}
-              {p.pushed && <span>{t('projects.updated')} {fmtDate(p.pushed)}</span>}
-            </p>
+    <div class="wrap topbar-inner">
+      <a class="brand" href={homePath(lang)}>
+        <span class="mark">STV</span>
+        <span class="mono">stvcloud</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#panteon">{t('nav.projects')}</a>
+        <a href="#trayectoria">{t('nav.path')}</a>
+        <a href="#canal">{t('nav.channel')}</a>
+        <a href="#contacto">{t('nav.contact')}</a>
+      </nav>
+      <span class="chip chip-emerald"><span class="dot"></span>{t('status.open')}</span>
+      <div class="segment" role="group" aria-label={t('nav.lang')}>
+        {langs.map((l) => (
+          <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+            {l.toUpperCase()}
           </a>
         ))}
       </div>
-      <p class="no-print"><a href={`https://github.com/${githubUser}?tab=repositories`}>{t('projects.more')} →</a></p>
+    </div>
+  </header>
 
-      {privateProjects.length > 0 && (
-        <>
-          <h3 class="sub">{t('private.title')}</h3>
-          <p class="muted">{t('private.note')}</p>
-          <div class="grid">
-            {privateProjects.map((p) => (
-              <div class="card static">
-                <h3>{p.name}</h3>
-                <p>{p.description[lang]}</p>
-                <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow mono muted">{t('hero.location')}</p>
+        <h1>{profile.name.split(' ').slice(0, 1)}<br />{profile.name.split(' ').slice(1).join(' ')}</h1>
+        <p class="tagline">{taglineHead}<span class="accent">{taglineEm}</span>{taglineTail}</p>
+        <p class="print-only summary">{profile.summary[lang]}</p>
+        <p class="print-contact mono">
+          <span>stvcloud.com</span>
+          <span>{profile.links.linkedin.replace('https://www.', '')}</span>
+          <span>{profile.links.github.replace('https://', '')}</span>
+          <span>{profile.links.youtube.replace('https://www.', '')}</span>
+        </p>
+        <div class="actions no-print">
+          <button type="button" class="btn btn-primary" id="print">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+            {t('cta.pdf')}
+          </button>
+          <a class="btn" href={profile.links.github}>GitHub</a>
+          <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
+          <a class="btn" href={profile.links.youtube}>YouTube</a>
+        </div>
+      </div>
+
+      <div class="panel whoami no-print">
+        <div class="titlebar">
+          <span></span><span></span><span></span>
+          <span class="mono muted">stv@cloud: whoami</span>
+        </div>
+        <dl class="mono">
+          <div><dt>{t('whoami.role')}</dt><dd>{profile.whoami.role}</dd></div>
+          <div><dt>{t('whoami.experience')}</dt><dd>{profile.whoami.experience[lang]}</dd></div>
+          <div><dt>{t('whoami.stack')}</dt><dd>{profile.whoami.stack}</dd></div>
+          <div><dt>{t('whoami.building')}</dt><dd class="accent">{building.join(', ')}</dd></div>
+        </dl>
+        <ul class="runs mono">
+          {projects.filter((p) => p.url).map((p) => (
+            <li>
+              <span class={`tone-${p.tone}`}>●</span>
+              <a href={p.url!}>{p.repo}</a>
+              <span class="muted">{p.updated}</span>
+              <span class={`chip ${p.status === 'active' ? 'chip-cyan' : 'chip-amber'}`}>{t(`status.${p.status}` as UiKey)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
-    <section id="channel" class="no-print">
-      <h2>{t('channel.title')}</h2>
+    <section id="panteon">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono accent">{t('pantheon.eyebrow')}</p>
+          <h2>{t('pantheon.title')}</h2>
+          <p class="lede muted">{t('pantheon.lede')}</p>
+        </div>
+        <a class="mono small no-print" href={profile.links.github}>github.com/{githubUser} →</a>
+      </div>
+
+      <div class="pantheon">
+        {projects.map((p) => {
+          const Tag = p.url ? 'a' : 'div';
+          return (
+            <Tag class:list={['panel', 'god', { private: !p.url }]} href={p.url ?? undefined}>
+              <div class="god-head">
+                <span class={`sigil tone-${p.tone}`}><Sigil name={p.sigil} /></span>
+                <div class="god-name">
+                  <h3>{p.name}</h3>
+                  <p class="mono small muted">{p.myth[lang]}</p>
+                </div>
+                <span class={`chip ${p.status === 'active' ? 'chip-cyan' : p.status === 'prerelease' ? 'chip-amber' : 'chip-slate'}`}>
+                  {t(`status.${p.status}` as UiKey)}
+                </span>
+              </div>
+              <p class="god-desc">{p.description[lang]}</p>
+              <div class="god-foot">
+                {p.stack.map((s) => <span class="tag mono">{s}</span>)}
+                <span class="mono small muted push">
+                  {p.url ? [p.stars > 0 ? `★ ${p.stars}` : '', p.updated].filter(Boolean).join(' · ') : t('pantheon.privateRepo')}
+                </span>
+              </div>
+            </Tag>
+          );
+        })}
+      </div>
+
+      <div class="others">
+        {others.map((o) => (
+          <a href={ghUrl(o.repo)}>
+            <span class="mono other-name">{o.repo}</span>
+            <span class="muted other-desc">{o.description[lang]}</span>
+            <span class="mono small muted">{o.tech}{byName.get(o.repo)?.stargazers_count ? ` · ★ ${byName.get(o.repo)!.stargazers_count}` : ''}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="trayectoria" class="path">
+      <div class="path-main">
+        <p class="eyebrow mono accent">{t('path.eyebrow')}</p>
+        <h2>{t('path.title')}</h2>
+        <ol class="thread">
+          {thread.map((s, i) => {
+            const first = i === 0;
+            const last = i === thread.length - 1;
+            return (
+              <li class:list={[{ current: first && !s.end, origin: last }]}>
+                <div class="rail" aria-hidden="true">
+                  {last ? (
+                    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2 16 15H2Z" /></svg>
+                  ) : (
+                    <span class="node"></span>
+                  )}
+                  {!last && <span class="line"></span>}
+                </div>
+                <div class="step">
+                  <p class="mono small muted">
+                    {fmtMonth(s.start)} — {s.end ? fmtMonth(s.end) : t('path.present')}
+                    {s.kind === 'study' && ` · ${t('path.education')}`}
+                    {last && ` · ${t('path.start')}`}
+                  </p>
+                  <h3>{s.title} <span class="muted">· {s.org}</span></h3>
+                  {s.text && <p class="step-text">{s.text}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <aside class="path-side">
+        <div class="panel">
+          <h3>{t('stack.title')}</h3>
+          {skills.map((g) => (
+            <div class="stack-group">
+              <p class="mono small muted">{g.group[lang].toLowerCase()}</p>
+              <p>{g.items.join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+        <div class="panel">
+          <h3>{t('certs.title')}</h3>
+          <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div class="panel">
+          <h3>{t('langs.title')}</h3>
+          <ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="canal" class="no-print">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono accent">{t('channel.eyebrow')}</p>
+          <h2>{t('channel.title')}</h2>
+          <p class="lede muted">{t('channel.lede')}</p>
+        </div>
+        <a class="btn btn-primary" href={profile.links.youtube}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7Z" /></svg>
+          {t('channel.subscribe')}
+        </a>
+      </div>
       {videos.length > 0 ? (
-        <div class="grid videos">
+        <div class="videos">
           {videos.map((v) => (
             <a class="video" href={v.url}>
               <img src={v.thumbnail} alt="" loading="lazy" width="480" height="360" />
-              <span class="vtitle">{v.title}</span>
-              <span class="muted">{fmtDate(v.published)}</span>
+              <span class="video-title">{v.title}</span>
+              <span class="mono small muted">{fmtDate(v.published)}</span>
             </a>
           ))}
         </div>
       ) : (
         <p class="muted">{t('channel.empty')}</p>
       )}
-      <p><a class="btn primary" href={profile.links.youtube}>{t('channel.subscribe')}</a></p>
     </section>
 
-    <section id="contact">
-      <h2>{t('contact.title')}</h2>
-      <ul class="contact">
+    <section id="contacto" class="contact">
+      <div>
+        <p class="eyebrow mono accent">{t('contact.eyebrow')}</p>
+        <h2 class="contact-title">{contactLine1}<br />{contactLine2}<br /><span class="accent">{t('contact.cta')}</span></h2>
+      </div>
+      <ul class="contact-links mono">
         {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
-        <li><a href={profile.links.linkedin}>linkedin.com/in/stevenyepes</a></li>
-        <li><a href={profile.links.github}>github.com/{githubUser}</a></li>
-        <li><a href={profile.links.youtube}>youtube.com/@stvcloud</a></li>
+        <li><a href={profile.links.linkedin}>{profile.links.linkedin.replace('https://www.', '')} ↗</a></li>
+        <li><a href={profile.links.github}>{profile.links.github.replace('https://', '')} ↗</a></li>
+        <li><a href={profile.links.youtube}>{profile.links.youtube.replace('https://www.', '')} ↗</a></li>
       </ul>
     </section>
   </main>
 
-  <footer class="no-print">
-    <p class="muted">© {new Date().getFullYear()} {profile.name} · stvcloud.com · {t('footer.built')}</p>
+  <footer class="footer no-print">
+    <div class="wrap footer-inner mono small muted">
+      <span>© {new Date().getFullYear()} {profile.name} · stvcloud.com</span>
+      <span>{t('footer.built')}</span>
+    </div>
   </footer>
 
   <script>

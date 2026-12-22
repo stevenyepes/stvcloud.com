@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fira-code';
 import '../styles/global.css';
 import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
 import { profile } from '../data/profile';
@@ -17,6 +20,8 @@ const canonical = new URL(homePath(lang), Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090c" />
+    <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={t('meta.description')} />
     <link rel="canonical" href={canonical} />

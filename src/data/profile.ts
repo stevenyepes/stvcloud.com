@@ -9,6 +9,16 @@ export const profile = {
     en: 'Senior Cloud Engineer & Tech Lead · AWS, Kubernetes & Serverless',
   } satisfies L10n,
   location: 'Medellín, Colombia',
+  tagline: {
+    es: 'Senior Cloud Engineer & Tech Lead. Construyo infraestructura que no se cae, y herramientas para que los agentes de IA trabajen *conmigo*, no por mí.',
+    en: 'Senior Cloud Engineer & Tech Lead. I build infrastructure that stays up, and tools that let AI agents work *with* me, not for me.',
+  } satisfies L10n,
+  /** Panel whoami del hero. */
+  whoami: {
+    role: 'Cloud Engineer · Nortal',
+    experience: { es: '10+ años · sector financiero', en: '10+ years · financial sector' } satisfies L10n,
+    stack: 'AWS · K8s · Terraform',
+  },
   summary: {
     es: 'Ingeniero cloud y líder técnico con más de una década diseñando, escalando y automatizando infraestructura cloud-native. Uno la ingeniería de software sólida con arquitecturas cloud de alta disponibilidad, con experiencia optimizando flujos de trabajo y reduciendo costos operativos en el sector financiero. Priorizo la automatización, la seguridad y el diseño limpio de sistemas, y lidero equipos alineando la infraestructura con los objetivos de negocio. Abierto a oportunidades remotas internacionales, migraciones a la nube y retos de arquitectura de plataformas.',
     en: 'Senior Cloud Engineer and Technical Lead with over a decade of experience designing, scaling and automating cloud-native infrastructure. I bridge robust software engineering and high-availability cloud architecture, with a track record of optimizing workflows and reducing operational costs in the financial sector. I prioritize automation, security and clean system design, and I lead teams by aligning infrastructure with business goals. Open to remote international opportunities, cloud migrations and platform architecture challenges.',
@@ -71,19 +81,22 @@ export const experience: Job[] = [
 export interface Study {
   title: L10n;
   school: string;
-  year: string;
+  start: string; // YYYY-MM
+  end: string; // YYYY-MM
 }
 
 export const education: Study[] = [
   {
     title: { es: 'Especialización en Inteligencia Artificial', en: 'Artificial Intelligence Specialist' },
     school: 'Corporación Universitaria Minuto de Dios',
-    year: '2023 – 2024',
+    start: '2023-03',
+    end: '2024-03',
   },
   {
     title: { es: 'Ingeniería de Sistemas', en: 'B.Eng. Systems Engineering' },
     school: 'Universidad de Antioquia',
-    year: '2011 – 2017',
+    start: '2011-01',
+    end: '2017-12',
   },
 ];
 

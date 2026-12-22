@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stvcloud",
+  "compatibility_date": "2026-12-01",
+  // Static site only: Cloudflare serves the Astro build from ./dist, no Worker code.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Cloudflare creates the DNS records and certificates for these on deploy.
+  "routes": [
+    { "pattern": "stvcloud.com", "custom_domain": true },
+    { "pattern": "www.stvcloud.com", "custom_domain": true }
+  ]
+}

@@ -3,57 +3,96 @@ import type { L10n } from '../i18n/ui';
 export const githubUser = 'stevenyepes';
 export const youtubeChannelId = 'UCyFsPT8CLcyNumHRW1NhbwQ'; // @stvcloud
 
+export type Status = 'active' | 'prerelease' | 'private';
+export type Sigil = 'graph' | 'thread' | 'river' | 'voice';
+export type Tone = 'indigo' | 'magenta' | 'emerald' | 'amber';
+
+export interface PantheonEntry {
+  name: string;
+  /** GitHub repo; omit for private projects (no link is shown). */
+  repo?: string;
+  myth: L10n;
+  description: L10n;
+  status: Status;
+  stack: string[];
+  sigil: Sigil;
+  tone: Tone;
+}
+
 /**
- * Repos de GitHub que se destacan, en este orden. Los datos (lenguaje,
- * estrellas, fecha) se traen de la API de GitHub al construir el sitio;
- * aquí solo va la descripción en ambos idiomas.
+ * "Panteón": las herramientas con nombre de mito. La fecha de último push y
+ * las estrellas se traen de la API de GitHub al construir el sitio.
  */
-export const featured: { repo: string; description: L10n }[] = [
+export const pantheon: PantheonEntry[] = [
   {
+    name: 'Demeteo',
     repo: 'demeteo',
+    myth: { es: 'Deméter, la que hace crecer la cosecha', en: 'Demeter, who makes the harvest grow' },
     description: {
-      es: 'Plano de control de escritorio para orquestar agentes de IA locales y remotos.',
-      en: 'Desktop control plane for orchestrating local and remote AI coding agents.',
+      es: 'Plano de control de escritorio para agentes de IA. Te entrevista, parte el trabajo en tickets con dependencias y lo corre por un pipeline revisable, con gates humanos antes de cada merge.',
+      en: 'A desktop control plane for AI coding agents. It interviews you, breaks the work into dependency-gated tickets and runs them through a reviewable pipeline, with human gates before anything merges.',
     },
+    status: 'active',
+    stack: ['Rust', 'Tauri', 'React'],
+    sigil: 'graph',
+    tone: 'indigo',
   },
   {
+    name: 'Teseo',
     repo: 'teseo',
+    myth: { es: 'Teseo y el hilo de Ariadna', en: 'Theseus and Ariadne’s thread' },
     description: {
-      es: 'Registra tareas y compara trabajar en una sola tarea vs. multitarea con agentes de IA.',
-      en: 'Track tasks and compare single-tasking vs multitasking with AI coding agents.',
+      es: 'Sal del laberinto de la multitarea. Un pipeline de features que se cronometra solo: hooks de los agentes registran cuándo estás enfocado, probando o esperando.',
+      en: 'Find your way out of the multitasking labyrinth. A feature pipeline that times itself: agent hooks record when you are focused, testing or waiting.',
     },
+    status: 'active',
+    stack: ['TypeScript', 'Expo', 'Supabase'],
+    sigil: 'thread',
+    tone: 'magenta',
   },
   {
+    name: 'Leteo',
     repo: 'leteo',
-    description: { es: 'TODO: describe leteo.', en: 'TODO: describe leteo.' },
+    myth: { es: 'Lete, el río del olvido', en: 'Lethe, the river of forgetting' },
+    description: {
+      es: 'Limpiador de disco para Arch Linux. Muestra exactamente qué va a borrar antes de borrar nada, y al final reporta lo borrado y el espacio que de verdad se liberó.',
+      en: 'A disk-space cleaner for Arch Linux. It shows exactly what it will delete before deleting anything, then reports what was deleted and the space actually freed.',
+    },
+    status: 'prerelease',
+    stack: ['Rust', 'Tauri', 'btrfs'],
+    sigil: 'river',
+    tone: 'emerald',
   },
+  {
+    name: 'Orfeo',
+    myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
+    description: {
+      es: 'Control por voz local para Linux. Habla en español o inglés para mover ventanas, abrir apps, dictar o preguntar por lo que hay en pantalla, con todos los modelos en tu propia GPU.',
+      en: 'Local-first voice control for Linux. Speak Spanish or English to move windows, open apps, dictate or ask about what is on screen, with every model on your own GPU.',
+    },
+    status: 'private',
+    stack: ['Python', 'Hyprland', 'STT/TTS'],
+    sigil: 'voice',
+    tone: 'amber',
+  },
+];
+
+/** Otros repos públicos, en filas compactas. */
+export const others: { repo: string; description: L10n; tech: string }[] = [
   {
     repo: 'stratos-bar',
     description: {
-      es: 'Una paleta de comandos moderna para Linux.',
-      en: 'A modern command palette for Linux.',
+      es: 'Paleta de comandos moderna para Linux, con IA local o en la nube.',
+      en: 'A modern command palette for Linux, with local or cloud AI.',
     },
+    tech: 'Vue · Tauri',
   },
   {
     repo: 'iac-terraform-youtube',
     description: {
-      es: 'Material del curso de infraestructura como código con Terraform de mi canal.',
-      en: 'Course material for the Terraform infrastructure-as-code series on my channel.',
+      es: 'Material del curso de infraestructura como código con Terraform del canal.',
+      en: 'Course material for the channel’s Terraform infrastructure-as-code series.',
     },
-  },
-];
-
-/**
- * Proyectos de tu GitLab privado: solo nombre, descripción y stack,
- * sin enlaces. No pongas nada confidencial ni de clientes.
- */
-export const privateProjects: { name: string; description: L10n; stack: string[] }[] = [
-  {
-    name: 'TODO: Homelab',
-    description: {
-      es: 'TODO: Clúster Kubernetes (Talos + Flux) gestionado con GitOps e IaC.',
-      en: 'TODO: Kubernetes cluster (Talos + Flux) managed with GitOps and IaC.',
-    },
-    stack: ['Talos', 'Flux', 'Terraform'],
+    tech: 'HCL',
   },
 ];
