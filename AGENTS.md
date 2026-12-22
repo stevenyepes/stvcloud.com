@@ -1,22 +1,25 @@
-## Development
+# stvcloud.com
 
-When starting the dev server, use background mode:
+Steven Yepes's public resume and portfolio. Astro, Spanish at `/`, English at `/en/`,
+deployed to Cloudflare. Content lives in `src/data/`, UI strings in `src/i18n/ui.ts`.
 
-```
-astro dev --background
-```
+- Build: `npm run build`. Deploy: `npm run deploy`. Dev: `npx astro dev --background`.
+- Every user-facing string exists in both `es` and `en`.
+- Design follows Demeteo's tokens in `src/styles/global.css`: one indigo accent, status
+  colours only for meaning, no new hex values outside that file.
+- No resume download, PDF or print layout: removed on purpose, don't add them back.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+## Publishing is public
 
-## Documentation
+The repo is public and `src/` is served on stvcloud.com, so a push or deploy publishes.
+Before one that adds personal contact details, employer or client information beyond
+the public LinkedIn profile, anything about private GitLab projects, or something
+previously removed from the site: stop, quote each item, say where it will appear, and
+wait for an explicit yes to that question.
 
-Full documentation: https://docs.astro.build
+## Deploy gotchas
 
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- DNS is on Cloudflare; `wrangler.jsonc` claims `stvcloud.com` and `www` as custom
+  domains, which fails if those hostnames already have DNS records. `wrangler login`'s
+  token can't edit DNS: ask the owner to delete them in the dashboard.
+- CI needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
