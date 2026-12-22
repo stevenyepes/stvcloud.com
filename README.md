@@ -17,7 +17,7 @@ npm run build    # genera dist/
 | CV: resumen, experiencia, educación, skills | `src/data/profile.ts` |
 | Textos de la interfaz (ES/EN) | `src/i18n/ui.ts` |
 | Proyectos del Panteón y otros repos | `src/data/projects.ts` |
-| Diseño (tokens de Demeteo), incluido el del PDF (`@media print`) | `src/styles/global.css` |
+| Diseño (tokens de Demeteo) | `src/styles/global.css` |
 
 Los datos de los repos (lenguaje, estrellas, fecha) vienen de la API de GitHub y los videos del RSS de YouTube; ambos se leen al construir el sitio. El workflow se ejecuta en cada push a `main` y una vez al día.
 
