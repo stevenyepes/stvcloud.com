@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Sigil from './Sigil.astro';
 import { languages, homePath, useTranslations, type Lang, type UiKey } from '../i18n/ui';
-import { profile, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
+import { profile, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
 import { fetchVideos } from '../lib/youtube';
@@ -48,7 +48,10 @@ const thread = [
     end: j.end,
     title: j.role[lang],
     org: j.company,
-    text: j.bullets.map((b) => b[lang]).join(' '),
+    text: j.summary[lang],
+    bullets: j.bullets.map((b) => b[lang]),
+    client: j.client,
+    note: j.note?.[lang],
   })),
   ...education.map((e) => ({
     kind: 'study' as const,
@@ -56,7 +59,10 @@ const thread = [
     end: e.end,
     title: e.title[lang],
     org: e.school,
-    text: '',
+    text: e.summary?.[lang],
+    bullets: [] as string[],
+    client: undefined,
+    note: undefined,
   })),
 ].sort((a, b) => b.start.localeCompare(a.start));
 
@@ -72,8 +78,9 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
         <span class="mono">stvcloud</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#panteon">{t('nav.projects')}</a>
+        <a href="#impacto">{t('nav.impact')}</a>
         <a href="#trayectoria">{t('nav.path')}</a>
+        <a href="#panteon">{t('nav.projects')}</a>
         <a href="#canal">{t('nav.channel')}</a>
         <a href="#contacto">{t('nav.contact')}</a>
       </nav>
@@ -109,6 +116,7 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
         <dl class="mono">
           <div><dt>{t('whoami.role')}</dt><dd>{profile.whoami.role}</dd></div>
           <div><dt>{t('whoami.experience')}</dt><dd>{profile.whoami.experience[lang]}</dd></div>
+          <div><dt>{t('whoami.client')}</dt><dd>{profile.whoami.client}</dd></div>
           <div><dt>{t('whoami.stack')}</dt><dd>{profile.whoami.stack}</dd></div>
           <div><dt>{t('whoami.building')}</dt><dd class="accent">{building.join(', ')}</dd></div>
         </dl>
@@ -123,6 +131,83 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
           ))}
         </ul>
       </div>
+    </section>
+
+    <section id="impacto">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow mono accent">{t('impact.eyebrow')}</p>
+          <h2>{t('impact.title')}</h2>
+          <p class="lede muted">{profile.summary[lang]}</p>
+        </div>
+      </div>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <article class="panel pillar">
+            <h3>{p.title[lang]}</h3>
+            <p class="pillar-value">{p.value[lang]}</p>
+            <p class="pillar-proof">{p.proof[lang]}</p>
+            <div class="god-foot">{p.tags.map((tag) => <span class="tag mono">{tag[lang]}</span>)}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="trayectoria" class="path">
+      <div class="path-main">
+        <p class="eyebrow mono accent">{t('path.eyebrow')}</p>
+        <h2>{t('path.title')}</h2>
+        <ol class="thread">
+          {thread.map((s, i) => {
+            const first = i === 0;
+            const last = i === thread.length - 1;
+            return (
+              <li class:list={[{ current: first && !s.end, origin: last }]}>
+                <div class="rail" aria-hidden="true">
+                  {last ? (
+                    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2 16 15H2Z" /></svg>
+                  ) : (
+                    <span class="node"></span>
+                  )}
+                  {!last && <span class="line"></span>}
+                </div>
+                <div class="step">
+                  <p class="mono small muted">
+                    {fmtMonth(s.start)} — {s.end ? fmtMonth(s.end) : t('path.present')}
+                    {s.kind === 'study' && ` · ${t('path.education')}`}
+                    {last && ` · ${t('path.start')}`}
+                  </p>
+                  <h3>{s.title} <span class="muted">· {s.org}</span></h3>
+                  {s.client && <p class="step-client"><span class="tag mono">{t('path.vendor')} {s.client}</span></p>}
+                  {s.text && <p class="step-text">{s.text}</p>}
+                  {s.bullets.length > 0 && <ul class="step-list">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+                  {s.note && <p class="small muted">{s.note}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <aside class="path-side">
+        <div class="panel">
+          <h3>{t('stack.title')}</h3>
+          {skills.map((g) => (
+            <div class="stack-group">
+              <p class="mono small muted">{g.group[lang].toLowerCase()}</p>
+              <p>{g.items.map((i) => i[lang]).join(' · ')}</p>
+            </div>
+          ))}
+        </div>
+        <div class="panel">
+          <h3>{t('certs.title')}</h3>
+          <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div class="panel">
+          <h3>{t('langs.title')}</h3>
+          <ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
+        </div>
+      </aside>
     </section>
 
     <section id="panteon">
@@ -171,60 +256,6 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
           </a>
         ))}
       </div>
-    </section>
-
-    <section id="trayectoria" class="path">
-      <div class="path-main">
-        <p class="eyebrow mono accent">{t('path.eyebrow')}</p>
-        <h2>{t('path.title')}</h2>
-        <ol class="thread">
-          {thread.map((s, i) => {
-            const first = i === 0;
-            const last = i === thread.length - 1;
-            return (
-              <li class:list={[{ current: first && !s.end, origin: last }]}>
-                <div class="rail" aria-hidden="true">
-                  {last ? (
-                    <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2 16 15H2Z" /></svg>
-                  ) : (
-                    <span class="node"></span>
-                  )}
-                  {!last && <span class="line"></span>}
-                </div>
-                <div class="step">
-                  <p class="mono small muted">
-                    {fmtMonth(s.start)} — {s.end ? fmtMonth(s.end) : t('path.present')}
-                    {s.kind === 'study' && ` · ${t('path.education')}`}
-                    {last && ` · ${t('path.start')}`}
-                  </p>
-                  <h3>{s.title} <span class="muted">· {s.org}</span></h3>
-                  {s.text && <p class="step-text">{s.text}</p>}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-
-      <aside class="path-side">
-        <div class="panel">
-          <h3>{t('stack.title')}</h3>
-          {skills.map((g) => (
-            <div class="stack-group">
-              <p class="mono small muted">{g.group[lang].toLowerCase()}</p>
-              <p>{g.items.join(' · ')}</p>
-            </div>
-          ))}
-        </div>
-        <div class="panel">
-          <h3>{t('certs.title')}</h3>
-          <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
-        </div>
-        <div class="panel">
-          <h3>{t('langs.title')}</h3>
-          <ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
-        </div>
-      </aside>
     </section>
 
     <section id="canal">

@@ -4,15 +4,41 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/fira-code';
 import '../styles/global.css';
 import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
-import { profile } from '../data/profile';
+import { profile, experience, education, pillars, skills } from '../data/profile';
 
 interface Props {
   lang: Lang;
+  /** Error pages: no canonical, no structured data, not indexed. */
+  noindex?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, noindex = false } = Astro.props;
 const t = useTranslations(lang);
-const title = `${profile.name} · ${profile.headline[lang]}`;
+const title = `${profile.shortName} · ${profile.headline[lang]}`;
 const canonical = new URL(homePath(lang), Astro.site);
+const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+
+const knowsAbout = [...new Set([...pillars.map((p) => p.title[lang]), ...skills.flatMap((g) => g.items.map((i) => i[lang]))])];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('/#person', Astro.site).href,
+    name: profile.shortName,
+    alternateName: [profile.name, 'stvcloud'],
+    url: new URL('/', Astro.site).href,
+    jobTitle: 'Senior Cloud Engineer',
+    description: t('meta.description'),
+    address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressCountry: 'CO' },
+    worksFor: { '@type': 'Organization', name: experience[0].company },
+    alumniOf: education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
+    knowsLanguage: ['es', 'en'],
+    knowsAbout,
+    sameAs: Object.values(profile.links),
+  },
+};
 ---
 
 <!doctype html>
@@ -24,18 +50,27 @@ const canonical = new URL(homePath(lang), Astro.site);
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={t('meta.description')} />
-    <link rel="canonical" href={canonical} />
-    {Object.keys(languages).map((l) => (
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && Object.keys(languages).map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(homePath(l as Lang), Astro.site)} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={t('meta.description')} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="stvcloud" />
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CO'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

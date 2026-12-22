@@ -112,6 +112,14 @@ main > section:first-child { border-top: 0; }
 .runs li a { color: var(--ink); }
 .runs li .muted { margin-left: auto; font-size: 12px; }
 
+/* Impact */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.pillar { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.pillar h3 { font-size: 16px; font-weight: 600; color: var(--accent); }
+.pillar-value { font: 600 20px/1.35 var(--display); }
+.pillar-proof { color: var(--ink-2); }
+.pillar .god-foot { padding-top: 8px; }
+
 /* Pantheon */
 .pantheon { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
 .god { display: flex; flex-direction: column; gap: 14px; padding: 24px; color: var(--ink); transition: border-color 150ms; }
@@ -148,7 +156,10 @@ a.god:hover { color: var(--ink); border-color: rgb(131 142 244 / 0.45); }
 .step { flex: 1; min-width: 0; }
 .step h3 { margin: 2px 0 6px; font-size: 20px; font-weight: 600; }
 .step h3 .muted { font-weight: 400; }
+.step-client { margin-bottom: 8px; }
 .step-text { color: var(--ink-2); }
+.step-list { margin: 8px 0; padding-left: 18px; color: var(--ink-2); }
+.step-list li { display: list-item; padding: 0 0 4px; }
 
 .path-side { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .path-side .panel { padding: 22px; }

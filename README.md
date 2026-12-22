@@ -14,7 +14,7 @@ npm run build    # genera dist/
 
 | Qué | Archivo |
 |---|---|
-| CV: resumen, experiencia, educación, skills | `src/data/profile.ts` |
+| CV: resumen, áreas de impacto, experiencia, educación, skills | `src/data/profile.ts` |
 | Textos de la interfaz (ES/EN) | `src/i18n/ui.ts` |
 | Proyectos del Panteón y otros repos | `src/data/projects.ts` |
 | Diseño (tokens de Demeteo) | `src/styles/global.css` |

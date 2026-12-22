@@ -4,24 +4,27 @@ import type { L10n } from '../i18n/ui';
 
 export const profile = {
   name: 'Jhonatan Steven Yepes',
+  /** Nombre corto: el de la marca personal, para títulos y metadatos. */
+  shortName: 'Steven Yepes',
   headline: {
-    es: 'Senior Cloud Engineer & Tech Lead · AWS, Kubernetes y Serverless',
-    en: 'Senior Cloud Engineer & Tech Lead · AWS, Kubernetes & Serverless',
+    es: 'Senior Cloud Engineer · AWS, IA y seguridad',
+    en: 'Senior Cloud Engineer · AWS, AI & Security',
   } satisfies L10n,
   location: 'Medellín, Colombia',
   tagline: {
-    es: 'Senior Cloud Engineer & Tech Lead. Construyo infraestructura que no se cae, y herramientas para que los agentes de IA trabajen *conmigo*, no por mí.',
-    en: 'Senior Cloud Engineer & Tech Lead. I build infrastructure that stays up, and tools that let AI agents work *with* me, not for me.',
+    es: 'Senior Cloud Engineer & Tech Lead. Ayudo a las empresas a adoptar la nube y la IA *con seguridad y control*, de la idea a producción.',
+    en: 'Senior Cloud Engineer & Tech Lead. I help companies adopt cloud and AI *securely and under control*, from idea to production.',
   } satisfies L10n,
   /** Panel whoami del hero. */
   whoami: {
     role: 'Cloud Engineer · Nortal',
     experience: { es: '10+ años · sector financiero', en: '10+ years · financial sector' } satisfies L10n,
+    client: 'Bloomberg · vendor',
     stack: 'AWS · K8s · Terraform',
   },
   summary: {
-    es: 'Ingeniero cloud y líder técnico con más de una década diseñando, escalando y automatizando infraestructura cloud-native. Uno la ingeniería de software sólida con arquitecturas cloud de alta disponibilidad, con experiencia optimizando flujos de trabajo y reduciendo costos operativos en el sector financiero. Priorizo la automatización, la seguridad y el diseño limpio de sistemas, y lidero equipos alineando la infraestructura con los objetivos de negocio. Abierto a oportunidades remotas internacionales, migraciones a la nube y retos de arquitectura de plataformas.',
-    en: 'Senior Cloud Engineer and Technical Lead with over a decade of experience designing, scaling and automating cloud-native infrastructure. I bridge robust software engineering and high-availability cloud architecture, with a track record of optimizing workflows and reducing operational costs in the financial sector. I prioritize automation, security and clean system design, and I lead teams by aligning infrastructure with business goals. Open to remote international opportunities, cloud migrations and platform architecture challenges.',
+    es: 'Uno ingeniería de software, arquitectura cloud e inteligencia artificial. He trabajado con Bloomberg como vendor y en el sector asegurador con SURA, entornos donde la seguridad y el control pesan tanto como la velocidad. Eso es lo que aporto a un equipo:',
+    en: 'I bring together software engineering, cloud architecture and artificial intelligence. I have worked with Bloomberg as a vendor and in insurance at SURA, environments where security and control matter as much as speed. This is what I bring to a team:',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
@@ -32,35 +35,142 @@ export const profile = {
   email: '',
 };
 
+export interface Pillar {
+  title: L10n;
+  /** Qué gana la empresa. */
+  value: L10n;
+  /** Qué he hecho que lo respalda. */
+  proof: L10n;
+  tags: L10n[];
+}
+
+const same = (s: string): L10n => ({ es: s, en: s });
+
+/** Las cuatro áreas de impacto. Solo afirmaciones respaldadas por experiencia real. */
+export const pillars: Pillar[] = [
+  {
+    title: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
+    value: {
+      es: 'Equipos que integran la IA en todo el ciclo de desarrollo, no solo en el editor.',
+      en: 'Teams that use AI across the whole development lifecycle, not just in the editor.',
+    },
+    proof: {
+      es: 'Incorporo agentes desde la ideación hasta el delivery con desarrollo guiado por especificaciones (SDD). También creé Demeteo, una herramienta open source que orquesta agentes de código con aprobación humana antes de cada merge.',
+      en: 'I bring agents in from ideation to delivery using spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents with human approval before every merge.',
+    },
+    tags: [
+      { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' },
+      same('Spec-driven development'),
+      { es: 'Agentes de IA', en: 'AI agents' },
+    ],
+  },
+  {
+    title: same('Compliance'),
+    value: {
+      es: 'Reglas que se cumplen solas, sin frenar a los equipos de desarrollo.',
+      en: 'Rules that enforce themselves without slowing development teams down.',
+    },
+    proof: {
+      es: 'Convierto las políticas en código para que cada cambio de infraestructura se valide antes de llegar a producción, y defino estándares que otros equipos pueden adoptar.',
+      en: 'I turn policies into code so every infrastructure change is checked before it reaches production, and I set standards other teams can adopt.',
+    },
+    tags: [
+      { es: 'Políticas como código', en: 'Policy as code' },
+      { es: 'Guardrails en IaC', en: 'IaC guardrails' },
+      { es: 'Estándares técnicos', en: 'Engineering standards' },
+    ],
+  },
+  {
+    title: { es: 'Cloud y plataforma', en: 'Cloud & platform' },
+    value: {
+      es: 'Una nube que se sostiene: bien diseñada, automatizada y repetible.',
+      en: 'A cloud that holds up: well designed, automated and repeatable.',
+    },
+    proof: {
+      es: 'He liderado migraciones a AWS e impulsado la adopción del AWS Well-Architected Framework, con infraestructura como código, Kubernetes y serverless.',
+      en: 'I have led migrations to AWS and driven adoption of the AWS Well-Architected Framework, using infrastructure as code, Kubernetes and serverless.',
+    },
+    tags: [
+      same('AWS Well-Architected'),
+      { es: 'Migración a la nube', en: 'Cloud migration' },
+      same('Terraform'),
+      same('Kubernetes'),
+    ],
+  },
+  {
+    title: { es: 'Seguridad', en: 'Security' },
+    value: {
+      es: 'Menos riesgo desde el diseño, no como revisión de último minuto.',
+      en: 'Less risk by design, not as a last-minute review.',
+    },
+    proof: {
+      es: 'Aplico mínimo privilegio en IAM, gestión de secretos y cifrado, e integro en CI/CD el escaneo de código, dependencias e imágenes.',
+      en: 'I apply least-privilege IAM, secrets management and encryption, and build code, dependency and image scanning into CI/CD.',
+    },
+    tags: [
+      same('DevSecOps'),
+      { es: 'IAM y secretos', en: 'IAM & secrets' },
+      { es: 'Seguridad en CI/CD', en: 'CI/CD security' },
+    ],
+  },
+];
+
 export interface Job {
   role: L10n;
   company: string;
   start: string; // YYYY-MM
   end?: string; // YYYY-MM; vacío = actualidad
+  /** Cliente para el que se trabajó como vendor. */
+  client?: string;
+  summary: L10n;
   bullets: L10n[];
+  /** Aclaración breve, p. ej. un cambio de nombre de la empresa. */
+  note?: L10n;
 }
 
 export const experience: Job[] = [
   {
-    role: { es: 'Cloud Engineer', en: 'Cloud Engineer' },
-    company: 'Nortal (antes Nearsure)',
+    role: same('Cloud Engineer'),
+    company: 'Nortal',
     start: '2023-10',
+    client: 'Bloomberg',
+    summary: {
+      es: 'Llevo la IA al ciclo de desarrollo de software, de la ideación al delivery, sobre arquitecturas cloud.',
+      en: 'I bring AI into the software development lifecycle, from ideation to delivery, on top of cloud architectures.',
+    },
     bullets: [
       {
-        es: 'Nearsure fue adquirida por Nortal en julio de 2025 y adoptó la marca Nortal en diciembre de 2025.',
-        en: 'Nearsure was acquired by Nortal in July 2025 and rebranded to Nortal in December 2025.',
+        es: 'Aplico desarrollo guiado por especificaciones (SDD): primero se acuerda qué construir y luego los agentes lo implementan.',
+        en: 'I apply spec-driven development (SDD): first we agree on what to build, then agents implement it.',
+      },
+      {
+        es: 'Evalúo y pongo en práctica formas emergentes de desarrollo asistido por IA.',
+        en: 'I evaluate emerging AI-assisted development practices and put them to work.',
       },
     ],
+    note: {
+      es: 'Antes Nearsure, adquirida por Nortal en 2025.',
+      en: 'Formerly Nearsure, acquired by Nortal in 2025.',
+    },
   },
   {
-    role: { es: 'DevOps Engineer', en: 'DevOps Engineer' },
+    role: same('Senior DevOps Engineer'),
     company: 'Uruit',
     start: '2021-04',
     end: '2024-04',
+    client: 'Bloomberg',
+    summary: {
+      es: 'Optimicé la operación en AWS y ayudé a que las buenas prácticas llegaran más allá de mi equipo.',
+      en: 'I optimized AWS operations and helped good practices spread beyond my own team.',
+    },
     bullets: [
       {
-        es: 'Senior DevOps Engineer para una compañía de servicios financieros en Estados Unidos.',
-        en: 'Senior DevOps Engineer for a financial services company in the US.',
+        es: 'Contribuí a la adopción del AWS Well-Architected Framework.',
+        en: 'Contributed to the adoption of the AWS Well-Architected Framework.',
+      },
+      {
+        es: 'Establecí estándares técnicos para otros equipos.',
+        en: 'Established engineering standards for other teams.',
       },
     ],
   },
@@ -69,10 +179,18 @@ export const experience: Job[] = [
     company: 'Seguros SURA',
     start: '2017-01',
     end: '2021-04',
+    summary: {
+      es: 'La base de mi carrera: software empresarial para el sector asegurador y su paso a la nube.',
+      en: 'The foundation of my career: enterprise software for the insurance sector, and moving it to the cloud.',
+    },
     bullets: [
       {
-        es: 'Diseño e implementación de software de alta calidad para cumplir objetivos de negocio.',
-        en: 'Designed and implemented high-quality software to accomplish business goals.',
+        es: 'Lideré la migración de proyectos hacia la nube de AWS.',
+        en: 'Led projects migrating workloads to the AWS cloud.',
+      },
+      {
+        es: 'Desarrollé aplicaciones empresariales en Java y Scala con bases de datos Oracle.',
+        en: 'Built enterprise applications in Java and Scala on Oracle databases.',
       },
     ],
   },
@@ -83,14 +201,19 @@ export interface Study {
   school: string;
   start: string; // YYYY-MM
   end: string; // YYYY-MM
+  summary?: L10n;
 }
 
 export const education: Study[] = [
   {
-    title: { es: 'Especialización en Inteligencia Artificial', en: 'Artificial Intelligence Specialist' },
+    title: { es: 'Especialización en Inteligencia Artificial', en: 'Specialization in Artificial Intelligence' },
     school: 'Corporación Universitaria Minuto de Dios',
     start: '2023-03',
     end: '2024-03',
+    summary: {
+      es: 'Fortalecí mis habilidades para apoyar la transformación digital de las empresas, apalancada en la nube y la IA.',
+      en: 'Strengthened my ability to support companies through digital transformation, built on cloud and AI.',
+    },
   },
   {
     title: { es: 'Ingeniería de Sistemas', en: 'B.Eng. Systems Engineering' },
@@ -111,21 +234,53 @@ export const spokenLanguages: L10n[] = [
   { es: 'Inglés (profesional completo)', en: 'English (full professional)' },
 ];
 
-export const skills: { group: L10n; items: string[] }[] = [
+export const skills: { group: L10n; items: L10n[] }[] = [
+  {
+    group: { es: 'IA aplicada', en: 'Applied AI' },
+    items: [
+      { es: 'Agentes de IA', en: 'AI agents' },
+      same('Spec-driven development'),
+      { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' },
+    ],
+  },
+  {
+    group: { es: 'Seguridad y compliance', en: 'Security & compliance' },
+    items: [
+      { es: 'Políticas como código', en: 'Policy as code' },
+      same('IAM'),
+      { es: 'Gestión de secretos', en: 'Secrets management' },
+      same('DevSecOps'),
+    ],
+  },
   {
     group: { es: 'Cloud y arquitectura', en: 'Cloud & architecture' },
-    items: ['AWS', 'Serverless', 'Kubernetes', 'Docker', 'High availability', 'System design'],
+    items: [
+      same('AWS'),
+      same('Well-Architected'),
+      same('Serverless'),
+      same('Kubernetes'),
+      same('Docker'),
+      { es: 'Alta disponibilidad', en: 'High availability' },
+    ],
   },
   {
     group: { es: 'IaC y automatización', en: 'IaC & automation' },
-    items: ['Terraform', 'CI/CD', 'GitOps', 'FinOps'],
+    items: [same('Terraform'), same('CI/CD'), same('GitOps'), same('FinOps')],
   },
   {
     group: { es: 'Ingeniería de software', en: 'Software engineering' },
-    items: ['Python', 'Node.js', 'TypeScript', 'Rust', 'Backend architecture'],
+    items: [
+      same('Java'),
+      same('Scala'),
+      same('Oracle'),
+      same('Python'),
+      same('Node.js'),
+      same('TypeScript'),
+      same('Rust'),
+    ],
   },
   {
     group: { es: 'Liderazgo', en: 'Leadership' },
-    items: ['Tech lead', 'Mentoring', 'Agile'],
+    items: [same('Tech lead'), { es: 'Mentoría', en: 'Mentoring' }, same('Agile')],
   },
 ];
