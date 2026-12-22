@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
-import { profile, experience, education, skills } from '../data/profile';
+import { profile, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { featured, privateProjects, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
 import { fetchVideos } from '../lib/youtube';
@@ -97,6 +97,10 @@ const fmtDate = (iso: string) =>
             <p class="muted">{e.school} · {e.year}</p>
           </div>
         ))}
+        <h2 class="sub">{t('certs.title')}</h2>
+        <ul class="plain">{certifications.map((c) => <li>{c}</li>)}</ul>
+        <h2 class="sub">{t('langs.title')}</h2>
+        <ul class="plain">{spokenLanguages.map((l) => <li>{l[lang]}</li>)}</ul>
       </div>
     </section>
 

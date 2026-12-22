@@ -84,6 +84,8 @@ section:last-child { border-bottom: 0; }
 .skill-group h3, .edu h3 { font-size: 0.95rem; }
 .edu { margin-bottom: 1rem; }
 .edu p { margin: 0; }
+.plain { list-style: none; padding: 0; display: grid; gap: 0.3rem; font-size: 0.93rem; }
+h2.sub { margin-top: 2rem; font-size: 1.1rem; }
 
 .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li {

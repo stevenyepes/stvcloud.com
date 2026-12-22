@@ -1,27 +1,24 @@
 import type { L10n } from '../i18n/ui';
 
-/**
- * Datos de la hoja de vida. Todo lo marcado con TODO es texto de relleno:
- * reemplázalo con tu información real (p. ej. desde tu perfil de LinkedIn).
- */
+/** Datos de la hoja de vida, tomados del perfil de LinkedIn. */
 
 export const profile = {
   name: 'Jhonatan Steven Yepes',
   headline: {
-    es: 'Ingeniero de software · Cloud, DevOps y agentes de IA',
-    en: 'Software engineer · Cloud, DevOps and AI agents',
+    es: 'Senior Cloud Engineer & Tech Lead · AWS, Kubernetes y Serverless',
+    en: 'Senior Cloud Engineer & Tech Lead · AWS, Kubernetes & Serverless',
   } satisfies L10n,
   location: 'Medellín, Colombia',
   summary: {
-    es: 'Ingeniero de software enfocado en usar la tecnología para generar un impacto positivo. Trabajo en infraestructura cloud, automatización y herramientas para orquestar agentes de IA, y comparto lo que aprendo en mi canal. TODO: ajusta este resumen.',
-    en: 'Software engineer focused on using technology to drive positive change. I work on cloud infrastructure, automation and tools to orchestrate AI agents, and I share what I learn on my channel. TODO: adjust this summary.',
+    es: 'Ingeniero cloud y líder técnico con más de una década diseñando, escalando y automatizando infraestructura cloud-native. Uno la ingeniería de software sólida con arquitecturas cloud de alta disponibilidad, con experiencia optimizando flujos de trabajo y reduciendo costos operativos en el sector financiero. Priorizo la automatización, la seguridad y el diseño limpio de sistemas, y lidero equipos alineando la infraestructura con los objetivos de negocio. Abierto a oportunidades remotas internacionales, migraciones a la nube y retos de arquitectura de plataformas.',
+    en: 'Senior Cloud Engineer and Technical Lead with over a decade of experience designing, scaling and automating cloud-native infrastructure. I bridge robust software engineering and high-availability cloud architecture, with a track record of optimizing workflows and reducing operational costs in the financial sector. I prioritize automation, security and clean system design, and I lead teams by aligning infrastructure with business goals. Open to remote international opportunities, cloud migrations and platform architecture challenges.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
-    linkedin: 'https://www.linkedin.com/in/stevenyepes',
+    linkedin: 'https://www.linkedin.com/in/jstevenyepes',
     youtube: 'https://www.youtube.com/@stvcloud',
   },
-  /** TODO: pon un correo público si quieres que te contacten por ahí. */
+  /** Correo público de contacto; vacío = no se muestra. */
   email: '',
 };
 
@@ -33,23 +30,41 @@ export interface Job {
   bullets: L10n[];
 }
 
-// TODO: reemplaza con tu experiencia real (más reciente primero).
 export const experience: Job[] = [
   {
-    role: { es: 'TODO: Cargo actual', en: 'TODO: Current role' },
-    company: 'TODO: Empresa',
-    start: '2023-01',
+    role: { es: 'Cloud Engineer', en: 'Cloud Engineer' },
+    company: 'Nortal (antes Nearsure)',
+    start: '2023-10',
     bullets: [
-      { es: 'TODO: Logro con impacto medible.', en: 'TODO: Achievement with measurable impact.' },
-      { es: 'TODO: Tecnologías y responsabilidades.', en: 'TODO: Technologies and responsibilities.' },
+      {
+        es: 'Nearsure fue adquirida por Nortal en julio de 2025 y adoptó la marca Nortal en diciembre de 2025.',
+        en: 'Nearsure was acquired by Nortal in July 2025 and rebranded to Nortal in December 2025.',
+      },
     ],
   },
   {
-    role: { es: 'TODO: Cargo anterior', en: 'TODO: Previous role' },
-    company: 'TODO: Empresa',
-    start: '2019-01',
-    end: '2022-12',
-    bullets: [{ es: 'TODO: Logro principal.', en: 'TODO: Main achievement.' }],
+    role: { es: 'DevOps Engineer', en: 'DevOps Engineer' },
+    company: 'Uruit',
+    start: '2021-04',
+    end: '2024-04',
+    bullets: [
+      {
+        es: 'Senior DevOps Engineer para una compañía de servicios financieros en Estados Unidos.',
+        en: 'Senior DevOps Engineer for a financial services company in the US.',
+      },
+    ],
+  },
+  {
+    role: { es: 'Analista de desarrollo de tecnología', en: 'Software Developer Analyst' },
+    company: 'Seguros SURA',
+    start: '2017-01',
+    end: '2021-04',
+    bullets: [
+      {
+        es: 'Diseño e implementación de software de alta calidad para cumplir objetivos de negocio.',
+        en: 'Designed and implemented high-quality software to accomplish business goals.',
+      },
+    ],
   },
 ];
 
@@ -59,18 +74,45 @@ export interface Study {
   year: string;
 }
 
-// TODO: verifica título, institución y año.
 export const education: Study[] = [
   {
-    title: { es: 'TODO: Ingeniería de Sistemas', en: 'TODO: B.Sc. Systems Engineering' },
-    school: 'TODO: Universidad',
-    year: 'TODO',
+    title: { es: 'Especialización en Inteligencia Artificial', en: 'Artificial Intelligence Specialist' },
+    school: 'Corporación Universitaria Minuto de Dios',
+    year: '2023 – 2024',
+  },
+  {
+    title: { es: 'Ingeniería de Sistemas', en: 'B.Eng. Systems Engineering' },
+    school: 'Universidad de Antioquia',
+    year: '2011 – 2017',
   },
 ];
 
-// TODO: ajusta a tu stack real.
+export const certifications: string[] = [
+  'LFS250: Kubernetes and Cloud Native Essentials',
+  'Chatbot Building Essentials',
+  'Seminario IA – Universidad Autónoma de Chile',
+];
+
+export const spokenLanguages: L10n[] = [
+  { es: 'Español (nativo)', en: 'Spanish (native)' },
+  { es: 'Inglés (profesional completo)', en: 'English (full professional)' },
+];
+
 export const skills: { group: L10n; items: string[] }[] = [
-  { group: { es: 'Lenguajes', en: 'Languages' }, items: ['Rust', 'TypeScript', 'Java', 'Scala', 'Python', 'Go'] },
-  { group: { es: 'Cloud e infraestructura', en: 'Cloud & infrastructure' }, items: ['AWS', 'Terraform', 'Kubernetes', 'Talos', 'Flux', 'Docker'] },
-  { group: { es: 'IA', en: 'AI' }, items: ['Agentes de IA / AI agents', 'Claude Code', 'MCP'] },
+  {
+    group: { es: 'Cloud y arquitectura', en: 'Cloud & architecture' },
+    items: ['AWS', 'Serverless', 'Kubernetes', 'Docker', 'High availability', 'System design'],
+  },
+  {
+    group: { es: 'IaC y automatización', en: 'IaC & automation' },
+    items: ['Terraform', 'CI/CD', 'GitOps', 'FinOps'],
+  },
+  {
+    group: { es: 'Ingeniería de software', en: 'Software engineering' },
+    items: ['Python', 'Node.js', 'TypeScript', 'Rust', 'Backend architecture'],
+  },
+  {
+    group: { es: 'Liderazgo', en: 'Leadership' },
+    items: ['Tech lead', 'Mentoring', 'Agile'],
+  },
 ];
