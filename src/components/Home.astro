@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
+import { profile, experience, education, skills } from '../data/profile';
+import { featured, privateProjects, githubUser, youtubeChannelId } from '../data/projects';
+import { fetchRepos } from '../lib/github';
+import { fetchVideos } from '../lib/youtube';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const otherLang = (Object.keys(languages) as Lang[]).find((l) => l !== lang)!;
+
+const [repos, videos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId)]);
+const byName = new Map(repos.map((r) => [r.name, r]));
+const projects = featured.map((f) => {
+  const r = byName.get(f.repo);
+  return {
+    name: f.repo,
+    description: f.description[lang],
+    url: r?.html_url ?? `https://github.com/${githubUser}/${f.repo}`,
+    language: r?.language ?? null,
+    stars: r?.stargazers_count ?? 0,
+    pushed: r?.pushed_at ?? null,
+  };
+});
+
+const locale = lang === 'es' ? 'es-CO' : 'en-US';
+const fmtMonth = (ym: string) =>
+  new Date(`${ym}-01T12:00:00Z`).toLocaleDateString(locale, { month: 'short', year: 'numeric' });
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<Base lang={lang}>
+  <header class="topbar no-print">
+    <nav>
+      <a href="#about">{t('nav.about')}</a>
+      <a href="#experience">{t('nav.experience')}</a>
+      <a href="#projects">{t('nav.projects')}</a>
+      <a href="#channel">{t('nav.channel')}</a>
+      <a href="#contact">{t('nav.contact')}</a>
+    </nav>
+    <a class="lang" href={homePath(otherLang)} hreflang={otherLang} lang={otherLang}>
+      {otherLang.toUpperCase()}
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <p class="eyebrow">{profile.location}</p>
+      <h1>{profile.name}</h1>
+      <p class="headline">{profile.headline[lang]}</p>
+      <p class="summary">{profile.summary[lang]}</p>
+      <div class="actions no-print">
+        <button type="button" class="btn primary" id="print">{t('cta.pdf')}</button>
+        <a class="btn" href={profile.links.github}>GitHub</a>
+        <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
+        <a class="btn" href={profile.links.youtube}>YouTube</a>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>{t('experience.title')}</h2>
+      <ol class="timeline">
+        {experience.map((job) => (
+          <li>
+            <div class="when">
+              {fmtMonth(job.start)} — {job.end ? fmtMonth(job.end) : t('experience.present')}
+            </div>
+            <div>
+              <h3>{job.role[lang]} <span class="at">· {job.company}</span></h3>
+              <ul>{job.bullets.map((b) => <li>{b[lang]}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="two-col">
+      <div>
+        <h2>{t('skills.title')}</h2>
+        {skills.map((s) => (
+          <div class="skill-group">
+            <h3>{s.group[lang]}</h3>
+            <ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div>
+        <h2>{t('education.title')}</h2>
+        {education.map((e) => (
+          <div class="edu">
+            <h3>{e.title[lang]}</h3>
+            <p class="muted">{e.school} · {e.year}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>{t('projects.title')}</h2>
+      <div class="grid">
+        {projects.map((p) => (
+          <a class="card" href={p.url}>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            <p class="meta">
+              {p.language && <span class="lang-dot">{p.language}</span>}
+              {p.stars > 0 && <span>★ {p.stars}</span>}
+              {p.pushed && <span>{t('projects.updated')} {fmtDate(p.pushed)}</span>}
+            </p>
+          </a>
+        ))}
+      </div>
+      <p class="no-print"><a href={`https://github.com/${githubUser}?tab=repositories`}>{t('projects.more')} →</a></p>
+
+      {privateProjects.length > 0 && (
+        <>
+          <h3 class="sub">{t('private.title')}</h3>
+          <p class="muted">{t('private.note')}</p>
+          <div class="grid">
+            {privateProjects.map((p) => (
+              <div class="card static">
+                <h3>{p.name}</h3>
+                <p>{p.description[lang]}</p>
+                <ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+
+    <section id="channel" class="no-print">
+      <h2>{t('channel.title')}</h2>
+      {videos.length > 0 ? (
+        <div class="grid videos">
+          {videos.map((v) => (
+            <a class="video" href={v.url}>
+              <img src={v.thumbnail} alt="" loading="lazy" width="480" height="360" />
+              <span class="vtitle">{v.title}</span>
+              <span class="muted">{fmtDate(v.published)}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p class="muted">{t('channel.empty')}</p>
+      )}
+      <p><a class="btn primary" href={profile.links.youtube}>{t('channel.subscribe')}</a></p>
+    </section>
+
+    <section id="contact">
+      <h2>{t('contact.title')}</h2>
+      <ul class="contact">
+        {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+        <li><a href={profile.links.linkedin}>linkedin.com/in/stevenyepes</a></li>
+        <li><a href={profile.links.github}>github.com/{githubUser}</a></li>
+        <li><a href={profile.links.youtube}>youtube.com/@stvcloud</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <p class="muted">© {new Date().getFullYear()} {profile.name} · stvcloud.com · {t('footer.built')}</p>
+  </footer>
+
+  <script>
+    document.getElementById('print')?.addEventListener('click', () => window.print());
+  </script>
+</Base>

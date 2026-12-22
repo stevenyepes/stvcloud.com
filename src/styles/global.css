@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbfa;
+  --fg: #1c1d21;
+  --muted: #62646c;
+  --line: #e3e3e0;
+  --card: #ffffff;
+  --accent: #2563eb;
+  --accent-fg: #ffffff;
+  --radius: 10px;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111215;
+    --fg: #e8e8ea;
+    --muted: #9a9ca5;
+    --line: #2a2c32;
+    --card: #17181c;
+    --accent: #6ea0ff;
+    --accent-fg: #0b0c0f;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin-bottom: 1.25rem; }
+h3 { font-size: 1.02rem; }
+ul { margin: 0; padding-left: 1.1rem; }
+.muted { color: var(--muted); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  max-width: 960px; margin: 0 auto; padding: 0.75rem 1.5rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: 0.92rem; }
+.topbar nav a { color: var(--muted); }
+.topbar nav a:hover { color: var(--fg); text-decoration: none; }
+.lang { font: 600 0.8rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 0.2rem 0.5rem; }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+section { padding: 3rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 3.5rem; }
+section:last-child { border-bottom: 0; }
+
+.hero { padding-top: 4.5rem; }
+.eyebrow { font: 0.85rem var(--mono); color: var(--muted); margin: 0 0 0.5rem; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
+.headline { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.25rem; }
+.summary { max-width: 65ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+
+.btn {
+  display: inline-block; font: 500 0.9rem var(--font); cursor: pointer;
+  padding: 0.5rem 0.95rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+}
+.btn:hover { text-decoration: none; border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+.timeline { list-style: none; padding: 0; display: grid; gap: 1.75rem; }
+.timeline > li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
+.when { font: 0.85rem var(--mono); color: var(--muted); padding-top: 0.1rem; }
+.at { color: var(--muted); font-weight: 400; }
+@media (max-width: 640px) { .timeline > li { grid-template-columns: 1fr; gap: 0.25rem; } }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+.skill-group { margin-bottom: 1rem; }
+.skill-group h3, .edu h3 { font-size: 0.95rem; }
+.edu { margin-bottom: 1rem; }
+.edu p { margin: 0; }
+
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li {
+  font: 0.8rem var(--mono); padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.card {
+  display: flex; flex-direction: column; gap: 0.4rem;
+  padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); color: var(--fg);
+}
+.card p { margin: 0; font-size: 0.93rem; }
+a.card:hover { text-decoration: none; border-color: var(--accent); }
+.card h3 { font-family: var(--mono); font-size: 0.98rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: auto !important; padding-top: 0.4rem; font-size: 0.8rem !important; color: var(--muted); }
+.sub { margin-top: 2rem; }
+
+.video { display: flex; flex-direction: column; gap: 0.35rem; color: var(--fg); }
+.video:hover { text-decoration: none; }
+.video img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.video:hover img { border-color: var(--accent); }
+.vtitle { font-weight: 500; font-size: 0.93rem; line-height: 1.35; }
+.video .muted { font-size: 0.8rem; }
+
+.contact { list-style: none; padding: 0; display: grid; gap: 0.4rem; font-family: var(--mono); font-size: 0.95rem; }
+
+footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 3rem; font-size: 0.85rem; }
+
+/* "Descargar CV (PDF)" usa la impresión del navegador: esto es el diseño del PDF. */
+@media print {
+  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #ccc; --card: #fff; --accent: #000; }
+  @page { margin: 14mm; }
+  body { font-size: 10.5pt; }
+  .no-print { display: none !important; }
+  main { max-width: none; padding: 0; }
+  section { padding: 0.9rem 0; break-inside: avoid-page; }
+  .hero { padding-top: 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .card { padding: 0.5rem 0.7rem; break-inside: avoid; }
+  a { color: inherit; }
+}
