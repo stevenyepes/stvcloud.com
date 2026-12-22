@@ -12,19 +12,16 @@ export const profile = {
   } satisfies L10n,
   location: 'Medellín, Colombia',
   tagline: {
-    es: 'Senior Cloud Engineer & Tech Lead. Ayudo a las empresas a adoptar la nube y la IA *con seguridad y control*, de la idea a producción.',
-    en: 'Senior Cloud Engineer & Tech Lead. I help companies adopt cloud and AI *securely and under control*, from idea to production.',
+    es: 'Conecto ideas de más de dos mil años con la nube y la IA de hoy. De esos cruces salen mejores soluciones.',
+    en: 'I connect ideas more than two thousand years old with today’s cloud and AI. Better solutions come from where they cross.',
   } satisfies L10n,
-  /** Panel whoami del hero. */
-  whoami: {
-    role: 'Cloud Engineer · Nortal',
-    experience: { es: '10+ años · sector financiero', en: '10+ years · financial sector' } satisfies L10n,
-    client: 'Bloomberg · vendor',
-    stack: 'AWS · K8s · Terraform',
-  },
+  intro: {
+    es: 'Senior Cloud Engineer & Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, de la idea a producción. Abierto a trabajo remoto.',
+    en: 'Senior Cloud Engineer & Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely and under control, from idea to production. Open to remote work.',
+  } satisfies L10n,
   summary: {
-    es: 'Uno ingeniería de software, arquitectura cloud e inteligencia artificial. He trabajado con Bloomberg como vendor y en el sector asegurador con SURA, entornos donde la seguridad y el control pesan tanto como la velocidad. Eso es lo que aporto a un equipo:',
-    en: 'I bring together software engineering, cloud architecture and artificial intelligence. I have worked with Bloomberg as a vendor and in insurance at SURA, environments where security and control matter as much as speed. This is what I bring to a team:',
+    es: 'He trabajado con Bloomberg como vendor y en el sector asegurador con SURA, donde la seguridad y el control pesan tanto como la velocidad. Junto a cada práctica, como en los márgenes de los manuscritos antiguos, está la idea que hay detrás.',
+    en: 'I have worked with Bloomberg as a vendor and in insurance at SURA, where security and control matter as much as speed. Beside each practice, as in the margins of ancient manuscripts, is the idea behind it.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
@@ -41,7 +38,8 @@ export interface Pillar {
   value: L10n;
   /** Qué he hecho que lo respalda. */
   proof: L10n;
-  tags: L10n[];
+  /** Nota al margen: la idea antigua detrás de la práctica. */
+  scholion: { quote: L10n; context: L10n; source: L10n };
 }
 
 const same = (s: string): L10n => ({ es: s, en: s });
@@ -58,11 +56,11 @@ export const pillars: Pillar[] = [
       es: 'Incorporo agentes desde la ideación hasta el delivery con desarrollo guiado por especificaciones (SDD). También creé Demeteo, una herramienta open source que orquesta agentes de código con aprobación humana antes de cada merge.',
       en: 'I bring agents in from ideation to delivery using spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents with human approval before every merge.',
     },
-    tags: [
-      { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' },
-      same('Spec-driven development'),
-      { es: 'Agentes de IA', en: 'AI agents' },
-    ],
+    scholion: {
+      quote: { es: '«Das a tus discípulos apariencia de sabiduría, no la verdad.»', en: '“You offer your pupils the appearance of wisdom, not the truth of it.”' },
+      context: { es: 'El rey Thamus sobre la escritura', en: 'King Thamus on writing' },
+      source: { es: 'Platón, Fedro 275a', en: 'Plato, Phaedrus 275a' },
+    },
   },
   {
     title: same('Compliance'),
@@ -74,11 +72,11 @@ export const pillars: Pillar[] = [
       es: 'Convierto las políticas en código para que cada cambio de infraestructura se valide antes de llegar a producción, y defino estándares que otros equipos pueden adoptar.',
       en: 'I turn policies into code so every infrastructure change is checked before it reaches production, and I set standards other teams can adopt.',
     },
-    tags: [
-      { es: 'Políticas como código', en: 'Policy as code' },
-      { es: 'Guardrails en IaC', en: 'IaC guardrails' },
-      { es: 'Estándares técnicos', en: 'Engineering standards' },
-    ],
+    scholion: {
+      quote: { es: '«Si les imploro que me suelten, átenme con más cuerdas todavía.»', en: '“If I implore you to let me go, tie me with more ropes still.”' },
+      context: { es: 'Ulises a su tripulación', en: 'Odysseus to his crew' },
+      source: { es: 'Homero, Odisea XII, 163-164', en: 'Homer, Odyssey XII, 163-164' },
+    },
   },
   {
     title: { es: 'Cloud y plataforma', en: 'Cloud & platform' },
@@ -90,12 +88,11 @@ export const pillars: Pillar[] = [
       es: 'He liderado migraciones a AWS e impulsado la adopción del AWS Well-Architected Framework, con infraestructura como código, Kubernetes y serverless.',
       en: 'I have led migrations to AWS and driven adoption of the AWS Well-Architected Framework, using infrastructure as code, Kubernetes and serverless.',
     },
-    tags: [
-      same('AWS Well-Architected'),
-      { es: 'Migración a la nube', en: 'Cloud migration' },
-      same('Terraform'),
-      same('Kubernetes'),
-    ],
+    scholion: {
+      quote: { es: '«Que se tengan en cuenta la firmeza, la utilidad y la belleza.»', en: '“Let account be taken of strength, utility and beauty.”' },
+      context: { es: 'Sobre las obras públicas', en: 'On public works' },
+      source: { es: 'Vitruvio, De architectura I, 3, 2', en: 'Vitruvius, De architectura I, 3, 2' },
+    },
   },
   {
     title: { es: 'Seguridad', en: 'Security' },
@@ -107,11 +104,11 @@ export const pillars: Pillar[] = [
       es: 'Aplico mínimo privilegio en IAM, gestión de secretos y cifrado, e integro en CI/CD el escaneo de código, dependencias e imágenes.',
       en: 'I apply least-privilege IAM, secrets management and encryption, and build code, dependency and image scanning into CI/CD.',
     },
-    tags: [
-      same('DevSecOps'),
-      { es: 'IAM y secretos', en: 'IAM & secrets' },
-      { es: 'Seguridad en CI/CD', en: 'CI/CD security' },
-    ],
+    scholion: {
+      quote: { es: '«Nada en exceso.»', en: '“Nothing in excess.”' },
+      context: { es: 'Inscripción de Delfos', en: 'Inscription at Delphi' },
+      source: { es: 'Platón, Protágoras 343b', en: 'Plato, Protagoras 343b' },
+    },
   },
 ];
 

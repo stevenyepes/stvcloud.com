@@ -1,0 +1,97 @@
+---
+import { bridges } from '../data/bridges';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const pt = (p: [number, number]) => p.join(' ');
+const outline = (side: 'from' | 'to') => 'M' + bridges.map((b) => pt(b[side])).join('L');
+---
+
+{/* Works without JavaScript: the first pair and its text are rendered selected. */}
+<div class="constellation" role="group" aria-label={t('hero.constellation')}>
+  <div class="sky">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="web" d={outline('from') + outline('to')} />
+      {bridges.map((b) => <path class="web" d={`M${pt(b.from)}L50 50L${pt(b.to)}`} />)}
+      {bridges.map((b, i) => <path class="link" data-pair={i} data-on={i === 0 ? '' : undefined} d={`M${pt(b.from)}L50 50L${pt(b.to)}`} />)}
+    </svg>
+    <svg class="core" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="38" opacity=".1" /><circle cx="40" cy="40" r="22" opacity=".18" />
+      <path d="M40 14L44 36L66 40L44 44L40 66L36 44L14 40L36 36Z" />
+    </svg>
+    {(['from', 'to'] as const).map((side) =>
+      bridges.map((b, i) => (
+        <button
+          type="button"
+          class:list={['point', side]}
+          data-pair={i}
+          data-on={i === 0 ? '' : undefined}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          style={`--x: ${side === 'from' ? 100 - b.from[0] : b.to[0]}%; top: ${b[side][1]}%`}
+        >
+          <span class="orb" aria-hidden="true"></span>
+          <span>{side === 'from' ? b.ancient[lang] : b.modern[lang]}</span>
+        </button>
+      )),
+    )}
+  </div>
+  <div class="captions">
+    {bridges.map((b, i) => (
+      <div class="caption" data-pair={i} data-on={i === 0 ? '' : undefined}>
+        <h2>{b.title[lang]}</h2>
+        <p>{b.text[lang]}</p>
+        <p class="ancient">{b.source[lang]}</p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.constellation');
+  if (root) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const captions = root.querySelector('.captions')!;
+    const count = root.querySelectorAll('.caption').length;
+    let current = 0;
+    let turns = 0;
+    let timer: number | undefined;
+
+    const show = (i: number) => {
+      if (i === current) return;
+      current = i;
+      root.querySelectorAll<HTMLElement | SVGElement>('[data-pair]').forEach((el) => {
+        const on = Number(el.dataset.pair) === i;
+        el.toggleAttribute('data-on', on);
+        if (el.matches('button')) el.setAttribute('aria-pressed', String(on));
+        if (on && el.matches('.link') && !still.matches) {
+          el.animate([{ strokeDashoffset: 1600 }, { strokeDashoffset: 0 }], { duration: 1400, easing: 'ease-out' });
+        }
+      });
+    };
+    const stop = () => clearInterval(timer);
+
+    root.querySelectorAll<HTMLButtonElement>('.point').forEach((b) =>
+      b.addEventListener('click', () => {
+        stop();
+        captions.setAttribute('aria-live', 'polite');
+        show(Number(b.dataset.pair));
+      }),
+    );
+    // Tour every pair once, then rest. Any sign of interest ends it.
+    root.addEventListener('pointerenter', stop);
+    root.addEventListener('focusin', stop);
+    still.addEventListener('change', () => still.matches && stop());
+    if (!still.matches) {
+      timer = window.setInterval(() => {
+        if (document.hidden) return;
+        show((current + 1) % count);
+        if (++turns === count) stop();
+      }, 7000);
+    }
+  }
+</script>

@@ -4,7 +4,7 @@ export const githubUser = 'stevenyepes';
 export const youtubeChannelId = 'UCyFsPT8CLcyNumHRW1NhbwQ'; // @stvcloud
 
 export type Status = 'active' | 'prerelease' | 'private';
-export type Sigil = 'graph' | 'thread' | 'river' | 'voice';
+export type Figure = 'wheat' | 'labyrinth' | 'river' | 'lyre';
 export type Tone = 'indigo' | 'magenta' | 'emerald' | 'amber';
 
 export interface PantheonEntry {
@@ -15,7 +15,8 @@ export interface PantheonEntry {
   description: L10n;
   status: Status;
   stack: string[];
-  sigil: Sigil;
+  /** Dibujo del mito, ver ProjectFigure.astro. */
+  figure: Figure;
   tone: Tone;
 }
 
@@ -34,7 +35,7 @@ export const pantheon: PantheonEntry[] = [
     },
     status: 'active',
     stack: ['Rust', 'Tauri', 'React'],
-    sigil: 'graph',
+    figure: 'wheat',
     tone: 'indigo',
   },
   {
@@ -47,7 +48,7 @@ export const pantheon: PantheonEntry[] = [
     },
     status: 'active',
     stack: ['TypeScript', 'Expo', 'Supabase'],
-    sigil: 'thread',
+    figure: 'labyrinth',
     tone: 'magenta',
   },
   {
@@ -60,7 +61,7 @@ export const pantheon: PantheonEntry[] = [
     },
     status: 'prerelease',
     stack: ['Rust', 'Tauri', 'btrfs'],
-    sigil: 'river',
+    figure: 'river',
     tone: 'emerald',
   },
   {
@@ -72,7 +73,7 @@ export const pantheon: PantheonEntry[] = [
     },
     status: 'private',
     stack: ['Python', 'Hyprland', 'STT/TTS'],
-    sigil: 'voice',
+    figure: 'lyre',
     tone: 'amber',
   },
 ];
