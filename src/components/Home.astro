@@ -65,7 +65,7 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
 ---
 
 <Base lang={lang}>
-  <header class="topbar no-print">
+  <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href={homePath(lang)}>
         <span class="mark">STV</span>
@@ -94,25 +94,14 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
         <p class="eyebrow mono muted">{t('hero.location')}</p>
         <h1>{profile.name.split(' ').slice(0, 1)}<br />{profile.name.split(' ').slice(1).join(' ')}</h1>
         <p class="tagline">{taglineHead}<span class="accent">{taglineEm}</span>{taglineTail}</p>
-        <p class="print-only summary">{profile.summary[lang]}</p>
-        <p class="print-contact mono">
-          <span>stvcloud.com</span>
-          <span>{profile.links.linkedin.replace('https://www.', '')}</span>
-          <span>{profile.links.github.replace('https://', '')}</span>
-          <span>{profile.links.youtube.replace('https://www.', '')}</span>
-        </p>
-        <div class="actions no-print">
-          <button type="button" class="btn btn-primary" id="print">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
-            {t('cta.pdf')}
-          </button>
-          <a class="btn" href={profile.links.github}>GitHub</a>
+        <div class="actions">
+          <a class="btn btn-primary" href={profile.links.github}>GitHub</a>
           <a class="btn" href={profile.links.linkedin}>LinkedIn</a>
           <a class="btn" href={profile.links.youtube}>YouTube</a>
         </div>
       </div>
 
-      <div class="panel whoami no-print">
+      <div class="panel whoami">
         <div class="titlebar">
           <span></span><span></span><span></span>
           <span class="mono muted">stv@cloud: whoami</span>
@@ -143,7 +132,7 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
           <h2>{t('pantheon.title')}</h2>
           <p class="lede muted">{t('pantheon.lede')}</p>
         </div>
-        <a class="mono small no-print" href={profile.links.github}>github.com/{githubUser} →</a>
+        <a class="mono small" href={profile.links.github}>github.com/{githubUser} →</a>
       </div>
 
       <div class="pantheon">
@@ -238,7 +227,7 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
       </aside>
     </section>
 
-    <section id="canal" class="no-print">
+    <section id="canal">
       <div class="section-head">
         <div>
           <p class="eyebrow mono accent">{t('channel.eyebrow')}</p>
@@ -279,14 +268,10 @@ const [contactLine1, contactLine2] = t('contact.title').split('\n');
     </section>
   </main>
 
-  <footer class="footer no-print">
+  <footer class="footer">
     <div class="wrap footer-inner mono small muted">
       <span>© {new Date().getFullYear()} {profile.name} · stvcloud.com</span>
       <span>{t('footer.built')}</span>
     </div>
   </footer>
-
-  <script>
-    document.getElementById('print')?.addEventListener('click', () => window.print());
-  </script>
 </Base>

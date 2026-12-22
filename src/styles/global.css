@@ -49,7 +49,6 @@ p { margin: 0; }
 .accent { color: var(--accent); }
 .eyebrow { font-size: 13px; margin-bottom: 8px; }
 .lede { margin-top: 8px; max-width: 60ch; }
-.print-only, .print-contact { display: none; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 @media (max-width: 640px) { .wrap { padding: 0 20px; } h2 { font-size: 32px; } }
 
@@ -174,44 +173,3 @@ a.god:hover { color: var(--ink); border-color: rgb(131 142 244 / 0.45); }
 .contact-links a { display: block; padding: 8px 0; }
 .footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 24px; }
-
-/* "Descargar CV" prints the page: this is the PDF's layout, light and compact. */
-@media print {
-  :root { --bg: #fff; --panel: #fff; --bg-bar: #fff; --ink: #000; --ink-2: #222; --ink-3: #222; --muted: #555; --accent: #3a40a8; --line: #ccc; }
-  @page { margin: 12mm; }
-  html, body { background: #fff !important; }
-  body { font-size: 9.5pt; line-height: 1.45; }
-  .contact { display: none !important; }
-  .print-contact { display: flex !important; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 9pt; }
-  .no-print { display: none !important; }
-  .print-only { display: block; margin-top: 10px; }
-  .wrap { max-width: none; padding: 0; }
-  main { display: flex; flex-direction: column; }
-  .hero { order: 0; } .path { order: 1; } #panteon { order: 2; }
-  main > section { padding: 10px 0 !important; border-top: 1px solid #ccc; }
-  .hero { padding-top: 0 !important; display: block; }
-  .hero h1 { font-size: 26pt; }
-  .tagline { font-size: 13pt; max-width: none; }
-  h2 { font-size: 15pt; }
-  .section-head { margin-bottom: 10px; }
-  .lede { display: none; }
-  .pantheon { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .god { padding: 10px; gap: 6px; break-inside: avoid; border: 1px solid #ccc; }
-  .god h3 { font-size: 12pt; }
-  .sigil { width: 28px; height: 28px; }
-  .others { border-color: #ccc; }
-  .others a { padding: 6px 10px; }
-  .path-main h2 { margin-bottom: 10px; }
-  .path { flex-wrap: nowrap; gap: 16px; }
-  .path-main { flex: 1 1 auto; }
-  .path-side { flex: 0 0 34%; gap: 8px; }
-  .thread li { padding-bottom: 8px; break-inside: avoid; }
-  .step h3 { font-size: 11pt; }
-  .path-side h3 { font-size: 10.5pt; margin-bottom: 6px; }
-  .stack-group + .stack-group { margin-top: 6px; }
-  .path-side .panel { padding: 10px; border: 1px solid #ccc; }
-  .contact { padding: 12px 0 !important; }
-  .contact-title { font-size: 14pt; }
-  .chip { border: 1px solid #ccc; }
-  a { color: inherit; }
-}
