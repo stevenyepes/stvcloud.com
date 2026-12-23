@@ -30,8 +30,8 @@ export const pantheon: PantheonEntry[] = [
     repo: 'demeteo',
     myth: { es: 'Deméter, la que hace crecer la cosecha', en: 'Demeter, who makes the harvest grow' },
     description: {
-      es: 'Plano de control de escritorio para agentes de IA. Te entrevista, parte el trabajo en tickets con dependencias y lo corre por un pipeline revisable, con gates humanos antes de cada merge.',
-      en: 'A desktop control plane for AI coding agents. It interviews you, breaks the work into dependency-gated tickets and runs them through a reviewable pipeline, with human gates before anything merges.',
+      es: 'App de escritorio para coordinar agentes de código. Te hace preguntas, divide el trabajo en tickets con dependencias y los ejecuta en un pipeline que puedes revisar, con aprobación humana antes de cada merge.',
+      en: 'A desktop app for coordinating AI coding agents. It interviews you, breaks the work into tickets with dependencies and runs them through a pipeline you can review, with human approval before every merge.',
     },
     status: 'active',
     stack: ['Rust', 'Tauri', 'React'],
@@ -43,8 +43,8 @@ export const pantheon: PantheonEntry[] = [
     repo: 'teseo',
     myth: { es: 'Teseo y el hilo de Ariadna', en: 'Theseus and Ariadne’s thread' },
     description: {
-      es: 'Sal del laberinto de la multitarea. Un pipeline de features que se cronometra solo: hooks de los agentes registran cuándo estás enfocado, probando o esperando.',
-      en: 'Find your way out of the multitasking labyrinth. A feature pipeline that times itself: agent hooks record when you are focused, testing or waiting.',
+      es: 'App para no perderte en la multitarea. Organiza tus features en un pipeline y mide el tiempo sin que lo anotes: los hooks de los agentes registran cuándo estás enfocado, probando o esperando.',
+      en: 'An app for keeping your place when multitasking. It organizes your features in a pipeline and tracks time for you: agent hooks record when you are focused, testing or waiting.',
     },
     status: 'active',
     stack: ['TypeScript', 'Expo', 'Supabase'],
@@ -68,8 +68,8 @@ export const pantheon: PantheonEntry[] = [
     name: 'Orfeo',
     myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
     description: {
-      es: 'Control por voz local para Linux. Habla en español o inglés para mover ventanas, abrir apps, dictar o preguntar por lo que hay en pantalla, con todos los modelos en tu propia GPU.',
-      en: 'Local-first voice control for Linux. Speak Spanish or English to move windows, open apps, dictate or ask about what is on screen, with every model on your own GPU.',
+      es: 'Control por voz local para Linux. Le hablas en español o inglés para mover ventanas, abrir apps, dictar o preguntar por lo que hay en pantalla. Todos los modelos corren en tu propia GPU.',
+      en: 'Local voice control for Linux. Speak Spanish or English to move windows, open apps, dictate or ask about what is on screen. Every model runs on your own GPU.',
     },
     status: 'private',
     stack: ['Python', 'Hyprland', 'STT/TTS'],
@@ -91,8 +91,8 @@ export const others: { repo: string; description: L10n; tech: string }[] = [
   {
     repo: 'iac-terraform-youtube',
     description: {
-      es: 'Material del curso de infraestructura como código con Terraform del canal.',
-      en: 'Course material for the channel’s Terraform infrastructure-as-code series.',
+      es: 'Material del curso de mi canal sobre infraestructura como código con Terraform.',
+      en: 'Material for my channel’s course on infrastructure as code with Terraform.',
     },
     tech: 'HCL',
   },
