@@ -1,3 +1,4 @@
-# Astro puts a content hash in these file names, so they never change.
+# Hashed file names never change, but this rule also covers 404s, which can happen
+# for a moment during a deploy. One day keeps a cached 404 from lasting.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
