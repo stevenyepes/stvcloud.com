@@ -12,8 +12,8 @@ export const profile = {
   } satisfies L10n,
   location: 'Medellín, Colombia',
   tagline: {
-    es: 'Conecto ideas de más de dos mil años con la nube y la IA de hoy para encontrar mejores soluciones.',
-    en: 'I connect ideas more than two thousand years old with today’s cloud and AI to find better solutions.',
+    es: 'Construyo soluciones de nube e IA, y encuentro en los clásicos griegos y romanos ideas que siguen siendo útiles.',
+    en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
     es: 'Soy Senior Cloud Engineer y Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción. Estoy abierto a trabajo remoto.',
