@@ -19,12 +19,12 @@ export interface Bridge {
 export const bridges: Bridge[] = [
   {
     ancient: { es: 'Ulises y las sirenas', en: 'Odysseus and the Sirens' },
-    modern: { es: 'Políticas como código', en: 'Policy as code' },
+    modern: { es: 'Policy as code', en: 'Policy as code' },
     from: [35, 6],
     to: [67, 5],
     title: { es: 'Decidir antes de la tentación', en: 'Decide before you are tempted' },
     text: {
-      es: 'Ulises pidió que lo ataran al mástil antes de oír a las sirenas. Las políticas como código siguen la misma lógica: las reglas se fijan con calma, antes de que la prisa invite a saltárselas.',
+      es: 'Ulises pidió que lo ataran al mástil antes de oír a las sirenas. Policy as code sigue la misma lógica: las reglas se fijan con calma, antes de que la prisa invite a saltárselas.',
       en: 'Odysseus asked to be tied to the mast before he heard the Sirens. Policy as code follows the same logic: the rules are set calmly, before anyone is in a hurry to skip them.',
     },
     source: { es: 'Homero, Odisea XII', en: 'Homer, Odyssey XII' },

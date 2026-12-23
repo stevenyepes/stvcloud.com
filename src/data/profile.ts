@@ -53,7 +53,7 @@ export const pillars: Pillar[] = [
       en: 'Teams that use AI across the whole development lifecycle, beyond the code editor.',
     },
     proof: {
-      es: 'Incorporo agentes desde la ideación hasta la entrega, con desarrollo guiado por especificaciones (SDD). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
+      es: 'Incorporo agentes desde la ideación hasta el delivery, con spec-driven development (SDD). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
       en: 'I use agents from ideation to delivery, following spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents, with human approval before every merge.',
     },
     scholion: {
@@ -132,12 +132,12 @@ export const experience: Job[] = [
     start: '2023-10',
     client: 'Bloomberg',
     summary: {
-      es: 'Integro la IA en el ciclo de desarrollo de software, desde la ideación hasta la entrega, en proyectos con arquitecturas cloud.',
+      es: 'Integro la IA en el ciclo de desarrollo de software, desde la ideación hasta el delivery, en proyectos con arquitecturas cloud.',
       en: 'I bring AI into the software development lifecycle, from ideation to delivery, on projects with cloud architectures.',
     },
     bullets: [
       {
-        es: 'Aplico desarrollo guiado por especificaciones (SDD): primero acordamos qué construir y luego los agentes lo implementan.',
+        es: 'Aplico spec-driven development (SDD): primero acordamos qué construir y luego los agentes lo implementan.',
         en: 'Apply spec-driven development (SDD): first we agree on what to build, then agents implement it.',
       },
       {
@@ -236,14 +236,14 @@ export const skills: { group: L10n; items: L10n[] }[] = [
     group: { es: 'IA aplicada', en: 'Applied AI' },
     items: [
       { es: 'Agentes de IA', en: 'AI agents' },
-      { es: 'Desarrollo guiado por especificaciones', en: 'Spec-driven development' },
+      same('Spec-driven development'),
       { es: 'Desarrollo asistido por IA', en: 'AI-assisted development' },
     ],
   },
   {
     group: { es: 'Seguridad y compliance', en: 'Security & compliance' },
     items: [
-      { es: 'Políticas como código', en: 'Policy as code' },
+      same('Policy as code'),
       same('IAM'),
       { es: 'Gestión de secretos', en: 'Secrets management' },
       same('DevSecOps'),
