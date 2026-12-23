@@ -12,16 +12,16 @@ export const profile = {
   } satisfies L10n,
   location: 'Medellín, Colombia',
   tagline: {
-    es: 'Conecto ideas de más de dos mil años con la nube y la IA de hoy. De esos cruces salen mejores soluciones.',
-    en: 'I connect ideas more than two thousand years old with today’s cloud and AI. Better solutions come from where they cross.',
+    es: 'Construyo soluciones de nube e IA, y encuentro en los clásicos griegos y romanos ideas que siguen siendo útiles.',
+    en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
-    es: 'Senior Cloud Engineer & Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, de la idea a producción. Abierto a trabajo remoto.',
-    en: 'Senior Cloud Engineer & Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely and under control, from idea to production. Open to remote work.',
+    es: 'Soy Senior Cloud Engineer y Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción. Estoy abierto a trabajo remoto.',
+    en: 'I’m a Senior Cloud Engineer and Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely, with the right controls, from idea to production. I’m open to remote work.',
   } satisfies L10n,
   summary: {
-    es: 'He trabajado con Bloomberg como vendor y en el sector asegurador con SURA, donde la seguridad y el control pesan tanto como la velocidad. Junto a cada práctica, como en los márgenes de los manuscritos antiguos, está la idea que hay detrás.',
-    en: 'I have worked with Bloomberg as a vendor and in insurance at SURA, where security and control matter as much as speed. Beside each practice, as in the margins of ancient manuscripts, is the idea behind it.',
+    es: 'He trabajado en Seguros SURA y para Bloomberg, a través de Uruit y Nortal. En ambos casos, la seguridad y el control pesan tanto como la velocidad. Estas son las áreas en las que puedo ayudarte; al margen de cada una, como en los manuscritos antiguos, hay una idea clásica relacionada.',
+    en: 'I have worked at the insurer SURA and for Bloomberg, through Uruit and Nortal. In both cases, security and control matter as much as speed. These are the areas where I can help; in the margin of each one, as in ancient manuscripts, there is a related classical idea.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
@@ -49,28 +49,28 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
     value: {
-      es: 'Equipos que integran la IA en todo el ciclo de desarrollo, no solo en el editor.',
-      en: 'Teams that use AI across the whole development lifecycle, not just in the editor.',
+      es: 'Equipos que integran la IA en todo el ciclo de desarrollo, más allá del editor de código.',
+      en: 'Teams that use AI across the whole development lifecycle, beyond the code editor.',
     },
     proof: {
-      es: 'Incorporo agentes desde la ideación hasta el delivery con desarrollo guiado por especificaciones (SDD). También creé Demeteo, una herramienta open source que orquesta agentes de código con aprobación humana antes de cada merge.',
-      en: 'I bring agents in from ideation to delivery using spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents with human approval before every merge.',
+      es: 'Incorporo agentes desde la ideación hasta el delivery, con spec-driven development (SDD). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
+      en: 'I use agents from ideation to delivery, following spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents, with human approval before every merge.',
     },
     scholion: {
       quote: { es: '«Das a tus discípulos apariencia de sabiduría, no la verdad.»', en: '“You offer your pupils the appearance of wisdom, not the truth of it.”' },
-      context: { es: 'El rey Thamus sobre la escritura', en: 'King Thamus on writing' },
+      context: { es: 'El rey Thamus, sobre la escritura', en: 'King Thamus on writing' },
       source: { es: 'Platón, Fedro 275a', en: 'Plato, Phaedrus 275a' },
     },
   },
   {
     title: same('Compliance'),
     value: {
-      es: 'Reglas que se cumplen solas, sin frenar a los equipos de desarrollo.',
-      en: 'Rules that enforce themselves without slowing development teams down.',
+      es: 'Reglas que se verifican automáticamente, sin frenar a los equipos de desarrollo.',
+      en: 'Rules that are checked automatically, without slowing development teams down.',
     },
     proof: {
-      es: 'Convierto las políticas en código para que cada cambio de infraestructura se valide antes de llegar a producción, y defino estándares que otros equipos pueden adoptar.',
-      en: 'I turn policies into code so every infrastructure change is checked before it reaches production, and I set standards other teams can adopt.',
+      es: 'Convierto las políticas en código para que cada cambio de infraestructura se valide antes de llegar a producción. También defino estándares que otros equipos pueden adoptar.',
+      en: 'I turn policies into code so every infrastructure change is checked before it reaches production. I also set standards other teams can adopt.',
     },
     scholion: {
       quote: { es: '«Si les imploro que me suelten, átenme con más cuerdas todavía.»', en: '“If I implore you to let me go, tie me with more ropes still.”' },
@@ -81,12 +81,12 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Cloud y plataforma', en: 'Cloud & platform' },
     value: {
-      es: 'Una nube que se sostiene: bien diseñada, automatizada y repetible.',
-      en: 'A cloud that holds up: well designed, automated and repeatable.',
+      es: 'Una nube bien diseñada, automatizada y fácil de reproducir.',
+      en: 'A cloud platform that is well designed, automated and easy to reproduce.',
     },
     proof: {
-      es: 'He liderado migraciones a AWS e impulsado la adopción del AWS Well-Architected Framework, con infraestructura como código, Kubernetes y serverless.',
-      en: 'I have led migrations to AWS and driven adoption of the AWS Well-Architected Framework, using infrastructure as code, Kubernetes and serverless.',
+      es: 'He liderado migraciones a AWS y contribuido a la adopción del AWS Well-Architected Framework. Trabajo con infraestructura como código, Kubernetes y serverless.',
+      en: 'I have led migrations to AWS and contributed to the adoption of the AWS Well-Architected Framework. I work with infrastructure as code, Kubernetes and serverless.',
     },
     scholion: {
       quote: { es: '«Que se tengan en cuenta la firmeza, la utilidad y la belleza.»', en: '“Let account be taken of strength, utility and beauty.”' },
@@ -97,12 +97,12 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Seguridad', en: 'Security' },
     value: {
-      es: 'Menos riesgo desde el diseño, no como revisión de último minuto.',
-      en: 'Less risk by design, not as a last-minute review.',
+      es: 'Menos riesgo, porque la seguridad se trabaja desde el diseño.',
+      en: 'Less risk, because security is part of the design from the start.',
     },
     proof: {
-      es: 'Aplico mínimo privilegio en IAM, gestión de secretos y cifrado, e integro en CI/CD el escaneo de código, dependencias e imágenes.',
-      en: 'I apply least-privilege IAM, secrets management and encryption, and build code, dependency and image scanning into CI/CD.',
+      es: 'Aplico el mínimo privilegio en IAM, junto con gestión de secretos y cifrado. Además, integro en CI/CD el escaneo de código, dependencias e imágenes.',
+      en: 'I apply least privilege in IAM, along with secrets management and encryption. I also add code, dependency and image scanning to CI/CD.',
     },
     scholion: {
       quote: { es: '«Nada en exceso.»', en: '“Nothing in excess.”' },
@@ -132,17 +132,17 @@ export const experience: Job[] = [
     start: '2023-10',
     client: 'Bloomberg',
     summary: {
-      es: 'Llevo la IA al ciclo de desarrollo de software, de la ideación al delivery, sobre arquitecturas cloud.',
-      en: 'I bring AI into the software development lifecycle, from ideation to delivery, on top of cloud architectures.',
+      es: 'Integro la IA en el ciclo de desarrollo de software, desde la ideación hasta el delivery, en proyectos con arquitecturas cloud.',
+      en: 'I bring AI into the software development lifecycle, from ideation to delivery, on projects with cloud architectures.',
     },
     bullets: [
       {
-        es: 'Aplico desarrollo guiado por especificaciones (SDD): primero se acuerda qué construir y luego los agentes lo implementan.',
-        en: 'I apply spec-driven development (SDD): first we agree on what to build, then agents implement it.',
+        es: 'Aplico spec-driven development (SDD): primero acordamos qué construir y luego los agentes lo implementan.',
+        en: 'Apply spec-driven development (SDD): first we agree on what to build, then agents implement it.',
       },
       {
-        es: 'Evalúo y pongo en práctica formas emergentes de desarrollo asistido por IA.',
-        en: 'I evaluate emerging AI-assisted development practices and put them to work.',
+        es: 'Evalúo nuevas formas de desarrollo asistido por IA y las pongo en práctica.',
+        en: 'Evaluate new AI-assisted development practices and put them to use.',
       },
     ],
     note: {
@@ -158,7 +158,7 @@ export const experience: Job[] = [
     client: 'Bloomberg',
     summary: {
       es: 'Optimicé la operación en AWS y ayudé a que las buenas prácticas llegaran más allá de mi equipo.',
-      en: 'I optimized AWS operations and helped good practices spread beyond my own team.',
+      en: 'I optimized AWS operations and helped spread good practices beyond my own team.',
     },
     bullets: [
       {
@@ -177,13 +177,13 @@ export const experience: Job[] = [
     start: '2017-01',
     end: '2021-04',
     summary: {
-      es: 'La base de mi carrera: software empresarial para el sector asegurador y su paso a la nube.',
-      en: 'The foundation of my career: enterprise software for the insurance sector, and moving it to the cloud.',
+      es: 'La base de mi carrera: desarrollar software empresarial para el sector asegurador y llevarlo a la nube.',
+      en: 'The foundation of my career: building enterprise software for the insurance sector and moving it to the cloud.',
     },
     bullets: [
       {
-        es: 'Lideré la migración de proyectos hacia la nube de AWS.',
-        en: 'Led projects migrating workloads to the AWS cloud.',
+        es: 'Lideré la migración de proyectos a AWS.',
+        en: 'Led the migration of projects to AWS.',
       },
       {
         es: 'Desarrollé aplicaciones empresariales en Java y Scala con bases de datos Oracle.',
@@ -208,12 +208,12 @@ export const education: Study[] = [
     start: '2023-03',
     end: '2024-03',
     summary: {
-      es: 'Fortalecí mis habilidades para apoyar la transformación digital de las empresas, apalancada en la nube y la IA.',
-      en: 'Strengthened my ability to support companies through digital transformation, built on cloud and AI.',
+      es: 'Profundicé en cómo apoyar la transformación digital de las empresas con la nube y la IA.',
+      en: 'I studied in depth how to support companies’ digital transformation with cloud and AI.',
     },
   },
   {
-    title: { es: 'Ingeniería de Sistemas', en: 'B.Eng. Systems Engineering' },
+    title: { es: 'Ingeniería de Sistemas', en: 'B.Eng. in Systems Engineering' },
     school: 'Universidad de Antioquia',
     start: '2011-01',
     end: '2017-12',
@@ -228,7 +228,7 @@ export const certifications: string[] = [
 
 export const spokenLanguages: L10n[] = [
   { es: 'Español (nativo)', en: 'Spanish (native)' },
-  { es: 'Inglés (profesional completo)', en: 'English (full professional)' },
+  { es: 'Inglés (competencia profesional completa)', en: 'English (full professional)' },
 ];
 
 export const skills: { group: L10n; items: L10n[] }[] = [
@@ -243,7 +243,7 @@ export const skills: { group: L10n; items: L10n[] }[] = [
   {
     group: { es: 'Seguridad y compliance', en: 'Security & compliance' },
     items: [
-      { es: 'Políticas como código', en: 'Policy as code' },
+      same('Policy as code'),
       same('IAM'),
       { es: 'Gestión de secretos', en: 'Secrets management' },
       same('DevSecOps'),

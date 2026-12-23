@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const others = (Object.keys(languages) as Lang[]).filter((l) => l !== lang);
+---
+
+<Base lang={lang} noindex>
+  <main class="wrap" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+    <p class="mono small accent">{t('notFound.label')}</p>
+    <h1 style="font-size: 48px; letter-spacing: -0.02em">{t('notFound.title')}</h1>
+    <p class="muted">
+      {t('notFound.back')} <a href={homePath(lang)}>{t('notFound.home')}</a>
+      {others.map((l) => <Fragment> · <a href={homePath(l)} hreflang={l} lang={l}>{languages[l]}</a></Fragment>)}
+    </p>
+  </main>
+</Base>
