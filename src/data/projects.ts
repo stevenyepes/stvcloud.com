@@ -15,6 +15,8 @@ export interface PantheonEntry {
   description: L10n;
   status: Status;
   stack: string[];
+  /** Proyecto destacado: ocupa una fila completa. */
+  lead?: boolean;
   /** Dibujo del mito, ver ProjectFigure.astro. */
   figure: Figure;
   tone: Tone;
@@ -27,27 +29,41 @@ export interface PantheonEntry {
 export const pantheon: PantheonEntry[] = [
   {
     name: 'Demeteo',
+    lead: true,
     repo: 'demeteo',
     myth: { es: 'Deméter, la que hace crecer la cosecha', en: 'Demeter, who makes the harvest grow' },
     description: {
-      es: 'App de escritorio para coordinar agentes de código. Te hace preguntas, divide el trabajo en tareas ordenadas y las ejecuta paso a paso. Una persona aprueba cada cambio antes del merge.',
-      en: 'A desktop app for coordinating AI coding agents. It interviews you, breaks the work into ordered tasks and runs them step by step. A person approves every change before it merges.',
+      es: 'App de escritorio de código abierto que convierte una idea en cambios de código listos para revisar. Aclara los requisitos contigo, divide el trabajo en tareas y las ejecuta en paralelo con agentes como Claude Code o Codex, en tu equipo o en un servidor. Por defecto, nada se integra sin tu aprobación.',
+      en: 'Open-source desktop app that turns an idea into code changes ready for review. It clarifies requirements with you, splits the work into tasks and runs them in parallel with agents like Claude Code or Codex, on your machine or on a server. By default, nothing is merged without your approval.',
     },
     status: 'active',
-    stack: ['Rust', 'Tauri', 'React'],
+    stack: ['Rust', 'Tauri', 'React', 'TypeScript'],
     figure: 'wheat',
     tone: 'indigo',
+  },
+  {
+    name: 'Orfeo',
+    lead: true,
+    myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
+    description: {
+      es: 'Asistente de voz para Linux que controla todo el escritorio, en español e inglés. Mueve ventanas, abre apps, dicta, pulsa botones y llena campos por su nombre, responde sobre lo que hay en pantalla y encadena varias acciones en una sola orden. Los modelos de voz, lenguaje y visión corren por defecto en tu propio equipo, así que ni tu voz ni tu pantalla salen de él. Las acciones delicadas piden confirmación.',
+      en: 'Voice assistant for Linux that controls the whole desktop, in Spanish and English. It moves windows, opens apps, takes dictation, presses buttons and fills in fields by name, answers questions about what’s on screen and chains several actions in a single request. The speech, language and vision models run on your own machine by default, so neither your voice nor your screen leaves it. Sensitive actions ask for confirmation.',
+    },
+    status: 'private',
+    stack: ['Python', 'LLM', 'STT/TTS', 'Hyprland'],
+    figure: 'lyre',
+    tone: 'amber',
   },
   {
     name: 'Teseo',
     repo: 'teseo',
     myth: { es: 'Teseo y el hilo de Ariadna', en: 'Theseus and Ariadne’s thread' },
     description: {
-      es: 'App para no perderte en la multitarea. Organiza tus funcionalidades por etapas y mide el tiempo sin que lo anotes: los agentes registran cuándo estás enfocado, probando o esperando.',
-      en: 'An app for keeping your place when multitasking. It organizes your features in stages and tracks time for you: the agents record when you are focused, testing or waiting.',
+      es: 'Muestra en qué se va tu atención cuando trabajas con varios agentes de IA a la vez. Registra la actividad de Claude Code y Codex, sin guardar prompts ni código, y calcula cuánto tiempo pasas concentrado o esperando. Funciona sin conexión, en web y Android.',
+      en: 'Shows where your attention goes when you work with several AI agents at once. It records Claude Code and Codex activity, without storing prompts or code, and works out how long you spend focused or waiting. Works offline, on web and Android.',
     },
     status: 'active',
-    stack: ['TypeScript', 'Expo', 'Supabase'],
+    stack: ['TypeScript', 'Expo', 'Rust', 'Supabase'],
     figure: 'labyrinth',
     tone: 'magenta',
   },
@@ -56,25 +72,13 @@ export const pantheon: PantheonEntry[] = [
     repo: 'leteo',
     myth: { es: 'Lete, el río del olvido', en: 'Lethe, the river of forgetting' },
     description: {
-      es: 'Limpiador de disco para Arch Linux. Muestra exactamente qué va a borrar antes de borrar nada, y al final reporta lo borrado y el espacio que de verdad se liberó.',
-      en: 'A disk-space cleaner for Arch Linux. It shows exactly what it will delete before deleting anything, then reports what was deleted and the space actually freed.',
+      es: 'Limpiador de disco para Arch Linux, diseñado para que borrar sea seguro. Muestra cada archivo o comando antes de ejecutarlo, limita lo que corre como administrador a una lista cerrada de operaciones y al final mide el espacio que de verdad se liberó.',
+      en: 'Disk cleaner for Arch Linux, designed to make deleting safe. It shows every file or command before running it, limits what runs as administrator to a closed list of operations, and measures the space actually freed at the end.',
     },
-    status: 'prerelease',
-    stack: ['Rust', 'Tauri', 'btrfs'],
+    status: 'active',
+    stack: ['Rust', 'Tauri', 'React'],
     figure: 'river',
     tone: 'emerald',
-  },
-  {
-    name: 'Orfeo',
-    myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
-    description: {
-      es: 'Control por voz local para Linux. Le hablas en español o inglés para mover ventanas, abrir apps, dictar o preguntar por lo que hay en pantalla. Todos los modelos corren en tu propia GPU.',
-      en: 'Local voice control for Linux. Speak Spanish or English to move windows, open apps, dictate or ask about what is on screen. Every model runs on your own GPU.',
-    },
-    status: 'private',
-    stack: ['Python', 'Hyprland', 'STT/TTS'],
-    figure: 'lyre',
-    tone: 'amber',
   },
 ];
 

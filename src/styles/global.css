@@ -172,8 +172,8 @@ main > section { scroll-margin-top: 64px; }
   .scholion { margin-top: 20px; }
 }
 
-/* Pantheon: the first project leads, the rest share a row */
-.pantheon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+/* Pantheon: lead projects take a full row each, the rest share one */
+.pantheon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
 .god { display: flex; flex-direction: column; background: var(--panel); border-radius: var(--radius); overflow: hidden; color: var(--ink-2); font-size: 16px; }
 a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 .god-figure { background: var(--field); overflow: hidden; }
@@ -204,12 +204,13 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 .myth { margin: 4px 0 12px; font-size: 18px; color: color-mix(in srgb, var(--tone) 80%, white); }
 .god .meta { margin-top: 14px; }
 @media (min-width: 881px) {
-  .god:first-child { grid-column: 1 / -1; flex-direction: row-reverse; align-items: stretch; font-size: 17px; }
-  .god:first-child > * { flex: 1 1 50%; min-width: 0; }
-  .god:first-child .figure { max-width: 480px; margin: 0 auto; }
-  .god:first-child .god-copy { padding: 36px; align-self: center; }
-  .god:first-child h3 { font-size: 40px; font-weight: 700; }
-  .god:first-child .myth { font-size: 20px; }
+  .god.lead { grid-column: 1 / -1; flex-direction: row-reverse; align-items: stretch; font-size: 17px; }
+  .god.lead:nth-child(even) { flex-direction: row; }
+  .god.lead > * { flex: 1 1 50%; min-width: 0; }
+  .god.lead .figure { max-width: 480px; margin: 0 auto; }
+  .god.lead .god-copy { padding: 36px; align-self: center; }
+  .god.lead h3 { font-size: 40px; font-weight: 700; }
+  .god.lead .myth { font-size: 20px; }
 }
 @media (max-width: 880px) { .pantheon { grid-template-columns: minmax(0, 1fr); } }
 .others-title { margin: 40px 0 8px; font-size: 18px; font-weight: 600; }

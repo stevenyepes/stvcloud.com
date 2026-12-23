@@ -149,7 +149,7 @@ const thread = [
             const Tag = p.url ? 'a' : 'div';
             const meta = [t(`status.${p.status}` as UiKey), p.stack.join(', '), p.stars > 0 ? `★ ${p.stars}` : '', p.updated];
             return (
-              <Tag class={`god tone-${p.tone}`} href={p.url ?? undefined}>
+              <Tag class:list={['god', `tone-${p.tone}`, { lead: p.lead }]} href={p.url ?? undefined}>
                 <div class="god-figure"><ProjectFigure name={p.figure} /></div>
                 <div class="god-copy">
                   <h3>{p.name}</h3>
