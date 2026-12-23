@@ -48,8 +48,8 @@ export const bridges: Bridge[] = [
     to: [65, 50],
     title: { es: 'La herramienta no reemplaza el juicio', en: 'The tool does not replace judgment' },
     text: {
-      es: 'El rey Thamus advierte que la escritura puede dar apariencia de sabiduría sin que la haya. Con la IA cabe la misma duda; por eso, en Demeteo, mi herramienta para agentes de código, una persona aprueba cada merge.',
-      en: 'King Thamus warns that writing can give the appearance of wisdom without the real thing. AI invites the same doubt, so in Demeteo, my tool for coding agents, a person approves every merge.',
+      es: 'El rey Thamus advierte que la escritura puede hacernos parecer sabios sin serlo. Con la IA cabe la misma duda; por eso, en Demeteo, mi herramienta para agentes de código, una persona aprueba cada merge.',
+      en: 'King Thamus warns that writing can make us seem wise without being so. AI invites the same doubt, so in Demeteo, my tool for coding agents, a person approves every merge.',
     },
     source: { es: 'Platón, Fedro 275a', en: 'Plato, Phaedrus 275a' },
   },
