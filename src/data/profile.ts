@@ -20,8 +20,8 @@ export const profile = {
     en: 'I’m a Senior Cloud Engineer and Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely, with the right controls, from idea to production. I’m open to remote work.',
   } satisfies L10n,
   summary: {
-    es: 'He trabajado en Seguros SURA y para Bloomberg, a través de Uruit y Nortal. En ambos casos, la seguridad y el control pesan tanto como la velocidad. Estas son las áreas en las que puedo ayudarte; al margen de cada una, como en los manuscritos antiguos, hay una idea clásica relacionada.',
-    en: 'I have worked at the insurer SURA and for Bloomberg, through Uruit and Nortal. In both cases, security and control matter as much as speed. These are the areas where I can help; in the margin of each one, as in ancient manuscripts, there is a related classical idea.',
+    es: 'He trabajado en Seguros SURA y para Bloomberg, a través de Uruit y Nortal. En ambos casos, la seguridad y el control pesan tanto como la velocidad. Estas son las áreas en las que puedo ayudarte. Cada una va acompañada de una cita clásica relacionada.',
+    en: 'I have worked at the insurer SURA and for Bloomberg, through Uruit and Nortal. In both cases, security and control matter as much as speed. These are the areas where I can help. Each one comes with a related classical quote.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
@@ -49,8 +49,8 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
     value: {
-      es: 'Equipos que integran la IA en todo el ciclo de desarrollo, más allá del editor de código.',
-      en: 'Teams that use AI across the whole development lifecycle, beyond the code editor.',
+      es: 'Ayudo a los equipos a usar la IA en todo el ciclo de desarrollo, más allá del editor de código.',
+      en: 'I help teams use AI across the whole development lifecycle, beyond the code editor.',
     },
     proof: {
       es: 'Incorporo agentes desde la ideación hasta el delivery, con spec-driven development (SDD). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
@@ -157,8 +157,8 @@ export const experience: Job[] = [
     end: '2024-04',
     client: 'Bloomberg',
     summary: {
-      es: 'Optimicé la operación en AWS y ayudé a que las buenas prácticas llegaran más allá de mi equipo.',
-      en: 'I optimized AWS operations and helped spread good practices beyond my own team.',
+      es: 'Optimicé la operación en AWS y ayudé a otros equipos a adoptar buenas prácticas.',
+      en: 'I optimized AWS operations and helped other teams adopt good practices.',
     },
     bullets: [
       {
