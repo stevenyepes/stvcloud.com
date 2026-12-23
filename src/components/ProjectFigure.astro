@@ -5,35 +5,75 @@ interface Props {
   name: Figure;
 }
 const { name } = Astro.props;
+
+/* `.base` is the drawing at rest, all there is without JavaScript or with reduced
+   motion. `.fx` is hidden and only appears while scripts/figures.ts plays the story. */
+const branches = [[262, 142, 226], [262, 258, 226], [212, 138, 170], [212, 262, 170], [162, 144, 118], [162, 256, 118], [112, 160, 74], [112, 240, 74]];
+const wave = 'M-10 60C40 25 80 25 130 60S220 95 270 60S340 30 370 45';
 ---
 
 {name === 'wheat' && (
-  <svg class="figure" viewBox="0 0 400 320" aria-hidden="true">
-    <path class="line" d="M200 320V52M200 262L142 226M200 262L258 226M200 212L138 170M200 212L262 170M200 162L144 118M200 162L256 118M200 112L160 74M200 112L240 74" />
-    <path class="line faint" stroke-dasharray="3 6" d="M142 226L138 170L144 118L160 74L200 34L240 74L256 118L262 170L258 226" />
-    {[[142, 226], [258, 226], [138, 170], [262, 170], [144, 118], [256, 118]].map(([x, y]) => <circle class="ring" cx={x} cy={y} r="9" />)}
-    {[[200, 262, 5], [200, 212, 5], [200, 162, 5], [200, 112, 5], [160, 74, 7], [240, 74, 7], [200, 38, 11]].map(([x, y, r]) => <circle class="star" cx={x} cy={y} r={r} />)}
+  <svg class="figure" data-figure={name} viewBox="0 0 400 320" aria-hidden="true">
+    <g class="base">
+      <path class="line" d="M200 320V52M200 262L142 226M200 262L258 226M200 212L138 170M200 212L262 170M200 162L144 118M200 162L256 118M200 112L160 74M200 112L240 74" />
+      <path class="line faint" stroke-dasharray="3 6" d="M142 226L138 170L144 118L160 74L200 34L240 74L256 118L262 170L258 226" />
+      {[[142, 226], [258, 226], [138, 170], [262, 170], [144, 118], [256, 118]].map(([x, y]) => <circle class="ring" cx={x} cy={y} r="9" />)}
+      {[[200, 262, 5], [200, 212, 5], [200, 162, 5], [200, 112, 5], [160, 74, 7], [240, 74, 7], [200, 38, 11]].map(([x, y, r]) => <circle class="star" cx={x} cy={y} r={r} />)}
+    </g>
+    <g class="fx">
+      <path class="line strong stem" pathLength="1" d="M200 320V56" />
+      {branches.map(([y0, x, y]) => <path class="line strong branch" pathLength="1" d={`M200 ${y0}L${x} ${y}`} />)}
+      {branches.map(([, x, y]) => <circle class="ring ticket" cx={x} cy={y} r="9" />)}
+      {branches.map(([, x, y]) => <circle class="star done" cx={x} cy={y} r="5" />)}
+      <circle class="ripple" cx="200" cy="38" r="13" />
+      <circle class="ripple" cx="200" cy="38" r="13" />
+      <circle class="gate" cx="200" cy="38" r="13" />
+      <circle class="approved" cx="200" cy="38" r="13" />
+      <path class="check" pathLength="1" d="M194 38.5L198.5 43L206.5 33.5" />
+    </g>
   </svg>
 )}
 {name === 'labyrinth' && (
-  <svg class="figure" viewBox="0 0 360 190" aria-hidden="true">
-    <path class="line faint" d="M110 170V25H250V165H140V55H220V135H170V85" />
-    <path class="line strong" d="M20 178H125V40H235V150H155V70H205V120H187V98" />
-    {[[20, 178, 5], [125, 40, 4], [235, 40, 4], [235, 150, 4], [155, 150, 4], [205, 70, 4], [187, 98, 8]].map(([x, y, r]) => <circle class="star" cx={x} cy={y} r={r} />)}
+  <svg class="figure" data-figure={name} viewBox="0 0 360 190" aria-hidden="true">
+    <g class="base">
+      <path class="line faint" d="M110 170V25H250V165H140V55H220V135H170V85" />
+      <path class="line strong" d="M20 178H125V40H235V150H155V70H205V120H187V98" />
+      {[[20, 178, 5], [125, 40, 4], [235, 40, 4], [235, 150, 4], [155, 150, 4], [205, 70, 4], [187, 98, 8]].map(([x, y, r]) => <circle class="star" cx={x} cy={y} r={r} />)}
+    </g>
+    <g class="fx">
+      <path class="line detour" pathLength="1" d="M140 165V55H220V135" />
+      <path class="line strong yarn" pathLength="1" d="M20 178H125V40H235V150H155V70H205V120H187V98" />
+      <circle class="ripple" cx="187" cy="98" r="8" />
+      <circle class="ring bookmark" r="7" />
+      <circle class="star other" r="4" />
+      <circle class="star runner" r="6" />
+    </g>
   </svg>
 )}
 {name === 'river' && (
-  <svg class="figure" viewBox="0 0 360 190" aria-hidden="true">
-    {[0, 35, 70, 105].map((y, i) => (
-      <path class="line strong" opacity={1 - i * 0.26} transform={`translate(0 ${y})`} d="M-10 60C40 25 80 25 130 60S220 95 270 60S340 30 370 45" />
-    ))}
-    {[[55, 35, 6, 1], [130, 60, 5, 1], [200, 85, 4, 1], [270, 95, 3.5, 0.7], [130, 130, 3, 0.45], [270, 165, 2.5, 0.3]].map(([x, y, r, o]) => <circle class="star" cx={x} cy={y} r={r} opacity={o} />)}
+  <svg class="figure" data-figure={name} viewBox="0 0 360 190" aria-hidden="true">
+    <g class="base">
+      {[0, 35, 70, 105].map((y, i) => (
+        <path class="line strong" opacity={1 - i * 0.26} transform={`translate(0 ${y})`} d={wave} />
+      ))}
+    </g>
+    <g class="fx">
+      {[0, 35, 70].map((y) => <path class="line streak" pathLength="1" transform={`translate(0 ${y})`} d={wave} />)}
+      {[0, 1, 2, 3, 4].map(() => (
+        <g class="junk"><rect x="-4" y="-4" width="8" height="8" rx="1.5" /><circle class="mark" pathLength="1" r="10" transform="rotate(-90)" /></g>
+      ))}
+    </g>
+    {[[55, 35, 6, 1], [130, 60, 5, 1], [200, 85, 4, 1], [270, 95, 3.5, 0.7], [130, 130, 3, 0.45], [270, 165, 2.5, 0.3]].map(([x, y, r, o]) => <circle class="star keep" cx={x} cy={y} r={r} opacity={o} />)}
   </svg>
 )}
 {name === 'lyre' && (
-  <svg class="figure" viewBox="0 0 360 190" aria-hidden="true">
+  <svg class="figure" data-figure={name} viewBox="0 0 360 190" aria-hidden="true">
     <path class="line strong" d="M150 160C95 130 145 80 118 26M210 160C265 130 215 80 242 26M112 46H248M150 160H210" />
-    <path class="line faint" d="M158 46L168 160M172 46L176 160M188 46L184 160M202 46L192 160" />
+    {['M158 46L168 160', 'M172 46L176 160', 'M188 46L184 160', 'M202 46L192 160'].map((d) => <path class="line faint string" d={d} />)}
     {[[118, 24, 6], [242, 24, 6], [127, 100, 4], [233, 100, 4], [150, 160, 5], [210, 160, 5]].map(([x, y, r]) => <circle class="star" cx={x} cy={y} r={r} />)}
+    <g class="fx">
+      <path class="line strong voice" d="" />
+      <rect class="window" rx="4" /><rect class="window" rx="4" />
+    </g>
   </svg>
 )}

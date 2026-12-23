@@ -152,6 +152,21 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 .figure .faint { stroke-opacity: 0.55; }
 .figure .ring { fill: var(--field); stroke: var(--tone); stroke-width: 2; }
 .figure .star { fill: var(--ink); }
+/* Parts that only show while scripts/figures.ts tells the story. Amber waits, emerald is approved. */
+.figure .fx { opacity: 0; }
+.figure :is(.done, .ripple, .approved, .keep) { transform-box: fill-box; transform-origin: center; }
+.figure .ripple { fill: none; stroke: var(--tone); stroke-width: 1.5; }
+.figure .ticket { stroke-width: 2.5; }
+.figure .gate { fill: var(--field); stroke: var(--amber); stroke-width: 2.5; }
+.figure .gate, .figure[data-figure='wheat'] .ripple { stroke: var(--amber); }
+.figure .approved { fill: var(--emerald); }
+.figure .check { fill: none; stroke: var(--bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.figure .yarn { stroke-width: 3.5; }
+.figure .detour { stroke: var(--ink-2); }
+.figure .streak { stroke: var(--ink); stroke-width: 3; }
+.figure .junk rect { fill: var(--tone); }
+.figure .mark { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.figure .window { fill: var(--field); stroke: var(--tone); stroke-width: 2; }
 .god-copy { padding: 24px; }
 .god h3 { font-size: 27px; font-weight: 600; line-height: 1.2; color: var(--ink); }
 .myth { margin: 4px 0 12px; font-size: 18px; color: color-mix(in srgb, var(--tone) 80%, white); }
@@ -176,9 +191,19 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 /* The thread */
 .thread { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .thread > li { position: relative; padding-top: 32px; }
-.thread > li::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--accent-btn); }
-.thread > li::after { content: ''; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-soft); background: var(--bg); }
+.thread > li::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: linear-gradient(var(--accent-btn), var(--accent-btn)) no-repeat 0 0 / calc(var(--fill, 1) * 100%) 100%, var(--line-strong); }
+.thread > li::after { content: ''; position: absolute; top: 0; left: 0; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-soft); background: var(--bg); }
 .thread > .current::after { background: var(--ink); }
+/* While scripts/thread.ts draws it: steps ahead are unlit and a star leads the thread. */
+.thread[data-live] { position: relative; }
+.thread[data-live] > li::after { transition: border-color 300ms, background-color 300ms; }
+.thread[data-live] > li:not([data-lit])::after { border-color: var(--accent-btn); background: var(--bg); }
+.thread[data-live] > [data-lit]::after { animation: lit 900ms ease-out; }
+.thread[data-live] .step > .meta { transition: color 500ms; }
+.thread[data-live] > [data-lit] .step > .meta { color: var(--accent-soft); }
+.thread[data-live]::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: var(--ink); clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); transform: translate(var(--head-x), var(--head-y)) scale(0); opacity: 0; transition: opacity 300ms; }
+.thread[data-moving]::before { transform: translate(var(--head-x), var(--head-y)); opacity: 1; }
+@keyframes lit { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 16px transparent; } }
 .step { padding-right: 22px; font-size: 16px; color: var(--ink-2); }
 .step h3 { margin-top: 4px; font-size: 20px; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .org { margin: 4px 0 10px; color: var(--accent-soft); }
@@ -190,7 +215,7 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 @media (max-width: 960px) {
   .thread { grid-template-columns: minmax(0, 1fr); }
   .thread > li { padding: 0 0 32px 36px; }
-  .thread > li::before { top: 6px; bottom: -6px; left: 7px; right: auto; width: 2px; height: auto; }
+  .thread > li::before { top: 6px; bottom: -6px; left: 7px; right: auto; width: 2px; height: auto; background-size: 100% calc(var(--fill, 1) * 100%), auto; }
   .thread > li:last-child::before { display: none; }
   .thread > li::after { top: 4px; }
 }
