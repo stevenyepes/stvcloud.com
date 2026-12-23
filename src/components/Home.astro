@@ -16,6 +16,15 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const langs = Object.keys(languages) as Lang[];
 
+// Line icons for the certifications and languages panels, drawn on a 24 × 24 grid.
+const credIcons = {
+  ai: 'M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9zM19 16v4M17 18h4',
+  cloud: 'M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z',
+  kube: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
+  school: 'M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v5',
+  lang: 'M4 5h16v11h-9l-4 4v-4H4z',
+};
+
 const [repos, videos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId, 4)]);
 const byName = new Map(repos.map((r) => [r.name, r]));
 const ghUrl = (repo: string) => byName.get(repo)?.html_url ?? `https://github.com/${githubUser}/${repo}`;
@@ -196,9 +205,15 @@ const thread = [
               <p>{g.items.map((i) => i[lang]).join(', ')}</p>
             </div>
           ))}
-          <div class="certs">
+        </div>
+        <div class="creds">
+          <div class="cred">
             <h3>{t('certs.title')}</h3>
-            <p>{[...certifications, ...spokenLanguages.map((l) => l[lang])].join(' · ')}</p>
+            <ul>{certifications.map((c) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={credIcons[c.icon]} /></svg><span>{c.name}{c.years && <span class="cred-years"> · {c.years}</span>}</span></li>)}</ul>
+          </div>
+          <div class="cred">
+            <h3>{t('langs.title')}</h3>
+            <ul>{spokenLanguages.map((l) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={credIcons.lang} /></svg><span>{l[lang]}</span></li>)}</ul>
           </div>
         </div>
       </div>

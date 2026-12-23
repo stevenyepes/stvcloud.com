@@ -55,8 +55,8 @@ export const pillars: Pillar[] = [
       en: 'I help teams use AI across the whole development lifecycle, beyond the code editor.',
     },
     proof: {
-      es: 'Incorporo agentes desde la ideación hasta el delivery, con spec-driven development (SDD). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
-      en: 'I use agents from ideation to delivery, following spec-driven development (SDD). I also created Demeteo, an open source tool that orchestrates coding agents, with human approval before every merge.',
+      es: 'Incorporo agentes desde la idea hasta la entrega: primero se acuerda la especificación y luego los agentes la implementan (spec-driven development). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
+      en: 'I use agents from idea to delivery: the spec is agreed first, then agents implement it (spec-driven development). I also created Demeteo, an open source tool that orchestrates coding agents, with human approval before every merge.',
     },
     scholion: {
       quote: { es: '«Das a tus discípulos apariencia de sabiduría, no la verdad.»', en: '“You offer your pupils the appearance of wisdom, not the truth of it.”' },
@@ -134,8 +134,8 @@ export const experience: Job[] = [
     start: '2023-10',
     client: 'Bloomberg',
     summary: {
-      es: 'Integro la IA en el ciclo de desarrollo de software, desde la ideación hasta el delivery, en proyectos con arquitecturas cloud.',
-      en: 'I bring AI into the software development lifecycle, from ideation to delivery, on projects with cloud architectures.',
+      es: 'Integro la IA en el ciclo de desarrollo de software, desde la idea hasta la entrega, en proyectos con arquitecturas cloud.',
+      en: 'I bring AI into the software development lifecycle, from idea to delivery, on projects with cloud architectures.',
     },
     bullets: [
       {
@@ -226,10 +226,16 @@ export const education: Study[] = [
   },
 ];
 
-export const certifications: string[] = [
-  'LFS250: Kubernetes and Cloud Native Essentials',
-  'Chatbot Building Essentials',
-  'Seminario IA – Universidad Autónoma de Chile',
+/** `years` is the validity period, or the year of issue; a closed range means it has expired. */
+export type CredIcon = 'ai' | 'cloud' | 'kube' | 'school' | 'lang';
+
+export const certifications: { icon: CredIcon; name: string; years?: string }[] = [
+  { icon: 'ai', name: 'IBM Applied AI Professional Certificate', years: '2023' },
+  { icon: 'cloud', name: 'AWS Certified SysOps Administrator – Associate', years: '2022–2025' },
+  { icon: 'cloud', name: 'AWS Certified Solutions Architect – Associate', years: '2019–2022' },
+  { icon: 'kube', name: 'LFS250: Kubernetes and Cloud Native Essentials' },
+  { icon: 'ai', name: 'Seminario IA – Universidad Autónoma de Chile' },
+  { icon: 'school', name: 'Arquitecturas avanzadas con microservicios y DevOps – Universidad de Antioquia', years: '2018' },
 ];
 
 export const spokenLanguages: L10n[] = [
@@ -249,7 +255,7 @@ export const skills: { group: L10n; items: L10n[] }[] = [
   {
     group: { es: 'Seguridad y compliance', en: 'Security & compliance' },
     items: [
-      same('Policy as code'),
+      { es: 'Políticas como código', en: 'Policy as code' },
       same('IAM'),
       { es: 'Gestión de secretos', en: 'Secrets management' },
       same('DevSecOps'),
