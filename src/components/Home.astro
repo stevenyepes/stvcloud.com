@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
 import Constellation from './Constellation.astro';
 import ProjectFigure from './ProjectFigure.astro';
-import { languages, homePath, useTranslations, type Lang, type UiKey } from '../i18n/ui';
+import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
 import { profile, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { closing } from '../data/bridges';
 import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
@@ -14,7 +16,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const langs = Object.keys(languages) as Lang[];
+const paths = homePaths;
 
 // Line icons for the certifications and languages panels, drawn on a 24 × 24 grid.
 const credIcons = {
@@ -46,7 +48,7 @@ const fmtDate = (iso: string) =>
 
 const projects = pantheon.map((p) => {
   const r = p.repo ? byName.get(p.repo) : undefined;
-  return { ...p, url: p.repo ? ghUrl(p.repo) : null, stars: r?.stargazers_count ?? 0, updated: ago(r?.pushed_at) };
+  return { ...p, url: p.page?.[lang] ?? (p.repo ? ghUrl(p.repo) : null), stars: r?.stargazers_count ?? 0, updated: ago(r?.pushed_at) };
 });
 
 // The thread: jobs and studies on one line, oldest first, ending today.
@@ -78,25 +80,7 @@ const thread = [
 ---
 
 <Base lang={lang}>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href={homePath(lang)}>stvcloud</a>
-      <nav class="nav" aria-label="Main">
-        <a href="#impacto">{t('nav.impact')}</a>
-        <a href="#proyectos">{t('nav.projects')}</a>
-        <a href="#trayectoria">{t('nav.path')}</a>
-        <a href="#youtube">{t('nav.channel')}</a>
-      </nav>
-      <div class="segment" role="group" aria-label={t('nav.lang')}>
-        {langs.map((l) => (
-          <a href={homePath(l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
-            {l.toUpperCase()}
-          </a>
-        ))}
-      </div>
-      <a class="btn btn-primary" href="#contacto">{t('nav.contact')}</a>
-    </div>
-  </header>
+  <Header lang={lang} paths={paths} />
 
   <main>
     <section class="hero wrap" id="top">
@@ -260,15 +244,7 @@ const thread = [
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>© {new Date().getFullYear()} {profile.name}</span>
-    <span class="footer-links">
-      <a href={profile.links.github}>GitHub</a>
-      <a href={profile.links.linkedin}>LinkedIn</a>
-      <a href={profile.links.youtube}>YouTube</a>
-    </span>
-    <span>{t('footer.built')}</span>
-  </footer>
+  <Footer lang={lang} />
 </Base>
 
 <script>

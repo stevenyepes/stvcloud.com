@@ -1,0 +1,34 @@
+---
+import { languages, homePath, useTranslations, type L10n, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** This page's address in each language, for the switcher. */
+  paths: L10n;
+}
+const { lang, paths } = Astro.props;
+const t = useTranslations(lang);
+const langs = Object.keys(languages) as Lang[];
+// The sections live on the home page; from there the links stay in-page.
+const home = paths[lang] === homePath(lang) ? '' : homePath(lang);
+---
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href={homePath(lang)}>stvcloud</a>
+    <nav class="nav" aria-label="Main">
+      <a href={`${home}#impacto`}>{t('nav.impact')}</a>
+      <a href={`${home}#proyectos`}>{t('nav.projects')}</a>
+      <a href={`${home}#trayectoria`}>{t('nav.path')}</a>
+      <a href={`${home}#youtube`}>{t('nav.channel')}</a>
+    </nav>
+    <div class="segment" role="group" aria-label={t('nav.lang')}>
+      {langs.map((l) => (
+        <a href={paths[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+          {l.toUpperCase()}
+        </a>
+      ))}
+    </div>
+    <a class="btn btn-primary" href={`${home}#contacto`}>{t('nav.contact')}</a>
+  </div>
+</header>

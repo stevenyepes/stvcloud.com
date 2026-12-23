@@ -22,6 +22,7 @@ export const ui = {
     'pantheon.title': 'Proyectos de IA y open source',
     'pantheon.others': 'Otros repositorios',
     'pantheon.lede': 'Herramientas que construyo para mi propio trabajo. Sus nombres vienen de la mitología griega, y cada mito da una pista de lo que hacen.',
+    'project.back': 'Ver los demás proyectos',
     'status.active': 'activo',
     'status.prerelease': 'en pruebas',
     'status.private': 'privado',
@@ -58,6 +59,7 @@ export const ui = {
     'pantheon.title': 'AI and open source projects',
     'pantheon.others': 'Other repos',
     'pantheon.lede': 'Tools I build for my own workflow. Their names come from Greek myths, in Spanish form, and each myth hints at what the tool does.',
+    'project.back': 'See the other projects',
     'status.active': 'active',
     'status.prerelease': 'pre-release',
     'status.private': 'private',
@@ -90,3 +92,5 @@ export function useTranslations(lang: Lang) {
 export function homePath(lang: Lang) {
   return lang === defaultLang ? '/' : `/${lang}/`;
 }
+
+export const homePaths: L10n = { es: homePath('es'), en: homePath('en') };

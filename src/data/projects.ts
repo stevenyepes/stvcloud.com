@@ -7,10 +7,17 @@ export type Status = 'active' | 'prerelease' | 'private';
 export type Figure = 'wheat' | 'labyrinth' | 'river' | 'lyre';
 export type Tone = 'indigo' | 'magenta' | 'emerald' | 'amber';
 
+/** Projects with their own page on the site, and its address in each language. */
+export const projectPages = {
+  demeteo: { es: '/proyectos/demeteo', en: '/en/projects/demeteo' },
+} satisfies Record<string, L10n>;
+
 export interface PantheonEntry {
   name: string;
   /** GitHub repo; omit for private projects (no link is shown). */
   repo?: string;
+  /** Own page on the site; the card links there instead of GitHub. */
+  page?: L10n;
   myth: L10n;
   description: L10n;
   status: Status;
@@ -31,6 +38,7 @@ export const pantheon: PantheonEntry[] = [
     name: 'Demeteo',
     lead: true,
     repo: 'demeteo',
+    page: projectPages.demeteo,
     myth: { es: 'Deméter, la que hace crecer la cosecha', en: 'Demeter, who makes the harvest grow' },
     description: {
       es: 'App de escritorio de código abierto que convierte una idea en cambios de código listos para revisar. Aclara los requisitos contigo, divide el trabajo en tareas y las ejecuta en paralelo con agentes como Claude Code o Codex, en tu equipo o en un servidor. Por defecto, nada se integra sin tu aprobación.',

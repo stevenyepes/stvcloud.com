@@ -4,24 +4,32 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/fira-code';
 import '@fontsource/gfs-didot';
 import '../styles/global.css';
-import { languages, homePath, useTranslations, type Lang } from '../i18n/ui';
+import { languages, homePaths, useTranslations, type L10n, type Lang } from '../i18n/ui';
 import { profile, experience, education, pillars, skills } from '../data/profile';
 
 interface Props {
   lang: Lang;
   /** Error pages: no canonical, no structured data, not indexed. */
   noindex?: boolean;
+  /** This page's address in each language. The rest defaults to the home page's. */
+  paths?: L10n;
+  title?: string;
+  description?: string;
+  ogType?: 'profile' | 'website';
+  /** 1200 × 630. */
+  ogImage?: { src: string; alt: string };
+  jsonLd?: object;
 }
-const { lang, noindex = false } = Astro.props;
+const { lang, noindex = false, paths = homePaths, ogType = 'profile' } = Astro.props;
 const t = useTranslations(lang);
-const title = t('meta.title');
-// What the image itself says.
-const ogImageAlt = `${profile.shortName} · ${profile.headline[lang]}`;
-const canonical = new URL(homePath(lang), Astro.site);
-const ogImage = new URL(`/og-${lang}.png`, Astro.site);
+const title = Astro.props.title ?? t('meta.title');
+const description = Astro.props.description ?? t('meta.description');
+const canonical = new URL(paths[lang], Astro.site);
+// The default alt is what the image itself says.
+const og = Astro.props.ogImage ?? { src: `/og-${lang}.png`, alt: `${profile.shortName} · ${profile.headline[lang]}` };
 
 const knowsAbout = [...new Set([...pillars.map((p) => p.title[lang]), ...skills.flatMap((g) => g.items.map((i) => i[lang]))])];
-const jsonLd = {
+const jsonLd = Astro.props.jsonLd ?? {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: canonical.href,
@@ -52,23 +60,23 @@ const jsonLd = {
     <meta name="theme-color" content="#08090c" />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
-    <meta name="description" content={t('meta.description')} />
+    <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     {!noindex && Object.keys(languages).map((l) => (
-      <link rel="alternate" hreflang={l} href={new URL(homePath(l as Lang), Astro.site)} />
+      <link rel="alternate" hreflang={l} href={new URL(paths[l as Lang], Astro.site)} />
     ))}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
-    <meta property="og:type" content="profile" />
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(paths.es, Astro.site)} />}
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="stvcloud" />
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CO'} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image:alt" content={og.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

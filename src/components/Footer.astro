@@ -1,0 +1,19 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+---
+
+<footer class="wrap footer">
+  <span>© {new Date().getFullYear()} {profile.name}</span>
+  <span class="footer-links">
+    <a href={profile.links.github}>GitHub</a>
+    <a href={profile.links.linkedin}>LinkedIn</a>
+    <a href={profile.links.youtube}>YouTube</a>
+  </span>
+  <span>{t('footer.built')}</span>
+</footer>

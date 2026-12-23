@@ -273,6 +273,25 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--tone); }
 .video:hover img { box-shadow: 0 0 0 2px var(--accent); }
 .video-title { font-weight: 500; line-height: 1.4; }
 
+/* Project pages */
+.hero-shot { flex: 1.35 1 480px; min-width: 0; }
+@media (max-width: 560px) { .hero-shot { flex-basis: 100%; } }
+.shot { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line-strong); }
+/* The steps next to two portrait screenshots; below 960px the steps go on top. */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; margin-top: 40px; }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-between; gap: 28px; font-size: 16px; color: var(--ink-2); }
+.flow figure { margin: 0; }
+.flow figcaption { margin-top: 12px; }
+@media (max-width: 960px) {
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow ol { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+}
+@media (max-width: 640px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+.flow h3 { margin-bottom: 8px; font-size: 21px; font-weight: 600; color: var(--ink); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 40px 56px; }
+.split h2 { text-wrap: balance; }
+@media (max-width: 880px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
 /* Closing quote and footer */
 .closing { background: var(--field-indigo); }
 .closing-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; padding-block: 88px; }
