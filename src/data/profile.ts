@@ -51,12 +51,12 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
     value: {
-      es: 'Ayudo a los equipos a usar la IA en todo el ciclo de desarrollo, más allá del editor de código.',
-      en: 'I help teams use AI across the whole development lifecycle, beyond the code editor.',
+      es: 'Equipos que usan la IA en todo el ciclo de desarrollo, no solo en el editor de código.',
+      en: 'Teams that use AI across the whole development lifecycle, not just in the code editor.',
     },
     proof: {
-      es: 'Incorporo agentes desde la idea hasta la entrega: primero se acuerda la especificación y luego los agentes la implementan (spec-driven development). También creé Demeteo, una herramienta open source que coordina agentes de código, con aprobación humana antes de cada merge.',
-      en: 'I use agents from idea to delivery: the spec is agreed first, then agents implement it (spec-driven development). I also created Demeteo, an open source tool that orchestrates coding agents, with human approval before every merge.',
+      es: 'Trabajo con agentes desde la idea hasta la entrega: primero acordamos la especificación y después los agentes la implementan (spec-driven development). Con esa misma idea creé Demeteo, una herramienta open source que coordina agentes de código y pide aprobación humana antes de cada merge.',
+      en: 'I work with agents from idea to delivery: we agree on the spec first, then the agents implement it (spec-driven development). I built Demeteo on the same idea: an open source tool that coordinates coding agents and asks for human approval before every merge.',
     },
     scholion: {
       quote: { es: '«Das a tus discípulos apariencia de sabiduría, no la verdad.»', en: '“You offer your pupils the appearance of wisdom, not the truth of it.”' },
@@ -71,8 +71,8 @@ export const pillars: Pillar[] = [
       en: 'Rules that are checked automatically, without slowing development teams down.',
     },
     proof: {
-      es: 'Convierto las políticas en código para que cada cambio de infraestructura se valide antes de llegar a producción. También defino estándares que otros equipos pueden adoptar.',
-      en: 'I turn policies into code so every infrastructure change is checked before it reaches production. I also set standards other teams can adopt.',
+      es: 'Convierto las políticas en código, de modo que cada cambio de infraestructura se valida antes de llegar a producción. Con ese mismo enfoque defino estándares que otros equipos pueden adoptar.',
+      en: 'I turn policies into code, so every infrastructure change is checked before it reaches production. I take the same approach to the standards I set for other teams to adopt.',
     },
     scholion: {
       quote: { es: '«Si les imploro que me suelten, átenme con más cuerdas todavía.»', en: '“If I implore you to let me go, tie me with more ropes still.”' },
@@ -87,8 +87,8 @@ export const pillars: Pillar[] = [
       en: 'A cloud platform that is well designed, automated and easy to reproduce.',
     },
     proof: {
-      es: 'He liderado migraciones a AWS y contribuido a la adopción del AWS Well-Architected Framework. Trabajo con infraestructura como código, Kubernetes y serverless.',
-      en: 'I have led migrations to AWS and contributed to the adoption of the AWS Well-Architected Framework. I work with infrastructure as code, Kubernetes and serverless.',
+      es: 'He liderado migraciones a AWS y he ayudado a adoptar el AWS Well-Architected Framework. Para que todo se pueda reproducir, trabajo con infraestructura como código, Kubernetes y serverless.',
+      en: 'I have led migrations to AWS and helped teams adopt the AWS Well-Architected Framework. To keep everything reproducible, I work with infrastructure as code, Kubernetes and serverless.',
     },
     scholion: {
       quote: { es: '«Que se tengan en cuenta la firmeza, la utilidad y la belleza.»', en: '“Let account be taken of strength, utility and beauty.”' },
@@ -99,12 +99,12 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Seguridad', en: 'Security' },
     value: {
-      es: 'Menos riesgo, porque la seguridad se trabaja desde el diseño.',
-      en: 'Less risk, because security is part of the design from the start.',
+      es: 'Menos riesgo, porque la seguridad entra desde el diseño.',
+      en: 'Less risk, because security is built in from the design stage.',
     },
     proof: {
-      es: 'Aplico el mínimo privilegio en IAM, junto con gestión de secretos y cifrado. Además, integro en CI/CD el escaneo de código, dependencias e imágenes.',
-      en: 'I apply least privilege in IAM, along with secrets management and encryption. I also add code, dependency and image scanning to CI/CD.',
+      es: 'Parto del mínimo privilegio en IAM: cada quien recibe solo el acceso que necesita. A eso le sumo gestión de secretos y cifrado, y en CI/CD escaneo el código, las dependencias y las imágenes antes de desplegar.',
+      en: 'I start from least privilege in IAM: everyone gets only the access they need. On top of that come secrets management and encryption, and CI/CD scans code, dependencies and images before anything ships.',
     },
     scholion: {
       quote: { es: '«Nada en exceso.»', en: '“Nothing in excess.”' },
