@@ -7,7 +7,7 @@ export type L10n = Record<Lang, string>;
 
 export const ui = {
   es: {
-    'meta.description': 'Steven Yepes, Senior Cloud Engineer en Medellín. Ayudo a las empresas a adoptar AWS e IA con seguridad y compliance.',
+    'meta.description': 'Steven Yepes, Senior Cloud & AI Engineer y Tech Lead en Colombia. Ayudo a las empresas a adoptar AWS e IA con seguridad y compliance.',
     'nav.impact': 'Impacto',
     'nav.path': 'Trayectoria',
     'nav.projects': 'Proyectos',
@@ -15,9 +15,9 @@ export const ui = {
     'nav.contact': 'Hablemos',
     'nav.lang': 'Idioma',
     'hero.cta': 'Escríbeme por LinkedIn',
-    'hero.work': 'Ver lo que construyo',
+    'hero.work': 'Ver mis proyectos',
     'hero.constellation': 'Ideas antiguas unidas a prácticas de hoy',
-    'impact.title': 'Lo que aporto a tu empresa',
+    'impact.title': 'Lo que aporto',
     'pantheon.title': 'Proyectos',
     'pantheon.others': 'Otros repos',
     'pantheon.lede': 'Herramientas que construyo para mi propio trabajo. Sus nombres vienen de la mitología griega, y cada mito da una pista de lo que hacen.',
@@ -41,7 +41,7 @@ export const ui = {
     'footer.built': 'hecho con astro · desplegado en cloudflare',
   },
   en: {
-    'meta.description': 'Steven Yepes, Senior Cloud Engineer in Colombia. I help companies adopt AWS and AI securely and in line with compliance.',
+    'meta.description': 'Steven Yepes, Senior Cloud & AI Engineer and Tech Lead in Colombia. I help companies adopt AWS and AI securely and in line with compliance.',
     'nav.impact': 'Impact',
     'nav.path': 'Experience',
     'nav.projects': 'Projects',
@@ -49,9 +49,9 @@ export const ui = {
     'nav.contact': 'Let’s talk',
     'nav.lang': 'Language',
     'hero.cta': 'Message me on LinkedIn',
-    'hero.work': 'See what I build',
+    'hero.work': 'See my projects',
     'hero.constellation': 'Ancient ideas linked to today’s practices',
-    'impact.title': 'What I bring to your company',
+    'impact.title': 'What I bring',
     'pantheon.title': 'Projects',
     'pantheon.others': 'Other repos',
     'pantheon.lede': 'Tools I build for my own workflow. Their names come from Greek myths, in Spanish form, and each myth hints at what the tool does.',

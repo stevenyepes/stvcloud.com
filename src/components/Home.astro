@@ -95,6 +95,10 @@ const thread = [
         <h1>{profile.name.split(' ').slice(0, 1)}<br />{profile.name.split(' ').slice(1).join(' ')}</h1>
         <p class="tagline">{profile.tagline[lang]}</p>
         <p class="intro">{profile.intro[lang]}</p>
+        <p class="where">
+          <svg class="flag" viewBox="0 0 6 4" aria-hidden="true"><rect class="flag-y" width="6" height="2" /><rect class="flag-b" y="2" width="6" height="1" /><rect class="flag-r" y="3" width="6" height="1" /></svg>
+          {profile.location} · {profile.timezone}
+        </p>
         <div class="actions">
           <a class="btn btn-primary" href={profile.links.linkedin}>{t('hero.cta')}</a>
           <a class="btn" href="#proyectos">{t('hero.work')}</a>
@@ -108,13 +112,15 @@ const thread = [
         <h2>{t('impact.title')}</h2>
         <p class="lede">{profile.summary[lang]}</p>
         <div class="pillars">
-          {pillars.map((p) => (
+          {pillars.map((p, i) => (
             <article class="pillar">
               <div class="pillar-main">
+                <p class="pillar-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
                 <h3>{p.title[lang]}</h3>
                 <p class="pillar-value">{p.value[lang]}</p>
                 <p class="pillar-proof">{p.proof[lang]}</p>
               </div>
+              <div class="bridge" aria-hidden="true"><span class="orb"></span><span class="bridge-line"></span><span class="orb"></span></div>
               <aside class="scholion ancient">
                 <p class="quote">{p.scholion.quote[lang]}</p>
                 <p>{p.scholion.context[lang]}<br />{p.scholion.source[lang]}</p>
@@ -252,4 +258,5 @@ const thread = [
 <script>
   import '../scripts/figures';
   import '../scripts/thread';
+  import '../scripts/pillars';
 </script>

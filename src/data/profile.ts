@@ -7,21 +7,23 @@ export const profile = {
   /** Nombre corto: el de la marca personal, para títulos y metadatos. */
   shortName: 'Steven Yepes',
   headline: {
-    es: 'Senior Cloud Engineer · AWS, IA y seguridad',
-    en: 'Senior Cloud Engineer · AWS, AI & Security',
+    es: 'Senior Cloud & AI Engineer · Tech Lead',
+    en: 'Senior Cloud & AI Engineer · Tech Lead',
   } satisfies L10n,
-  location: 'Medellín, Colombia',
+  /** País y zona horaria, junto a la bandera en la portada. */
+  location: 'Colombia',
+  timezone: 'GMT-5',
   tagline: {
     es: 'Construyo soluciones de nube e IA, y encuentro en los clásicos griegos y romanos ideas que siguen siendo útiles.',
     en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
-    es: 'Soy Senior Cloud Engineer y Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
-    en: 'I’m a Senior Cloud Engineer and Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
+    es: 'Soy Senior Cloud & AI Engineer y Tech Lead. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
+    en: 'I’m a Senior Cloud & AI Engineer and Tech Lead. I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
   } satisfies L10n,
   summary: {
-    es: 'Estas son las áreas en las que puedo ayudarte. Cada una va acompañada de una cita clásica relacionada.',
-    en: 'These are the areas where I can help. Each one comes with a related classical quote.',
+    es: 'Cuatro áreas en las que la seguridad y el control importan tanto como la velocidad. Junto a cada una, la idea clásica que la inspira.',
+    en: 'Four areas where security and control matter as much as speed. Next to each one, the classical idea behind it.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
@@ -127,7 +129,7 @@ export interface Job {
 
 export const experience: Job[] = [
   {
-    role: same('Cloud Engineer'),
+    role: same('Tech Lead · Cloud Engineer'),
     company: 'Nortal',
     start: '2023-10',
     client: 'Bloomberg',
@@ -136,6 +138,10 @@ export const experience: Job[] = [
       en: 'I bring AI into the software development lifecycle, from ideation to delivery, on projects with cloud architectures.',
     },
     bullets: [
+      {
+        es: 'Lidero un equipo de desarrollo como tech lead.',
+        en: 'Lead a development team as tech lead.',
+      },
       {
         es: 'Aplico spec-driven development (SDD): primero acordamos qué construir y luego los agentes lo implementan.',
         en: 'Apply spec-driven development (SDD): first we agree on what to build, then agents implement it.',
