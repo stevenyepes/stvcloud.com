@@ -43,7 +43,7 @@ const outline = (side: 'from' | 'to') => 'M' + bridges.map((b) => pt(b[side])).j
   <div class="captions">
     {bridges.map((b, i) => (
       <div class="caption" data-pair={i} data-on={i === 0 ? '' : undefined}>
-        <h2>{b.title[lang]}</h2>
+        <p class="caption-title">{b.title[lang]}</p>
         <p>{b.text[lang]}</p>
         <p class="ancient">{b.source[lang]}</p>
       </div>

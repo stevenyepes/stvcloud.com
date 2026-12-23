@@ -7,6 +7,7 @@ export type L10n = Record<Lang, string>;
 
 export const ui = {
   es: {
+    'meta.title': 'Steven Yepes · Ingeniero Cloud e IA en Colombia | AWS',
     'meta.description': 'Steven Yepes, Senior Cloud & AI Engineer y Tech Lead en Colombia. Ayudo a las empresas a adoptar AWS e IA con seguridad y compliance.',
     'nav.impact': 'Impacto',
     'nav.path': 'Trayectoria',
@@ -17,8 +18,8 @@ export const ui = {
     'hero.cta': 'Escríbeme por LinkedIn',
     'hero.work': 'Ver mis proyectos',
     'hero.constellation': 'Ideas antiguas unidas a prácticas de hoy',
-    'impact.title': 'Lo que aporto',
-    'pantheon.title': 'Proyectos',
+    'impact.title': 'Experiencia en AWS, IA y seguridad',
+    'pantheon.title': 'Proyectos de IA y open source',
     'pantheon.others': 'Otros repositorios',
     'pantheon.lede': 'Herramientas que construyo para mi propio trabajo. Sus nombres vienen de la mitología griega, y cada mito da una pista de lo que hacen.',
     'status.active': 'activo',
@@ -42,6 +43,7 @@ export const ui = {
     'footer.built': 'hecho con astro · desplegado en cloudflare',
   },
   en: {
+    'meta.title': 'Steven Yepes · Senior Cloud & AI Engineer | AWS, Colombia',
     'meta.description': 'Steven Yepes, Senior Cloud & AI Engineer and Tech Lead in Colombia. I help companies adopt AWS and AI securely and in line with compliance.',
     'nav.impact': 'Impact',
     'nav.path': 'Experience',
@@ -52,8 +54,8 @@ export const ui = {
     'hero.cta': 'Message me on LinkedIn',
     'hero.work': 'See my projects',
     'hero.constellation': 'Ancient ideas linked to today’s practices',
-    'impact.title': 'What I bring',
-    'pantheon.title': 'Projects',
+    'impact.title': 'AWS, AI and security expertise',
+    'pantheon.title': 'AI and open source projects',
     'pantheon.others': 'Other repos',
     'pantheon.lede': 'Tools I build for my own workflow. Their names come from Greek myths, in Spanish form, and each myth hints at what the tool does.',
     'status.active': 'active',

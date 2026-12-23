@@ -98,6 +98,7 @@ main > section { scroll-margin-top: 64px; }
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; padding-block: 32px 72px; }
 .hero-copy { flex: 1 1 400px; min-width: 0; }
 .hero h1 { font-weight: 700; font-size: clamp(44px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.03em; }
+.role { margin-top: 14px; font: 600 18px/1.4 var(--display); color: var(--ink); }
 .tagline { margin-top: 22px; font: 25px/1.35 var(--display); color: var(--ink-3); max-width: 24em; }
 .intro { margin-top: 18px; color: var(--muted); max-width: 32em; }
 .where { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 15px; color: var(--ink-2); }
@@ -128,7 +129,7 @@ main > section { scroll-margin-top: 64px; }
 .captions { display: grid; margin-top: 28px; text-align: center; }
 .caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 400ms; }
 .caption[data-on] { visibility: visible; opacity: 1; }
-.caption h2 { font-size: 21px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+.caption .caption-title { margin-top: 0; max-width: none; color: inherit; font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
 .caption p { margin: 8px auto 0; max-width: 34em; color: var(--ink-2); }
 .caption .ancient { color: var(--accent-soft); }
 

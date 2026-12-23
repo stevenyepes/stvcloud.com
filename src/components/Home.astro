@@ -101,7 +101,8 @@ const thread = [
   <main>
     <section class="hero wrap" id="top">
       <div class="hero-copy">
-        <h1>{profile.name.split(' ').slice(0, 1)}<br />{profile.name.split(' ').slice(1).join(' ')}</h1>
+        <h1>{profile.shortName.split(' ')[0]} <br />{profile.shortName.split(' ').slice(1).join(' ')}</h1>
+        <p class="role">{profile.headline[lang]}</p>
         <p class="tagline">{profile.tagline[lang]}</p>
         <p class="intro">{profile.intro[lang]}</p>
         <p class="where">
