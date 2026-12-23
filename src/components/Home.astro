@@ -74,9 +74,9 @@ const thread = [
       <a class="brand" href={homePath(lang)}>stvcloud</a>
       <nav class="nav" aria-label="Main">
         <a href="#impacto">{t('nav.impact')}</a>
-        <a href="#panteon">{t('nav.projects')}</a>
+        <a href="#proyectos">{t('nav.projects')}</a>
         <a href="#trayectoria">{t('nav.path')}</a>
-        <a href="#canal">{t('nav.channel')}</a>
+        <a href="#youtube">{t('nav.channel')}</a>
       </nav>
       <div class="segment" role="group" aria-label={t('nav.lang')}>
         {langs.map((l) => (
@@ -97,7 +97,7 @@ const thread = [
         <p class="intro">{profile.intro[lang]}</p>
         <div class="actions">
           <a class="btn btn-primary" href={profile.links.linkedin}>{t('hero.cta')}</a>
-          <a class="btn" href="#panteon">{t('hero.work')}</a>
+          <a class="btn" href="#proyectos">{t('hero.work')}</a>
         </div>
       </div>
       <Constellation lang={lang} />
@@ -125,7 +125,7 @@ const thread = [
       </div>
     </section>
 
-    <section class="band raised" id="panteon">
+    <section class="band raised" id="proyectos">
       <div class="wrap">
         <h2>{t('pantheon.title')}</h2>
         <p class="lede">{t('pantheon.lede')}</p>
@@ -198,11 +198,11 @@ const thread = [
       </div>
     </section>
 
-    <section class="band" id="canal">
+    <section class="band" id="youtube">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>{t('channel.title')}</h2>
+            <h2 class="yt-title"><svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>{t('channel.title')}</h2>
             <p class="lede">{t('channel.lede')}</p>
           </div>
           <a class="btn" href={profile.links.youtube}>{t('channel.subscribe')}</a>

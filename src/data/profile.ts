@@ -16,12 +16,12 @@ export const profile = {
     en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
-    es: 'Soy Senior Cloud Engineer y Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción. Estoy abierto a trabajo remoto.',
-    en: 'I’m a Senior Cloud Engineer and Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely, with the right controls, from idea to production. I’m open to remote work.',
+    es: 'Soy Senior Cloud Engineer y Tech Lead en Medellín. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
+    en: 'I’m a Senior Cloud Engineer and Tech Lead in Medellín, Colombia. I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
   } satisfies L10n,
   summary: {
-    es: 'He trabajado en Seguros SURA y para Bloomberg, a través de Uruit y Nortal. En ambos casos, la seguridad y el control pesan tanto como la velocidad. Estas son las áreas en las que puedo ayudarte. Cada una va acompañada de una cita clásica relacionada.',
-    en: 'I have worked at the insurer SURA and for Bloomberg, through Uruit and Nortal. In both cases, security and control matter as much as speed. These are the areas where I can help. Each one comes with a related classical quote.',
+    es: 'Estas son las áreas en las que puedo ayudarte. Cada una va acompañada de una cita clásica relacionada.',
+    en: 'These are the areas where I can help. Each one comes with a related classical quote.',
   } satisfies L10n,
   links: {
     github: 'https://github.com/stevenyepes',
