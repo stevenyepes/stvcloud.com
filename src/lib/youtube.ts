@@ -14,7 +14,9 @@ const decode = (s: string) =>
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
 
-const RETRY_AFTER = [2_000, 5_000, 10_000];
+// When YouTube's feed server is struggling it still answers about one request in six, so
+// it is worth insisting: 9 rounds of two requests, a minute and a half of waiting at most.
+const RETRY_AFTER = [3_000, 5_000, 8_000, 10_000, 15_000, 15_000, 15_000, 15_000];
 const TIMEOUT = 10_000;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -34,8 +36,8 @@ async function get(url: string) {
   return res;
 }
 
-async function fromFeed(channelId: string): Promise<Video[]> {
-  const xml = await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`)).text();
+async function fromFeed(query: string): Promise<Video[]> {
+  const xml = await (await get(`https://www.youtube.com/feeds/videos.xml?${query}`)).text();
   const videos = xml
     .split('<entry>')
     .slice(1)
@@ -59,14 +61,20 @@ async function fromLiveSite(site: URL): Promise<Video[]> {
 }
 
 async function load(channelId: string, site?: URL): Promise<Video[]> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await fromFeed(channelId);
-    } catch (err) {
-      console.warn(`[youtube] attempt ${attempt + 1} failed: ${err}`);
-      if (attempt === RETRY_AFTER.length) break;
-      await wait(RETRY_AFTER[attempt]);
+  // The same list at two addresses, which fail independently: the channel and its uploads playlist.
+  const feeds = [`channel_id=${channelId}`, `playlist_id=${channelId.replace(/^UC/, 'UU')}`];
+  for (let round = 0; ; round++) {
+    for (const feed of feeds) {
+      try {
+        const videos = await fromFeed(feed);
+        if (round > 0) console.warn(`[youtube] got the feed in round ${round + 1}`);
+        return videos;
+      } catch (err) {
+        console.warn(`[youtube] round ${round + 1}, ${feed.split('=')[0]}: ${err}`);
+      }
     }
+    if (round === RETRY_AFTER.length) break;
+    await wait(RETRY_AFTER[round]);
   }
   if (!site) return [];
   try {
