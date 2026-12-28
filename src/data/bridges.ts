@@ -16,6 +16,41 @@ export const mast = {
   source: { es: 'Homero, Odisea XII', en: 'Homer, Odyssey XII' },
 } satisfies Record<string, L10n>;
 
+/** El mito de la caverna, en tres actos: preguntar, decidir, buscar. */
+export const cave = {
+  title: { es: 'Salir de la caverna', en: 'Leaving the cave' } satisfies L10n,
+  scene: {
+    es: 'Una persona encadenada frente a las sombras de un muro se libera, ve el fuego que las proyectaba y sale de la caverna hacia el sol',
+    en: 'A person chained before the shadows on a wall is freed, sees the fire that cast them and walks out of the cave towards the sun',
+  } satisfies L10n,
+  acts: [
+    {
+      title: { es: 'Preguntar', en: 'Question' },
+      text: {
+        es: 'Platón imaginó a unas personas encadenadas que toman por reales las sombras de un muro. El pensamiento crítico empieza con una pregunta: ¿qué las proyecta?',
+        en: 'Plato imagined people in chains who take the shadows on a wall for real things. Critical thinking starts with a question: what is casting them?',
+      },
+      source: { es: 'Platón, República VII, 514a-515c', en: 'Plato, Republic VII, 514a-515c' },
+    },
+    {
+      title: { es: 'Decidir', en: 'Decide' },
+      text: {
+        es: 'Sin cadenas, uno puede darse la vuelta y ver el fuego. Hoy las sombras también llegan en un feed o en la respuesta de una IA. Recuperar el control es mirar qué hay detrás antes de decidir.',
+        en: 'Without chains, you can turn around and see the fire. Today the shadows also come in a feed or an AI’s answer. Taking back control means looking at what is behind them before you decide.',
+      },
+      source: { es: 'Platón, República VII, 515c-e', en: 'Plato, Republic VII, 515c-e' },
+    },
+    {
+      title: { es: 'Buscar', en: 'Seek' },
+      text: {
+        es: 'Afuera, la luz deslumbra y los ojos tardan en acostumbrarse. Sócrates creía que valía la pena: «Una vida sin examen no merece ser vivida».',
+        en: 'Outside, the light dazzles and the eyes take time to adjust. Socrates thought it was worth it: “The unexamined life is not worth living.”',
+      },
+      source: { es: 'Platón, República VII, 516a-b; Apología 38a', en: 'Plato, Republic VII, 516a-b; Apology 38a' },
+    },
+  ] satisfies Record<string, L10n>[],
+};
+
 /** Frase de cierre, en la sección de contacto. */
 export const closing = {
   greek: 'ἁρμονίη ἀφανὴς φανερῆς κρείσσων',
