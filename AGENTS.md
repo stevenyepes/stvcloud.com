@@ -7,7 +7,7 @@ deployed to Cloudflare. Content lives in `src/data/`, UI strings in `src/i18n/ui
 - Every user-facing string exists in both `es` and `en`.
 - Design follows Greek painted pottery, with tokens in `src/styles/global.css`: black glaze,
   one clay accent, clay as a full field only in the hero and the closing. GFS Didot for
-  titles, GFS Neohellenic for text. No new hex values outside that file.
+  titles, GFS Neohellenic for text. Project drawings use the same clay ink, no colour per project. No new hex values outside that file.
 - Demeteo's page keeps the product's own indigo tokens, under `[data-theme='demeteo']`.
 - No resume download, PDF or print layout: removed on purpose, don't add them back.
 
