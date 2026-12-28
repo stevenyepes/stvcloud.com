@@ -37,6 +37,7 @@ export const profile = {
 /** Quién soy: la historia en primera persona, entre la portada y el impacto. */
 export const about = {
   title: { es: 'Primero entender, después construir', en: 'Understand first, then build' } satisfies L10n,
+  photoAlt: { es: 'Retrato de Steven Yepes, con gafas y camiseta negra', en: 'Portrait of Steven Yepes, wearing glasses and a black shirt' } satisfies L10n,
   text: [
     {
       es: 'Mi escuela no tenía computadores. En quinto de primaria, el papá de una compañera compró uno e invitó a su casa a los niños que quisieran aprender. Fuimos pocos. Con unas enciclopedias nos enseñaba qué era el hardware y qué era el software, y al final nos dejaba jugar un rato. Desde entonces destapo cosas para ver cómo funcionan; una de las primeras fue un minicomponente que a veces no leía los casetes.',

@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Mast from './Mast.astro';
 import Cave from './Cave.astro';
 import ProjectFigure from './ProjectFigure.astro';
+import portrait from '../assets/steven.png';
 import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
 import { profile, about, whyGreeks, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { closing, mast } from '../data/bridges';
@@ -118,7 +120,10 @@ const thread = [
       <div class="wrap about">
         {[about, whyGreeks].map((part) => (
           <div class="about-part">
-            <h2>{part.title[lang]}</h2>
+            <div>
+              <h2>{part.title[lang]}</h2>
+              {part === about && <Image class="portrait" src={portrait} alt={about.photoAlt[lang]} widths={[360, 540, 768]} sizes="(max-width: 960px) 340px, 360px" quality={85} />}
+            </div>
             <div class="about-copy">{part.text.map((p) => <p>{p[lang]}</p>)}</div>
           </div>
         ))}
