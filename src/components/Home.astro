@@ -6,7 +6,7 @@ import Mast from './Mast.astro';
 import Cave from './Cave.astro';
 import ProjectFigure from './ProjectFigure.astro';
 import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
-import { profile, about, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
+import { profile, about, whyGreeks, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { closing, mast } from '../data/bridges';
 import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
@@ -116,8 +116,12 @@ const thread = [
 
     <section class="band" id="quien-soy">
       <div class="wrap about">
-        <h2>{about.title[lang]}</h2>
-        <div class="about-copy">{about.text.map((p) => <p>{p[lang]}</p>)}</div>
+        {[about, whyGreeks].map((part) => (
+          <div class="about-part">
+            <h2>{part.title[lang]}</h2>
+            <div class="about-copy">{part.text.map((p) => <p>{p[lang]}</p>)}</div>
+          </div>
+        ))}
       </div>
     </section>
 

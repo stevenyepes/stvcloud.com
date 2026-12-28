@@ -14,8 +14,8 @@ export const profile = {
   location: 'Colombia',
   timezone: 'GMT-5',
   tagline: {
-    es: 'Construyo soluciones de nube e IA, y encuentro en los clásicos griegos y romanos ideas que siguen siendo útiles.',
-    en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
+    es: 'Construyo soluciones de nube e IA. Los mitos griegos me recuerdan que hay que cuestionar hasta las respuestas más antiguas.',
+    en: 'I build cloud and AI solutions. The Greek myths remind me to question even the oldest answers.',
   } satisfies L10n,
   intro: {
     es: 'Llevo proyectos de nube e IA desde la idea hasta producción, y acuerdo las reglas antes de escribir el código.',
@@ -49,6 +49,25 @@ export const about = {
     {
       es: 'Hoy trabajo con agentes de IA y empiezo por el mismo lugar: acordar qué hay que construir. En casa sigo destapando cosas, ahora con tres servidores y mi propio clúster de Kubernetes.',
       en: 'Today I work with AI agents and I start in the same place: agreeing on what to build. At home I am still opening things up, now with three servers and my own Kubernetes cluster.',
+    },
+  ] satisfies L10n[],
+};
+
+/** Por qué los griegos: el motivo detrás de los mitos del sitio. */
+export const whyGreeks = {
+  title: { es: 'Por qué los griegos', en: 'Why the Greeks' } satisfies L10n,
+  text: [
+    {
+      es: 'Cuando la inteligencia artificial llegó con más fuerza, me acordé de mis clases de Filosofía y de los mitos que tanto me gustaban en Hércules, La Odisea, Troya, Furia de titanes y God of War.',
+      en: 'When artificial intelligence arrived in force, I thought back to my philosophy classes and to the myths I loved in Hercules, The Odyssey, Troy, Clash of the Titans and God of War.',
+    },
+    {
+      es: 'Me recuerdan cómo desarrollamos el pensamiento crítico para no seguir a ciegas los designios de un dios. Hablan de la perseverancia para superarlo todo, y de la humildad para reconocer que solos no lograríamos nada.',
+      en: 'They remind me how we developed critical thinking so as not to blindly follow a god’s designs. They speak of the perseverance to overcome anything, and of the humility to admit we would achieve nothing alone.',
+    },
+    {
+      es: 'Nuestro valor está en la artesanía y el pensamiento. De ahí nace el deseo de ir más allá, y para eso hay que cuestionar: entender cuándo una respuesta de hace siglos fue la sencilla, pero no la correcta.',
+      en: 'Our worth lies in craft and thought. That is where the desire to go further comes from, and it takes questioning: seeing when an answer given centuries ago was the simple one, but not the right one.',
     },
   ] satisfies L10n[],
 };
