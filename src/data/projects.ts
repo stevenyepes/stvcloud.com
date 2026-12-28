@@ -5,7 +5,6 @@ export const youtubeChannelId = 'UCyFsPT8CLcyNumHRW1NhbwQ'; // @stvcloud
 
 export type Status = 'active' | 'prerelease' | 'private';
 export type Figure = 'wheat' | 'labyrinth' | 'river' | 'lyre';
-export type Tone = 'indigo' | 'magenta' | 'emerald' | 'amber';
 
 /** Projects with their own page on the site, and its address in each language. */
 export const projectPages = {
@@ -26,7 +25,6 @@ export interface PantheonEntry {
   lead?: boolean;
   /** Dibujo del mito, ver ProjectFigure.astro. */
   figure: Figure;
-  tone: Tone;
 }
 
 /**
@@ -47,7 +45,6 @@ export const pantheon: PantheonEntry[] = [
     status: 'active',
     stack: ['Rust', 'Tauri', 'React', 'TypeScript'],
     figure: 'wheat',
-    tone: 'indigo',
   },
   {
     name: 'Orfeo',
@@ -60,7 +57,6 @@ export const pantheon: PantheonEntry[] = [
     status: 'private',
     stack: ['Python', 'LLM', 'STT/TTS', 'Hyprland'],
     figure: 'lyre',
-    tone: 'amber',
   },
   {
     name: 'Teseo',
@@ -73,7 +69,6 @@ export const pantheon: PantheonEntry[] = [
     status: 'active',
     stack: ['TypeScript', 'Expo', 'Rust', 'Supabase'],
     figure: 'labyrinth',
-    tone: 'magenta',
   },
   {
     name: 'Leteo',
@@ -86,7 +81,6 @@ export const pantheon: PantheonEntry[] = [
     status: 'active',
     stack: ['Rust', 'Tauri', 'React'],
     figure: 'river',
-    tone: 'emerald',
   },
 ];
 
