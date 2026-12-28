@@ -39,12 +39,12 @@ export const about = {
   title: { es: 'Primero entender, después construir', en: 'Understand first, then build' } satisfies L10n,
   text: [
     {
-      es: 'Mi escuela no tenía computadores. En quinto de primaria, el papá de una compañera compró uno y nos invitó a unos pocos niños a su casa. Nos enseñaba con enciclopedias qué era el hardware y qué era el software, y al final nos dejaba jugar un rato. Desde entonces destapo cosas para ver cómo funcionan, empezando por el minicomponente que no leía los casetes.',
-      en: 'My school had no computers. In fifth grade, a classmate’s father bought one and invited a few of us to their house. He taught us from encyclopedias what hardware was and what software was, and at the end he let us play for a while. I have been opening things up to see how they work ever since, starting with a stereo that wouldn’t read its cassettes.',
+      es: 'Mi escuela no tenía computadores. En quinto de primaria, el papá de una compañera compró uno e invitó a su casa a los niños que quisieran aprender. Fuimos pocos. Con unas enciclopedias nos enseñaba qué era el hardware y qué era el software, y al final nos dejaba jugar un rato. Desde entonces destapo cosas para ver cómo funcionan; una de las primeras fue un minicomponente que a veces no leía los casetes.',
+      en: 'My school had no computers. In fifth grade, a classmate’s father bought one and invited any kids who wanted to learn to their house. Only a few of us went. He used encyclopedias to teach us what hardware was and what software was, and at the end he let us play for a while. I have been opening things up to see how they work ever since; one of the first was a stereo that sometimes wouldn’t play its cassettes.',
     },
     {
-      es: 'En el colegio, mi primer proyecto de software empezó en panaderías y tiendas, preguntando qué necesitaban. El programa era sencillo; lo importante era entender el negocio. Años después, al llevar productos de seguros a la nube, volvió a ser así: hablar a diario con la gente de producto y entender sus reglas antes de programarlas.',
-      en: 'In high school, my first software project started in bakeries and corner shops, asking what they needed. The program was simple; what mattered was understanding the business. Years later, moving insurance products to the cloud, it was the same again: talking to the product people every day and learning their rules before coding them.',
+      es: 'En el colegio, mi primer proyecto de software empezó en panaderías y tiendas, preguntando qué necesitaban. El programa era sencillo; lo importante era entender el negocio. Años después, cuando llevé productos de seguros a la nube, volví a lo mismo: hablar constantemente con la gente de producto y entender las reglas antes de programarlas.',
+      en: 'In high school, my first software project started in bakeries and corner shops, asking what they needed. The program was simple; what mattered was understanding the business. Years later, when I moved insurance products to the cloud, I went back to the same thing: talking constantly with the product people and understanding the rules before coding them.',
     },
     {
       es: 'Hoy trabajo con agentes de IA y empiezo por el mismo lugar: acordar qué hay que construir. En casa sigo destapando cosas, ahora con tres servidores y mi propio clúster de Kubernetes.',
@@ -58,16 +58,16 @@ export const whyGreeks = {
   title: { es: 'Por qué los griegos', en: 'Why the Greeks' } satisfies L10n,
   text: [
     {
-      es: 'Cuando la inteligencia artificial llegó con más fuerza, me acordé de mis clases de Filosofía y de los mitos que tanto me gustaban en Hércules, La Odisea, Troya, Furia de titanes y God of War.',
-      en: 'When artificial intelligence arrived in force, I thought back to my philosophy classes and to the myths I loved in Hercules, The Odyssey, Troy, Clash of the Titans and God of War.',
+      es: 'Cuando la inteligencia artificial llegó con más fuerza, recordé mis clases de filosofía y las películas, series y videojuegos que me acercaron a los mitos: Hércules, La Odisea, Troya, Furia de titanes, God of War.',
+      en: 'When artificial intelligence arrived in force, I remembered my philosophy classes and the films, series and video games that brought me to the myths: Hercules, The Odyssey, Troy, Clash of the Titans, God of War.',
     },
     {
-      es: 'Me recuerdan cómo desarrollamos el pensamiento crítico para no seguir a ciegas los designios de un dios. Hablan de la perseverancia para superarlo todo, y de la humildad para reconocer que solos no lograríamos nada.',
-      en: 'They remind me how we developed critical thinking so as not to blindly follow a god’s designs. They speak of the perseverance to overcome anything, and of the humility to admit we would achieve nothing alone.',
+      es: 'Esos mitos me recuerdan cómo los humanos desarrollamos el pensamiento crítico para no seguir ciegamente los designios de un dios. Sus enseñanzas siguen vivas después de milenios: la perseverancia para sobreponernos a todo, y la humildad para reconocer que solos no lograríamos nada.',
+      en: 'Those myths remind me how we humans developed critical thinking so that we would not blindly follow a god’s will. Their lessons are still alive after millennia: the perseverance to overcome anything, and the humility to admit that we would achieve nothing alone.',
     },
     {
-      es: 'Nuestro valor está en la artesanía y el pensamiento. De ahí nace el deseo de ir más allá, y para eso hay que cuestionar: entender cuándo una respuesta de hace siglos fue la sencilla, pero no la correcta.',
-      en: 'Our worth lies in craft and thought. That is where the desire to go further comes from, and it takes questioning: seeing when an answer given centuries ago was the simple one, but not the right one.',
+      es: 'Nuestro valor está en la artesanía y el pensamiento. De ahí nace el deseo de ir más allá, pero para eso necesitamos cuestionar y entender cuándo la respuesta que nos dieron hace siglos fue la sencilla, mas no la correcta.',
+      en: 'Our worth lies in craft and thought. That is where the desire to go further comes from, but to do that we need to question, and to understand when the answer we were given centuries ago was the simple one, not the right one.',
     },
   ] satisfies L10n[],
 };
