@@ -7,7 +7,8 @@
 const root = document.querySelector<HTMLElement>('.cave');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-if (root && !still.matches) {
+// Too short a window (a phone on its side) cannot hold the text above the scene.
+if (root && !still.matches && innerHeight >= 520) {
   const scene = root.querySelector<SVGSVGElement>('.cave-scene')!;
   const rest = scene.getAttribute('viewBox')!;
   const parts = (name: string) => [...scene.querySelectorAll<SVGElement>(`[data-part='${name}']`)];
@@ -40,10 +41,12 @@ if (root && !still.matches) {
   const SHIELD = [4, -156, 42, -148, 34, -206]; // against the glare
 
   const draw = (p: number) => {
-    // The view: at least 620 units wide, so that phones see the wall and the prisoner.
+    // The view: at least 620 units wide, so that phones see the wall and the prisoner, and
+    // far enough back that the lit wall, 348 units tall, starts below the longest text.
     const ratio = scene.clientWidth / scene.clientHeight;
-    const w = Math.max(620, 900 * ratio);
-    const h = w / ratio;
+    const text = (acts[0].offsetTop + acts[0].offsetHeight + 20) / scene.clientHeight;
+    const h = Math.max(900, 620 / ratio, 348 / Math.max(0.17, 0.84 - text));
+    const w = h * ratio;
 
     const up = ease(0.2, 0.3, p);
     const facing = lerp(-1, 1, ease(0.32, 0.38, p));

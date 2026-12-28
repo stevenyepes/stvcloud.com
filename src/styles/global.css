@@ -348,7 +348,7 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--clay); }
 .cave[data-live] .cave-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .cave[data-live] .cave-scene { position: absolute; inset: 0; height: 100%; }
 .cave[data-live] .cave-acts { position: relative; display: block; padding-block: 104px 0; }
-.cave[data-live] .cave-act { position: absolute; left: 24px; right: 24px; max-width: 34em; margin-top: 60px; opacity: 0; transition: opacity 400ms; pointer-events: none; }
+.cave[data-live] .cave-act { position: absolute; left: 24px; right: 24px; max-width: 34em; margin-top: 32px; opacity: 0; transition: opacity 400ms; pointer-events: none; }
 .cave[data-live] h2 { transition: opacity 400ms; }
 .cave[data-live] .cave-act[data-on] { opacity: 1; pointer-events: auto; }
 .cave[data-live]:not([data-act='0']) h2 { opacity: 0; }
