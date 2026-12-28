@@ -20,7 +20,7 @@ npm run build    # genera dist/
 | Proyectos del Panteón y otros repos | `src/data/projects.ts` |
 | Diseño (tokens de Demeteo) | `src/styles/global.css` |
 
-Los datos de los repos (lenguaje, estrellas, fecha) vienen de la API de GitHub y los videos del RSS de YouTube; ambos se leen al construir el sitio. El workflow se ejecuta en cada push a `main` y una vez al día.
+Los datos de los repos (lenguaje, estrellas, fecha) vienen de la API de GitHub y los videos del RSS de YouTube; ambos se leen al construir el sitio. Si YouTube no responde tras varios intentos, se usa la última lista publicada en `/videos.json`. El workflow se ejecuta en cada push a `main` y una vez al día.
 
 ## Despliegue
 

@@ -28,7 +28,8 @@ const credIcons = {
   lang: 'M4 5h16v11h-9l-4 4v-4H4z',
 };
 
-const [repos, videos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId, 4)]);
+const [repos, allVideos] = await Promise.all([fetchRepos(githubUser), fetchVideos(youtubeChannelId, Astro.site)]);
+const videos = allVideos.slice(0, 4);
 const byName = new Map(repos.map((r) => [r.name, r]));
 const ghUrl = (repo: string) => byName.get(repo)?.html_url ?? `https://github.com/${githubUser}/${repo}`;
 
