@@ -15,11 +15,11 @@ export const profile = {
   timezone: 'GMT-5',
   tagline: {
     es: 'Construyo soluciones de nube e IA. Los mitos griegos me recuerdan que hay que cuestionar hasta las respuestas más antiguas.',
-    en: 'I build cloud and AI solutions. The Greek myths remind me to question even the oldest answers.',
+    en: 'I build cloud and AI solutions. Greek myths remind me to question even the oldest answers.',
   } satisfies L10n,
   intro: {
     es: 'Llevo proyectos de nube e IA desde la idea hasta producción, y acuerdo las reglas antes de escribir el código.',
-    en: 'I take cloud and AI projects from idea to production, and I agree on the rules before writing the code.',
+    en: 'I take cloud and AI projects from idea to production, and I settle the rules before any code gets written.',
   } satisfies L10n,
   summary: {
     es: 'Cuatro áreas en las que la seguridad y el control importan tanto como la velocidad. Junto a cada una, la idea clásica que la inspira.',
@@ -41,15 +41,15 @@ export const about = {
   text: [
     {
       es: 'Mi escuela no tenía computadores. En quinto de primaria, el papá de una compañera compró uno e invitó a su casa a los niños que quisieran aprender. Fuimos pocos. Con unas enciclopedias nos enseñaba qué era el hardware y qué era el software, y al final nos dejaba jugar un rato. Desde entonces destapo cosas para ver cómo funcionan; una de las primeras fue un minicomponente que a veces no leía los casetes.',
-      en: 'My school had no computers. In fifth grade, a classmate’s father bought one and invited any kids who wanted to learn to their house. Only a few of us went. He used encyclopedias to teach us what hardware was and what software was, and at the end he let us play for a while. I have been opening things up to see how they work ever since; one of the first was a stereo that sometimes wouldn’t play its cassettes.',
+      en: 'There were no computers at my school. When I was in fifth grade, a classmate’s dad bought one and opened his home to any kid who wanted to learn. Only a handful of us showed up. He taught us about hardware and software out of a few encyclopedias, then let us play for a while. I’ve been taking things apart to see how they work ever since. One of the first was a stereo that didn’t always play my tapes.',
     },
     {
       es: 'En el colegio, mi primer proyecto de software empezó en panaderías y tiendas, preguntando qué necesitaban. El programa era sencillo; lo importante era entender el negocio. Años después, cuando llevé productos de seguros a la nube, volví a lo mismo: hablar constantemente con la gente de producto y entender las reglas antes de programarlas.',
-      en: 'In high school, my first software project started in bakeries and corner shops, asking what they needed. The program was simple; what mattered was understanding the business. Years later, when I moved insurance products to the cloud, I went back to the same thing: talking constantly with the product people and understanding the rules before coding them.',
+      en: 'My first software project, back in high school, started with walking into bakeries and corner stores and asking what they needed. The program itself was simple. What mattered was understanding the business. Years later, moving insurance products to the cloud, I was doing the same thing: talking to the product team all the time and getting the rules straight before writing any code.',
     },
     {
       es: 'Hoy trabajo con agentes de IA y empiezo por el mismo lugar: acordar qué hay que construir. En casa sigo destapando cosas, ahora con tres servidores y mi propio clúster de Kubernetes.',
-      en: 'Today I work with AI agents and I start in the same place: agreeing on what to build. At home I am still opening things up, now with three servers and my own Kubernetes cluster.',
+      en: 'These days I work with AI agents, and I still start in the same place: agreeing on what to build. At home I’m still taking things apart, only now it’s three servers and a Kubernetes cluster of my own.',
     },
   ] satisfies L10n[],
 };
@@ -60,15 +60,15 @@ export const whyGreeks = {
   text: [
     {
       es: 'Cuando la inteligencia artificial llegó con más fuerza, recordé mis clases de filosofía y las películas, series y videojuegos que me acercaron a los mitos: Hércules, La Odisea, Troya, Furia de titanes, God of War.',
-      en: 'When artificial intelligence arrived in force, I remembered my philosophy classes and the films, series and video games that brought me to the myths: Hercules, The Odyssey, Troy, Clash of the Titans, God of War.',
+      en: 'When AI really took off, I found myself thinking back to philosophy class, and to the movies, shows and video games that got me into the myths: Hercules, The Odyssey, Troy, Clash of the Titans, God of War.',
     },
     {
       es: 'Esos mitos me recuerdan cómo los humanos desarrollamos el pensamiento crítico para no seguir ciegamente los designios de un dios. Sus enseñanzas siguen vivas después de milenios: la perseverancia para sobreponernos a todo, y la humildad para reconocer que solos no lograríamos nada.',
-      en: 'Those myths remind me how we humans developed critical thinking so that we would not blindly follow a god’s will. Their lessons are still alive after millennia: the perseverance to overcome anything, and the humility to admit that we would achieve nothing alone.',
+      en: 'Those myths remind me how we learned to think critically instead of blindly following the will of a god. Their lessons have lasted thousands of years: the perseverance to get through anything, and the humility to admit we’d get nowhere alone.',
     },
     {
       es: 'Nuestro valor está en la artesanía y el pensamiento. De ahí nace el deseo de ir más allá, pero para eso necesitamos cuestionar y entender cuándo la respuesta que nos dieron hace siglos fue la sencilla, mas no la correcta.',
-      en: 'Our worth lies in craft and thought. That is where the desire to go further comes from, but to do that we need to question, and to understand when the answer we were given centuries ago was the simple one, not the right one.',
+      en: 'Our value is in our craft and our thinking. That’s where the drive to go further comes from. But getting there means asking questions, and recognizing when the answer handed down to us centuries ago was the easy one, not the right one.',
     },
   ] satisfies L10n[],
 };
@@ -123,11 +123,11 @@ export const pillars: Pillar[] = [
     title: { es: 'Cloud y plataforma', en: 'Cloud & platform' },
     value: {
       es: 'Infraestructura que se puede volver a levantar desde cero, porque está escrita en código.',
-      en: 'Infrastructure you can rebuild from scratch, because it is written as code.',
+      en: 'Infrastructure you can rebuild from scratch, because it’s all in code.',
     },
     proof: {
       es: 'He liderado migraciones a AWS y he ayudado a adoptar el AWS Well-Architected Framework. Uso serverless en producción desde sus años menos maduros, así que conozco sus ventajas y también sus límites. Trabajo con Terraform y Kubernetes, también en mi laboratorio en casa.',
-      en: 'I have led migrations to AWS and helped teams adopt the AWS Well-Architected Framework. I have used serverless in production since its less mature years, so I know its strengths and its limits too. I work with Terraform and Kubernetes, including in my homelab.',
+      en: 'I’ve led AWS migrations and helped teams adopt the AWS Well-Architected Framework. I’ve used serverless in production since its rougher early days, so I know where it shines and where it doesn’t. I work with Terraform and Kubernetes, in my homelab too.',
     },
     scholion: {
       quote: { es: '«Que se tengan en cuenta la firmeza, la utilidad y la belleza.»', en: '“Let account be taken of strength, utility and beauty.”' },
@@ -174,7 +174,7 @@ export const experience: Job[] = [
     client: 'Bloomberg',
     summary: {
       es: 'Integro la IA en el ciclo de desarrollo de software, desde la idea hasta la entrega, en proyectos con arquitecturas cloud.',
-      en: 'I bring AI into the software development lifecycle, from idea to delivery, on projects with cloud architectures.',
+      en: 'I bring AI into the software development lifecycle, from idea to delivery, on cloud-based projects.',
     },
     bullets: [
       {
@@ -203,7 +203,7 @@ export const experience: Job[] = [
     client: 'Bloomberg',
     summary: {
       es: 'Mi primer trabajo con una empresa internacional. Construí pipelines e infraestructura con Kubernetes, Terraform y CloudFormation, y apliqué lo que ya había aprendido sobre serverless.',
-      en: 'My first job with an international company. I built pipelines and infrastructure with Kubernetes, Terraform and CloudFormation, and applied what I had already learned about serverless.',
+      en: 'My first job with an international company. I built pipelines and infrastructure with Kubernetes, Terraform and CloudFormation, and put what I’d learned about serverless to work.',
     },
     bullets: [
       {
@@ -223,7 +223,7 @@ export const experience: Job[] = [
     end: '2021-04',
     summary: {
       es: 'Entré como practicante y lo primero que hice fue corregir en una tarde un error en una aplicación Java. Terminé liderando la migración de un proceso masivo de seguros, de PL/SQL a Scala y serverless.',
-      en: 'I joined as an intern, and my first task was a bug in a Java application, which I fixed in an afternoon. I ended up leading the migration of a high-volume insurance process from PL/SQL to Scala and serverless.',
+      en: 'I started as an intern. My first task was a bug in a Java app, and I fixed it in an afternoon. I went on to lead the migration of a high-volume insurance process from PL/SQL to Scala and serverless.',
     },
     bullets: [
       {
@@ -254,7 +254,7 @@ export const education: Study[] = [
     end: '2024-03',
     summary: {
       es: 'Me enfoqué en la IA generativa, sin dejar de lado la clásica: modelos de regresión y clasificación.',
-      en: 'I focused on generative AI without skipping the classical kind: regression and classification models.',
+      en: 'I focused on generative AI, without skipping the classics: regression and classification models.',
     },
   },
   {
@@ -264,7 +264,7 @@ export const education: Study[] = [
     end: '2017-12',
     summary: {
       es: 'Además de las clases, leí por mi cuenta libros de C, C++ y Java. Al final volví al hardware, con proyectos de grado sobre Arduino y sensores.',
-      en: 'Beyond the classes, I read books on C, C++ and Java on my own. At the end I came back to hardware, with final projects on Arduino and sensors.',
+      en: 'Outside class, I worked through books on C, C++ and Java on my own. My final projects brought me back to hardware, with Arduino and sensors.',
     },
   },
 ];
@@ -283,7 +283,7 @@ export const certifications: { icon: CredIcon; name: string; years?: string }[] 
 
 export const spokenLanguages: L10n[] = [
   { es: 'Español (nativo)', en: 'Spanish (native)' },
-  { es: 'Inglés (competencia profesional completa)', en: 'English (full professional)' },
+  { es: 'Inglés (competencia profesional completa)', en: 'English (full professional proficiency)' },
 ];
 
 export const skills: { group: L10n; items: L10n[] }[] = [
