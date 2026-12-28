@@ -18,8 +18,8 @@ export const profile = {
     en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
-    es: 'Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
-    en: 'I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
+    es: 'Llevo proyectos de nube e IA desde la idea hasta producción, y acuerdo las reglas antes de escribir el código.',
+    en: 'I take cloud and AI projects from idea to production, and I agree on the rules before writing the code.',
   } satisfies L10n,
   summary: {
     es: 'Cuatro áreas en las que la seguridad y el control importan tanto como la velocidad. Junto a cada una, la idea clásica que la inspira.',
@@ -32,6 +32,25 @@ export const profile = {
   },
   /** Correo público de contacto; vacío = no se muestra. */
   email: '',
+};
+
+/** Quién soy: la historia en primera persona, entre la portada y el impacto. */
+export const about = {
+  title: { es: 'Primero entender, después construir', en: 'Understand first, then build' } satisfies L10n,
+  text: [
+    {
+      es: 'Mi escuela no tenía computadores. En quinto de primaria, el papá de una compañera compró uno y nos invitó a unos pocos niños a su casa. Nos enseñaba con enciclopedias qué era el hardware y qué era el software, y al final nos dejaba jugar un rato. Desde entonces destapo cosas para ver cómo funcionan, empezando por el minicomponente que no leía los casetes.',
+      en: 'My school had no computers. In fifth grade, a classmate’s father bought one and invited a few of us to their house. He taught us from encyclopedias what hardware was and what software was, and at the end he let us play for a while. I have been opening things up to see how they work ever since, starting with a stereo that wouldn’t read its cassettes.',
+    },
+    {
+      es: 'En el colegio, mi primer proyecto de software empezó en panaderías y tiendas, preguntando qué necesitaban. El programa era sencillo; lo importante era entender el negocio. Años después, al llevar productos de seguros a la nube, volvió a ser así: hablar a diario con la gente de producto y entender sus reglas antes de programarlas.',
+      en: 'In high school, my first software project started in bakeries and corner shops, asking what they needed. The program was simple; what mattered was understanding the business. Years later, moving insurance products to the cloud, it was the same again: talking to the product people every day and learning their rules before coding them.',
+    },
+    {
+      es: 'Hoy trabajo con agentes de IA y empiezo por el mismo lugar: acordar qué hay que construir. En casa sigo destapando cosas, ahora con tres servidores y mi propio clúster de Kubernetes.',
+      en: 'Today I work with AI agents and I start in the same place: agreeing on what to build. At home I am still opening things up, now with three servers and my own Kubernetes cluster.',
+    },
+  ] satisfies L10n[],
 };
 
 export interface Pillar {
@@ -83,12 +102,12 @@ export const pillars: Pillar[] = [
   {
     title: { es: 'Cloud y plataforma', en: 'Cloud & platform' },
     value: {
-      es: 'Una nube bien diseñada, automatizada y fácil de reproducir.',
-      en: 'A cloud platform that is well designed, automated and easy to reproduce.',
+      es: 'Infraestructura que se puede volver a levantar desde cero, porque está escrita en código.',
+      en: 'Infrastructure you can rebuild from scratch, because it is written as code.',
     },
     proof: {
-      es: 'He liderado migraciones a AWS y he ayudado a adoptar el AWS Well-Architected Framework. Para que todo se pueda reproducir, trabajo con infraestructura como código, Kubernetes y serverless.',
-      en: 'I have led migrations to AWS and helped teams adopt the AWS Well-Architected Framework. To keep everything reproducible, I work with infrastructure as code, Kubernetes and serverless.',
+      es: 'He liderado migraciones a AWS y he ayudado a adoptar el AWS Well-Architected Framework. Uso serverless en producción desde sus años menos maduros, así que conozco sus ventajas y también sus límites. Trabajo con Terraform y Kubernetes, también en mi laboratorio en casa.',
+      en: 'I have led migrations to AWS and helped teams adopt the AWS Well-Architected Framework. I have used serverless in production since its less mature years, so I know its strengths and its limits too. I work with Terraform and Kubernetes, including in my homelab.',
     },
     scholion: {
       quote: { es: '«Que se tengan en cuenta la firmeza, la utilidad y la belleza.»', en: '“Let account be taken of strength, utility and beauty.”' },
@@ -163,8 +182,8 @@ export const experience: Job[] = [
     end: '2024-04',
     client: 'Bloomberg',
     summary: {
-      es: 'Optimicé la operación en AWS y ayudé a otros equipos a adoptar buenas prácticas.',
-      en: 'I optimized AWS operations and helped other teams adopt good practices.',
+      es: 'Mi primer trabajo con una empresa internacional. Construí pipelines e infraestructura con Kubernetes, Terraform y CloudFormation, y apliqué lo que ya había aprendido sobre serverless.',
+      en: 'My first job with an international company. I built pipelines and infrastructure with Kubernetes, Terraform and CloudFormation, and applied what I had already learned about serverless.',
     },
     bullets: [
       {
@@ -183,8 +202,8 @@ export const experience: Job[] = [
     start: '2017-01',
     end: '2021-04',
     summary: {
-      es: 'La base de mi carrera: desarrollar software empresarial para el sector asegurador y llevarlo a la nube.',
-      en: 'The foundation of my career: building enterprise software for the insurance sector and moving it to the cloud.',
+      es: 'Entré como practicante y lo primero que hice fue corregir en una tarde un error en una aplicación Java. Terminé liderando la migración de un proceso masivo de seguros, de PL/SQL a Scala y serverless.',
+      en: 'I joined as an intern, and my first task was a bug in a Java application, which I fixed in an afternoon. I ended up leading the migration of a high-volume insurance process from PL/SQL to Scala and serverless.',
     },
     bullets: [
       {
@@ -214,8 +233,8 @@ export const education: Study[] = [
     start: '2023-03',
     end: '2024-03',
     summary: {
-      es: 'Profundicé en cómo apoyar la transformación digital de las empresas con la nube y la IA.',
-      en: 'I studied in depth how to support companies’ digital transformation with cloud and AI.',
+      es: 'Me enfoqué en la IA generativa, sin dejar de lado la clásica: modelos de regresión y clasificación.',
+      en: 'I focused on generative AI without skipping the classical kind: regression and classification models.',
     },
   },
   {
@@ -223,6 +242,10 @@ export const education: Study[] = [
     school: 'Universidad de Antioquia',
     start: '2011-01',
     end: '2017-12',
+    summary: {
+      es: 'Además de las clases, leí por mi cuenta libros de C, C++ y Java. Al final volví al hardware, con proyectos de grado sobre Arduino y sensores.',
+      en: 'Beyond the classes, I read books on C, C++ and Java on my own. At the end I came back to hardware, with final projects on Arduino and sensors.',
+    },
   },
 ];
 

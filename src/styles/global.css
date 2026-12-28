@@ -178,6 +178,10 @@ main > section { scroll-margin-top: 64px; }
 /* Bands */
 .band { border-top: 1px solid var(--line-strong); padding-block: 80px; }
 .raised { background: var(--bg-bar); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px 48px; }
+.about h2 { text-wrap: balance; }
+.about-copy { display: grid; gap: 1em; max-width: 40em; color: var(--ink-2); }
+@media (max-width: 960px) { .about { grid-template-columns: minmax(0, 1fr); } }
 /* YouTube icon: monochrome, as the brand guidelines allow on dark backgrounds */
 .yt-title { display: flex; align-items: center; gap: 14px; }
 .yt-icon { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; }
