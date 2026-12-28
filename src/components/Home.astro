@@ -1,12 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Mast from './Mast.astro';
 import Cave from './Cave.astro';
 import ProjectFigure from './ProjectFigure.astro';
+import portrait from '../assets/steven.png';
 import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
-import { profile, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
+import { profile, about, whyGreeks, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
 import { closing, mast } from '../data/bridges';
 import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
@@ -111,6 +113,20 @@ const thread = [
             <p class="ancient accent-soft">{mast.source[lang]}</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="band" id="quien-soy">
+      <div class="wrap about">
+        {[about, whyGreeks].map((part) => (
+          <div class="about-part">
+            <div>
+              <h2>{part.title[lang]}</h2>
+              {part === about && <Image class="portrait" src={portrait} alt={about.photoAlt[lang]} widths={[360, 540, 768]} sizes="(max-width: 960px) 340px, 360px" quality={85} />}
+            </div>
+            <div class="about-copy">{part.text.map((p) => <p>{p[lang]}</p>)}</div>
+          </div>
+        ))}
       </div>
     </section>
 

@@ -28,7 +28,7 @@ export const cave = {
       title: { es: 'Preguntar', en: 'Question' },
       text: {
         es: 'Platón imaginó a unas personas encadenadas que toman por reales las sombras de un muro. El pensamiento crítico empieza con una pregunta: ¿qué las proyecta?',
-        en: 'Plato imagined people in chains who take the shadows on a wall for real things. Critical thinking starts with a question: what is casting them?',
+        en: 'Plato imagined people in chains who mistake the shadows on a wall for the real thing. Critical thinking starts with a question: what’s casting them?',
       },
       source: { es: 'Platón, República VII, 514a-515c', en: 'Plato, Republic VII, 514a-515c' },
     },
@@ -36,7 +36,7 @@ export const cave = {
       title: { es: 'Decidir', en: 'Decide' },
       text: {
         es: 'Sin cadenas, uno puede darse la vuelta y ver el fuego. Hoy las sombras también llegan en un feed o en la respuesta de una IA. Recuperar el control es mirar qué hay detrás antes de decidir.',
-        en: 'Without chains, you can turn around and see the fire. Today the shadows also come in a feed or an AI’s answer. Taking back control means looking at what is behind them before you decide.',
+        en: 'Without the chains, you can turn around and see the fire. Today the shadows also show up in a feed or in an AI’s answer. Taking back control means looking at what’s behind them before you decide.',
       },
       source: { es: 'Platón, República VII, 515c-e', en: 'Plato, Republic VII, 515c-e' },
     },
@@ -44,7 +44,7 @@ export const cave = {
       title: { es: 'Buscar', en: 'Seek' },
       text: {
         es: 'Afuera, la luz deslumbra y los ojos tardan en acostumbrarse. Sócrates creía que valía la pena: «Una vida sin examen no merece ser vivida».',
-        en: 'Outside, the light dazzles and the eyes take time to adjust. Socrates thought it was worth it: “The unexamined life is not worth living.”',
+        en: 'Outside, the light is blinding and your eyes take time to adjust. Socrates thought it was worth it: “The unexamined life is not worth living.”',
       },
       source: { es: 'Platón, República VII, 516a-b; Apología 38a', en: 'Plato, Republic VII, 516a-b; Apology 38a' },
     },
