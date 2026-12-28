@@ -1,0 +1,73 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const t = useTranslations(Astro.props.lang);
+
+/* Odysseus at the mast, in the black-figure manner: black silhouettes on clay, details
+   incised in clay, and the rope in the added white that vase painters used. */
+const rowers = [420, 490, 560, 800, 870, 940];
+const oars = [400, 470, 540, 610, 680, 750, 820, 890];
+---
+
+<svg class="mast" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label={t('hero.scene')}>
+  <defs>
+    <pattern id="waves" width="48" height="60" patternUnits="userSpaceOnUse" y="400">
+      <path class="fig" d="M0 40V26C4 6 30 0 36 16C39 28 24 32 22 21C16 32 30 38 48 26V40Z" />
+    </pattern>
+    <g id="rower">
+      <path class="fig" d="M-15 0C-20 -26 -12 -46 4 -50C20 -48 24 -22 20 0Z" />
+      <path class="fig" d="M-2 -46L-2 -58C-12 -56 -14 -52 -16 -44C-18 -54 -16 -60 -15 -64L-20 -66L-14 -72C-12 -84 12 -86 15 -70C16 -60 10 -56 9 -46Z" />
+      <path class="limb" d="M4 -38L-20 -20L-42 -24" />
+      <path class="cut" d="M10 -40C2 -34 -4 -28 -16 -21M-12 -72C-4 -76 6 -76 14 -70M-8 -12C2 -8 10 -8 19 -11" />
+      <circle class="cut" cx="4" cy="-66" r="3" />
+    </g>
+    <g id="siren">
+      <path class="limb" d="M46 20L40 52M62 20L60 52M30 52H46M50 52H66" />
+      <path class="fig" d="M-8 -34C-10 -10 4 24 48 26C78 26 98 12 164 22L150 8L168 2C124 -4 96 -22 60 -24C36 -26 18 -26 10 -38Z" />
+      <path class="fig" d="M-10 -28C-8 -36 -10 -40 -16 -40L-18 -46L-24 -49L-18 -58C-16 -76 12 -80 18 -62C22 -48 30 -40 26 -26C18 -28 14 -34 10 -40L10 -26Z" />
+      <path class="fig" d="M34 -14C36 -58 82 -96 142 -98C130 -88 130 -82 134 -76C120 -72 116 -66 118 -58C104 -54 100 -48 100 -40C88 -34 78 -20 66 -6Z" />
+      <path class="cut" d="M46 -18C54 -50 84 -76 122 -86M56 -16C66 -42 88 -58 112 -66M64 -14C72 -30 84 -40 96 -46M36 -14C48 -6 58 -6 68 -8M-17 -58C-6 -64 8 -64 18 -60M96 4L148 14M90 12L140 18M-15 -49L-9 -51" />
+    </g>
+  </defs>
+
+  {/* Rocks, with a siren on each and a third in the air */}
+  <path class="fig" d="M0 440V262L38 250L66 268L104 262L132 296L126 330L160 356L172 440Z" />
+  <path class="cut" d="M20 284L52 300L48 340M84 290L98 322L80 360M116 350L134 384" />
+  <path class="fig" d="M1440 440V214L1398 204L1366 222L1318 216L1290 250L1298 292L1262 322L1244 440Z" />
+  <path class="cut" d="M1410 236L1382 262L1392 306M1340 246L1326 286L1346 330M1300 330L1284 372M1400 350L1376 392" />
+  <use href="#siren" transform="translate(112 210) scale(-1 1)" />
+  <use href="#siren" transform="translate(1318 166)" />
+  <use href="#siren" transform="translate(950 112) rotate(-12) scale(.82)" />
+
+  {/* Rigging, mast and furled sail */}
+  <path class="rig" d="M700 44L306 236M700 44L1050 262M560 74L520 296M840 74L880 296" />
+  <path class="fig" d="M692 34H708V300H692Z" />
+  <path class="fig" d="M530 60C556 50 844 50 870 60L866 70C850 92 826 92 812 76C798 96 772 96 758 78C744 98 716 98 700 80C684 98 656 98 642 78C628 96 602 96 588 76C574 92 550 92 534 70Z" />
+  <path class="cut" d="M588 58V76M642 56V78M700 56V80M758 56V78M812 58V76M552 66C560 72 570 74 578 70M606 68C616 76 626 76 634 70M660 68C670 78 682 78 690 72M718 72C728 78 738 78 748 70M774 72C784 78 794 76 802 70M826 70C836 76 846 74 854 68" />
+
+  {/* Crew, their ears sealed with wax */}
+  {rowers.map((x) => <use href="#rower" transform={`translate(${x} 300)`} />)}
+
+  {/* Odysseus */}
+  <path class="fig" d="M664 300L672 238C668 214 662 196 660 168C662 154 682 152 692 150L708 150C718 152 738 154 740 168C738 196 732 214 728 238L738 300H712L700 246L690 300Z" />
+  <path class="fig" d="M690 154L692 140C680 130 678 106 694 98C710 92 724 100 724 112L732 118L726 124L729 134C734 144 734 156 728 166C718 162 712 156 708 152Z" />
+  <path class="cut" d="M684 118C694 106 712 104 723 110M710 116L718 114M702 122C704 134 708 144 716 150M716 134L722 150M674 236C690 244 710 244 726 236M688 244L682 292M712 244L722 292" />
+  <path class="rope" pathLength="1" d="M660 170L742 184L659 198L740 212L664 226L734 240L666 254L732 266" />
+
+  {/* Ship: stern to the left, a boar-headed ram to the right */}
+  <path class="limb" d="M282 196C262 178 262 152 286 138M284 200C276 178 284 158 306 152M290 204C288 188 300 172 322 170" />
+  <path class="fig" d="M284 188C272 226 288 280 338 298L1010 298C1040 296 1050 274 1052 232C1074 256 1082 290 1076 318L1096 312L1102 326L1142 336V356L1080 362C1050 384 1000 390 960 390L440 390C340 390 270 326 262 246C260 218 268 198 284 188Z" />
+  <path class="cut" d="M322 312C330 314 336 314 344 314H1010C1040 312 1056 296 1062 276M352 372C384 380 420 380 440 380H960C1000 380 1032 374 1056 362M1112 342H1140M294 232C300 262 312 284 330 294" />
+  <path class="cut eye" d="M990 344C1004 324 1032 324 1048 340C1032 358 1006 358 990 344Z" />
+  <circle class="clay" cx="1019" cy="341" r="8" />
+  {oars.map((x) => <path class="cut" d={`M${x + 34} 330L${x + 10} 389`} />)}
+  {oars.map((x) => <path class="limb" d={`M${x + 10} 388L${x} 414`} />)}
+  <rect x="-48" y="400" width="1536" height="40" fill="url(#waves)" />
+
+  {/* Painters wrote the names beside the figures */}
+  <text class="name" x="750" y="198" lang="grc">ΟΔΥΣΣΕΥΣ</text>
+  <text class="name" x="1190" y="92" lang="grc">ΣΕΙΡΗΝΕΣ</text>
+</svg>

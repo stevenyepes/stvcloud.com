@@ -3,6 +3,8 @@ import '@fontsource-variable/outfit';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fira-code';
 import '@fontsource/gfs-didot';
+import '@fontsource/gfs-neohellenic/400.css';
+import '@fontsource/gfs-neohellenic/700.css';
 import '../styles/global.css';
 import { languages, homePaths, useTranslations, type L10n, type Lang } from '../i18n/ui';
 import { profile, experience, education, pillars, skills } from '../data/profile';
@@ -19,8 +21,10 @@ interface Props {
   /** 1200 × 630. */
   ogImage?: { src: string; alt: string };
   jsonLd?: object;
+  /** Demeteo's page keeps the product's own colours and type. */
+  theme?: 'demeteo';
 }
-const { lang, noindex = false, paths = homePaths, ogType = 'profile' } = Astro.props;
+const { lang, noindex = false, paths = homePaths, ogType = 'profile', theme } = Astro.props;
 const t = useTranslations(lang);
 const title = Astro.props.title ?? t('meta.title');
 const description = Astro.props.description ?? t('meta.description');
@@ -53,11 +57,11 @@ const jsonLd = Astro.props.jsonLd ?? {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#08090c" />
+    <meta name="theme-color" content={theme === 'demeteo' ? '#08090c' : '#14100e'} />
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />

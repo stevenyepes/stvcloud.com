@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import Constellation from './Constellation.astro';
+import Mast from './Mast.astro';
 import ProjectFigure from './ProjectFigure.astro';
 import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
 import { profile, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
-import { closing } from '../data/bridges';
+import { closing, mast } from '../data/bridges';
 import { pantheon, others, githubUser, youtubeChannelId } from '../data/projects';
 import { fetchRepos } from '../lib/github';
 import { fetchVideos } from '../lib/youtube';
@@ -83,38 +83,47 @@ const thread = [
   <Header lang={lang} paths={paths} />
 
   <main>
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <h1>{profile.shortName.split(' ')[0]} <br />{profile.shortName.split(' ').slice(1).join(' ')}</h1>
-        <p class="role">{profile.headline[lang]}</p>
+    <section class="vase" id="top">
+      <div class="wrap vase-copy">
+        <h1>{profile.shortName}</h1>
+        <div class="vase-who">
+          <p class="role">{profile.headline[lang]}</p>
+          <p class="where">
+            <svg class="flag" viewBox="0 0 6 4" aria-hidden="true"><rect class="flag-y" width="6" height="2" /><rect class="flag-b" y="2" width="6" height="1" /><rect class="flag-r" y="3" width="6" height="1" /></svg>
+            {profile.location} · {profile.timezone}
+          </p>
+        </div>
         <p class="tagline">{profile.tagline[lang]}</p>
-        <p class="intro">{profile.intro[lang]}</p>
-        <p class="where">
-          <svg class="flag" viewBox="0 0 6 4" aria-hidden="true"><rect class="flag-y" width="6" height="2" /><rect class="flag-b" y="2" width="6" height="1" /><rect class="flag-r" y="3" width="6" height="1" /></svg>
-          {profile.location} · {profile.timezone}
-        </p>
         <div class="actions">
           <a class="btn btn-primary" href={profile.links.linkedin}>{t('hero.cta')}</a>
           <a class="btn" href="#proyectos">{t('hero.work')}</a>
         </div>
       </div>
-      <Constellation lang={lang} />
+      <Mast lang={lang} />
+      <svg class="meander" aria-hidden="true"><defs><pattern id="key" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 31H31V5H10V21H20V13" /></pattern></defs><rect width="100%" height="36" fill="url(#key)" /></svg>
+      <div class="legend">
+        <div class="wrap legend-inner">
+          <p class="legend-title">{mast.title[lang]}</p>
+          <div>
+            <p>{mast.text[lang]}</p>
+            <p class="ancient accent-soft">{mast.source[lang]}</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="band" id="impacto">
       <div class="wrap">
         <h2>{t('impact.title')}</h2>
-        <p class="lede">{profile.summary[lang]}</p>
+        <p class="lede">{profile.intro[lang]} {profile.summary[lang]}</p>
         <div class="pillars">
-          {pillars.map((p, i) => (
+          {pillars.map((p) => (
             <article class="pillar">
-              <div class="pillar-main">
-                <p class="pillar-n mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-                <h3>{p.title[lang]}</h3>
+              <h3>{p.title[lang]}</h3>
+              <div>
                 <p class="pillar-value">{p.value[lang]}</p>
                 <p class="pillar-proof">{p.proof[lang]}</p>
               </div>
-              <div class="bridge" aria-hidden="true"><span class="orb"></span><span class="bridge-line"></span><span class="orb"></span></div>
               <aside class="scholion ancient">
                 <p class="quote">{p.scholion.quote[lang]}</p>
                 <p>{p.scholion.context[lang]}<br />{p.scholion.source[lang]}</p>
@@ -233,11 +242,11 @@ const thread = [
       <div class="wrap closing-inner">
         <div class="closing-quote">
           <p class="greek ancient" lang="grc">{closing.greek}</p>
-          <p class="closing-translation">{closing.translation[lang]} <span class="accent-soft">{closing.source[lang]}</span></p>
+          <p class="closing-translation">{closing.translation[lang]} {closing.source[lang]}</p>
         </div>
         <div class="closing-cta">
           <h2>{t('contact.title')}</h2>
-          <a class="btn btn-light" href={profile.links.linkedin}>{t('hero.cta')}</a>
+          <a class="btn btn-primary" href={profile.links.linkedin}>{t('hero.cta')}</a>
           {profile.email && <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>}
         </div>
       </div>
@@ -250,5 +259,4 @@ const thread = [
 <script>
   import '../scripts/figures';
   import '../scripts/thread';
-  import '../scripts/pillars';
 </script>

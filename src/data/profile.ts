@@ -18,8 +18,8 @@ export const profile = {
     en: 'I build cloud and AI solutions, and I find ideas in the Greek and Roman classics that are still useful today.',
   } satisfies L10n,
   intro: {
-    es: 'Soy Senior Cloud & AI Engineer y Tech Lead. Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
-    en: 'I’m a Senior Cloud & AI Engineer and Tech Lead. I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
+    es: 'Ayudo a las empresas a adoptar la nube y la IA con seguridad y control, desde la idea hasta producción.',
+    en: 'I help companies adopt cloud and AI securely, with the right controls, from idea to production.',
   } satisfies L10n,
   summary: {
     es: 'Cuatro áreas en las que la seguridad y el control importan tanto como la velocidad. Junto a cada una, la idea clásica que la inspira.',
