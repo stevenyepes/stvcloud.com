@@ -16,7 +16,7 @@ npm run build    # genera dist/
 |---|---|
 | CV: resumen, áreas de impacto, experiencia, educación, skills | `src/data/profile.ts` |
 | Textos de la interfaz (ES/EN) | `src/i18n/ui.ts` |
-| Escena del inicio y frase de cierre | `src/data/bridges.ts` |
+| Escena del inicio, caverna y frase de cierre | `src/data/bridges.ts` |
 | Proyectos del Panteón y otros repos | `src/data/projects.ts` |
 | Diseño (tokens de Demeteo) | `src/styles/global.css` |
 

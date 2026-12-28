@@ -318,6 +318,44 @@ a.god:hover { color: var(--ink-2); box-shadow: 0 0 0 1px var(--clay); }
 .split h2 { text-wrap: balance; }
 @media (max-width: 880px) { .split { grid-template-columns: minmax(0, 1fr); } }
 
+/* The cave. At rest (no script, or reduced motion) it is one still, the moment of stepping
+   out, with the three acts below. scripts/cave.ts sets data-live: the stage then sticks,
+   and scrolling tells the story. */
+.cave { position: relative; background: var(--bg-well); }
+.cave-scene { display: block; width: 100%; height: clamp(320px, 45vw, 620px); }
+.cave-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; padding-block: 56px 80px; }
+.cave-acts h2 { grid-column: 1 / -1; }
+.cave-acts h3 { margin-bottom: 10px; font: 30px/1.15 var(--title); font-size-adjust: none; }
+.cave-acts .ancient { margin-top: 10px; color: var(--accent-soft); font-size: 15px; }
+@media (max-width: 800px) { .cave-acts { grid-template-columns: minmax(0, 1fr); } }
+.cave .rock, .cave .glow { fill: none; stroke: var(--clay); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cave .rock { stroke-opacity: 0.35; }
+.cave .lit { fill: var(--clay); }
+.cave .shade { fill: var(--bg-well); }
+.cave .pole { stroke: var(--clay); stroke-width: 4; }
+.cave .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite alternate; }
+.cave .flame.inner { fill: var(--bone); animation-duration: 0.7s; }
+@keyframes flicker { from { transform: scale(1, 0.94) skewX(-2deg); } to { transform: scale(0.95, 1.06) skewX(3deg); } }
+.cave .chain { fill: none; stroke: var(--bone); stroke-width: 4; stroke-dasharray: 7 4; }
+.cave .sun { fill: var(--bone); }
+.person { --body: var(--clay); --mark: var(--bg-well); }
+.person.outside { --body: var(--bg); --mark: var(--clay); }
+/* The outline keeps the walker apart from whatever he passes in front of. */
+.person .skin { fill: var(--body); stroke: var(--mark); stroke-width: 6; paint-order: stroke; }
+.person .bone { fill: none; stroke: var(--body); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.person .fold { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linecap: round; }
+.cave[data-live] { height: 380vh; }
+.cave[data-live] .cave-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cave[data-live] .cave-scene { position: absolute; inset: 0; height: 100%; }
+.cave[data-live] .cave-acts { position: relative; display: block; padding-block: 104px 0; }
+.cave[data-live] .cave-act { position: absolute; left: 24px; right: 24px; max-width: 34em; margin-top: 60px; opacity: 0; transition: opacity 400ms; pointer-events: none; }
+.cave[data-live] h2 { transition: opacity 400ms; }
+.cave[data-live] .cave-act[data-on] { opacity: 1; pointer-events: auto; }
+.cave[data-live]:not([data-act='0']) h2 { opacity: 0; }
+.cave[data-live] .cave-act:not(:first-of-type) { margin-top: -40px; }
+.cave[data-live] .cave-act:not(:first-of-type) h3 { font-size: clamp(36px, 5vw, 60px); }
+.cave[data-live] .cave-act:last-child, .cave[data-live] .cave-act:last-child .ancient { color: var(--bg); }
+
 /* Closing quote and footer */
 .closing { background: var(--clay); color: var(--bg); }
 .closing-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px; padding-block: 88px; }

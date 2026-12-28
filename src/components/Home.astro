@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import Mast from './Mast.astro';
+import Cave from './Cave.astro';
 import ProjectFigure from './ProjectFigure.astro';
 import { homePaths, useTranslations, type Lang, type UiKey } from '../i18n/ui';
 import { profile, pillars, experience, education, skills, certifications, spokenLanguages } from '../data/profile';
@@ -238,6 +239,8 @@ const thread = [
       </div>
     </section>
 
+    <Cave lang={lang} />
+
     <section class="closing" id="contacto">
       <div class="wrap closing-inner">
         <div class="closing-quote">
@@ -259,4 +262,5 @@ const thread = [
 <script>
   import '../scripts/figures';
   import '../scripts/thread';
+  import '../scripts/cave';
 </script>

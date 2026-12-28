@@ -1,0 +1,110 @@
+---
+import { cave } from '../data/bridges';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+/* The world is laid out left to right: the wall with the shadows, the prisoners, the low
+   wall with the figures, the fire, the way up and the daylight. scripts/cave.ts moves the
+   camera and the walker, and has its own copy of the ground's height. */
+const mouth = 'M1800 -2000L1788 120L1826 210L1796 300L1840 392L1812 480L1852 566L1838 640L1866 730L1840 830L1872 2600H6000V-2000Z';
+const things = [
+  // amphora, horse, bird
+  'M-13 -92H13L9 -78C30 -66 28 -34 7 -8L12 0H-12L-7 -8C-28 -34 -30 -66 -9 -78ZM-10 -80C-32 -84 -34 -54 -22 -50L-20 -55C-26 -60 -24 -74 -9 -74ZM10 -80C32 -84 34 -54 22 -50L20 -55C26 -60 24 -74 9 -74Z',
+  'M-46 0L-42 -38C-52 -44 -56 -30 -58 -14C-66 -36 -56 -58 -36 -56C-16 -52 2 -54 14 -58C20 -76 30 -88 44 -92L46 -100L52 -90C60 -84 66 -74 70 -66L62 -60L48 -66C42 -56 40 -44 34 -36L38 0H28L22 -30C6 -24 -14 -24 -28 -30L-36 0Z',
+  'M-52 -30C-30 -34 -20 -44 -6 -50C-14 -70 -34 -84 -50 -88C-22 -96 8 -84 16 -54C26 -56 32 -64 42 -62L56 -54L42 -50C36 -30 12 -18 -12 -22C-26 -22 -40 -24 -52 -30Z',
+];
+const head = 'M-10 6L-9 -12C-21 -20 -20 -46 -4 -52C12 -56 22 -46 22 -36L30 -28L23 -25L26 -13C28 -3 26 7 20 15C12 13 6 9 4 4L6 8Z';
+const headMarks = 'M-17 -34C-6 -44 10 -46 21 -40M10 -30L17 -32M4 -14C8 -2 12 6 17 9';
+const sitting = 'M-48 -98C-66 -60 -62 -20 -54 0L48 0C66 -70 14 -64 -12 -102Z';
+---
+
+<section class="cave" id="caverna" aria-labelledby="cave-title">
+  <div class="cave-stage">
+    <svg class="cave-scene" viewBox="1230 60 1240 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label={cave.scene[lang]}>
+      <defs>
+        <clipPath id="cave-out"><path d={mouth} /></clipPath>
+        <clipPath id="cave-in"><path d="M-2000 -2000H1800L1788 120L1826 210L1796 300L1840 392L1812 480L1852 566L1838 640L1866 730L1840 830L1872 2600H-2000Z" /></clipPath>
+        <clipPath id="cave-wall"><path d="M30 742L18 640L44 560L26 470L70 424L170 436L262 412L350 440L372 520L356 610L378 690L364 742Z" /></clipPath>
+      </defs>
+
+      <path class="rock" d="M1440 238L1600 250L1788 120M1560 290L1640 296" />
+      <path class="glow" d="M-900 760H1420C1560 760 1680 640 1838 640" />
+
+      {/* The lit wall and its shadows */}
+      <g clip-path="url(#cave-wall)">
+        <rect class="lit" x="0" y="400" width="400" height="360" />
+        <g data-part="shadows">
+          {[0, 1, 2, 0, 1, 2].map((k, i) => <path class="shade" d={things[k]} transform={`translate(${-250 + i * 190} 690) scale(1.75)`} />)}
+        </g>
+      </g>
+
+      {/* Two who stay */}
+      {[425, 705].map((x) => (
+        <g class="person" transform={`translate(${x} 760) scale(-1 1)`}>
+          <path class="chain" d="M-34 -100L-92 0" />
+          <path class="skin" d={sitting} />
+          <path class="fold" d="M-40 -86C-46 -56 -30 -30 20 -20M-50 -50C-40 -24 -20 -10 10 -6" />
+          <g transform="translate(-30 -104)"><path class="skin" d={head} /><path class="fold" d={headMarks} /></g>
+        </g>
+      ))}
+
+      {/* The low wall, the figures carried above it and the fire */}
+      <g data-part="figures">
+        {[0, 1, 2].map((i) => (
+          <g transform={`translate(${900 + i * 110} 590)`}><path class="pole" d="M0 -10V110" /><path class="lit" d={things[i]} /></g>
+        ))}
+      </g>
+      <path class="shade" d="M850 760V664H1170V760Z" />
+      <path class="glow" d="M850 760V664H1170V760M850 696H1170M850 728H1170M930 664V696M1050 664V696M890 696V728M1000 696V728M1110 696V728M940 728V760M1060 728V760" />
+      <g transform="translate(1310 760)">
+        <path class="lit flame" d="M-44 -12C-66 -60 -30 -84 -34 -124C-8 -108 -6 -84 -2 -70C8 -96 2 -130 14 -156C40 -118 34 -92 38 -72C46 -80 46 -90 46 -98C68 -62 60 -30 44 -12Z" />
+        <path class="flame inner" d="M-18 -12C-28 -40 -8 -50 -4 -76C16 -56 26 -34 16 -12Z" />
+        <path class="lit" d="M-62 0L-56 -14L58 -14L64 0ZM-50 -14L44 -30L48 -20L-20 -8Z" />
+      </g>
+
+      {/* Outside */}
+      <path class="lit" d={mouth} />
+      <g clip-path="url(#cave-out)">
+        <g data-part="sun" transform="translate(2300 400)"><circle class="sun" r="84" /></g>
+        <path class="lit" d="M1700 640H6000V2600H1700Z" />
+        <path class="limb" d="M1700 640H6000" />
+        <g data-part="tree" transform="translate(2130 640)">
+          <path class="fig" d="M-22 0C-8 -30 -22 -60 -8 -96C-24 -124 -48 -132 -64 -150L-58 -156C-38 -142 -18 -138 -4 -118C0 -146 -8 -170 -4 -196L4 -196C6 -170 8 -146 10 -122C26 -142 44 -146 62 -164L68 -158C54 -140 30 -122 18 -96C10 -60 24 -30 30 0Z" />
+          {[[-84, -164, -30], [-60, -190, 20], [-96, -136, -70], [-30, -216, -10], [0, -236, 0], [34, -220, 20], [66, -196, 10], [92, -170, 40], [100, -140, 70], [-44, -160, 40], [44, -176, -30], [16, -196, 50], [-18, -190, -50], [-70, -118, -100], [76, -122, 110]].map(([x, y, r]) => (
+            <path class="fig" transform={`translate(${x} ${y}) rotate(${r})`} d="M0 26C-3 10 -3 -10 0 -26M0 -34C9 -22 9 -10 0 0C-9 -10 -9 -22 0 -34ZM2 -4C16 -14 24 -12 30 -20C32 -4 18 6 2 4ZM-2 -4C-16 -14 -24 -12 -30 -20C-32 -4 -18 6 -2 4ZM2 16C16 6 22 8 28 0C30 16 18 24 2 22ZM-2 16C-16 6 -22 8 -28 0C-30 16 -18 24 -2 22Z" />
+          ))}
+        </g>
+      </g>
+
+      {/* The one who leaves: red-figure inside the cave, black-figure outside it */}
+      <path class="chain" data-part="chain" d="M494 760H590" />
+      {['inside', 'outside'].map((side) => (
+        <g clip-path={side === 'inside' ? 'url(#cave-in)' : 'url(#cave-out)'}>
+          <g class:list={['person', side]} data-part="walker" transform="translate(1828 640)">
+            <path class="bone" data-part="leg" d="M0 -84L2 -5H16" transform="rotate(20 0 -84)" />
+            <path class="bone" data-part="leg" d="M0 -84L2 -5H16" transform="rotate(-20 0 -84)" />
+            <path class="skin" data-part="cloak" d="M-26 -170C-40 -120 -42 -70 -36 -34L34 -34C40 -80 36 -130 20 -174Z" />
+            <path class="fold" data-part="folds" d="M14 -164C-10 -140 -26 -110 -30 -60M20 -140C2 -110 -10 -80 -12 -42M26 -106C18 -84 10 -62 10 -42" />
+            <g data-part="head" transform="translate(0 -176)"><path class="skin" d={head} /><path class="fold" d={headMarks} /></g>
+            <path class="bone" data-part="arm" d="M4 -156L42 -148L34 -206" />
+          </g>
+        </g>
+      ))}
+    </svg>
+
+    <div class="wrap cave-acts">
+      <h2 id="cave-title">{cave.title[lang]}</h2>
+      {cave.acts.map((a) => (
+        <article class="cave-act">
+          <h3>{a.title[lang]}</h3>
+          <p>{a.text[lang]}</p>
+          <p class="ancient">{a.source[lang]}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
