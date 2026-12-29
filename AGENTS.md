@@ -9,6 +9,9 @@ deployed to Cloudflare. Content lives in `src/data/`, UI strings in `src/i18n/ui
   one clay accent, clay as a full field only in the hero, the way out of the cave and the closing. GFS Didot for
   titles, GFS Neohellenic for text. Project drawings use the same clay ink, no colour per project. No new hex values outside that file.
 - Demeteo's page keeps the product's own indigo tokens, under `[data-theme='demeteo']`.
+- Orfeo's page is the white-ground pottery: black line on white, Egyptian blue as the one
+  accent and as a full field for privacy, under `[data-theme='orfeo']`. Its privacy claims
+  were checked in Orfeo's code; check there again before changing one.
 - No resume download, PDF or print layout: removed on purpose, don't add them back.
 
 ## Publishing is public

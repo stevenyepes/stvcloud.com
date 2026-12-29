@@ -21,10 +21,11 @@ interface Props {
   /** 1200 × 630. */
   ogImage?: { src: string; alt: string };
   jsonLd?: object;
-  /** Demeteo's page keeps the product's own colours and type. */
-  theme?: 'demeteo';
+  /** Pages with their own colours and type, see global.css. */
+  theme?: 'demeteo' | 'orfeo';
 }
 const { lang, noindex = false, paths = homePaths, ogType = 'profile', theme } = Astro.props;
+const themeColor = { demeteo: '#08090c', orfeo: '#f2f5f4' };
 const t = useTranslations(lang);
 const title = Astro.props.title ?? t('meta.title');
 const description = Astro.props.description ?? t('meta.description');
@@ -61,8 +62,8 @@ const jsonLd = Astro.props.jsonLd ?? {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={theme === 'demeteo' ? '#08090c' : '#14100e'} />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content={theme ? themeColor[theme] : '#14100e'} />
+    <meta name="color-scheme" content={theme === 'orfeo' ? 'light' : 'dark'} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}

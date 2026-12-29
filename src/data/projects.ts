@@ -9,6 +9,7 @@ export type Figure = 'wheat' | 'labyrinth' | 'river' | 'lyre';
 /** Projects with their own page on the site, and its address in each language. */
 export const projectPages = {
   demeteo: { es: '/proyectos/demeteo', en: '/en/projects/demeteo' },
+  orfeo: { es: '/proyectos/orfeo', en: '/en/projects/orfeo' },
 } satisfies Record<string, L10n>;
 
 export interface PantheonEntry {
@@ -50,6 +51,7 @@ export const pantheon: PantheonEntry[] = [
     name: 'Orfeo',
     lead: true,
     repo: 'orfeo',
+    page: projectPages.orfeo,
     myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
     description: {
       es: 'Asistente de voz para Linux que controla todo el escritorio, en español e inglés. Mueve ventanas, abre apps, dicta, pulsa botones y llena campos por su nombre, responde sobre lo que hay en pantalla y encadena varias acciones en una sola orden. Los modelos de voz, lenguaje y visión corren por defecto en tu propio equipo, así que ni tu voz ni tu pantalla salen de él. Las acciones delicadas piden confirmación.',

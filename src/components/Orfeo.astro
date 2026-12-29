@@ -1,0 +1,186 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { homePath, useTranslations, type Lang } from '../i18n/ui';
+import { projectPages } from '../data/projects';
+import { orfeo as o } from '../data/orfeo';
+import demo from '../assets/orfeo/demo.png';
+import confirm from '../assets/orfeo/confirm.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const paths = projectPages.orfeo;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const og = await getImage({ src: demo, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const poster = await getImage({ src: demo, width: 1600, format: 'webp' });
+const quote = (s: string) => (lang === 'es' ? `«${s}»` : `“${s}”`);
+
+const config = `[privacy.max_trust]
+transcript = "local"
+screenshot = "local"
+clipboard  = "local"
+desktop    = "local"`;
+const commands = `git clone ${o.links.repo}
+cd orfeo
+mise trust && mise install
+mise exec -- uv sync --no-dev --extra cuda  # ${lang === 'es' ? 'o' : 'or'} cpu`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Orfeo',
+      url: abs(paths[lang]),
+      inLanguage: lang,
+      description: o.metaDescription[lang],
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Linux',
+      image: abs(og.src),
+      softwareHelp: { '@type': 'CreativeWork', url: o.links.guide },
+      license: 'https://opensource.org/license/mit',
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      author: { '@type': 'Person', '@id': abs('/#person'), name: 'Steven Yepes', url: abs('/') },
+      sameAs: [o.links.repo],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Steven Yepes', item: abs(homePath(lang)) },
+        { '@type': 'ListItem', position: 2, name: 'Orfeo', item: abs(paths[lang]) },
+      ],
+    },
+  ],
+};
+---
+
+<Base
+  lang={lang}
+  paths={paths}
+  title={o.metaTitle[lang]}
+  description={o.metaDescription[lang]}
+  ogType="website"
+  ogImage={{ src: og.src, alt: o.video.poster[lang] }}
+  jsonLd={jsonLd}
+  theme="orfeo"
+>
+  <Header lang={lang} paths={paths} />
+  <main>
+    <section class="wrap song">
+      <h1>Orfeo</h1>
+      <div>
+        <p class="role">{o.role[lang]}</p>
+        <p class="tagline">{o.tagline[lang]}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#video">{o.actions.video[lang]}</a>
+          <a class="btn" href={o.links.repo}>{o.actions.repo[lang]}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyre-band">
+      <h2 class="sr-only">{o.phrasesTitle[lang]}</h2>
+      {/* A lyre on its side: crossbar on the left, tortoise shell on the right, and a phrase on each string. */}
+      <div class="lyre">
+        <svg class="lyre-arms" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M890 170C760 -40 420 90 0 45M890 830C760 1040 420 910 0 955" />
+        </svg>
+        <svg class="lyre-shell" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path class="body" d="M0 40C120 -10 200 130 200 300S120 610 0 560C22 480 22 120 0 40Z" />
+          <path class="scute" d="M62 118L112 170L112 262L62 300L62 118M62 300L112 338L112 430L62 482L62 300M112 170L160 130M112 262L196 250M112 338L196 350M112 430L160 470M62 118L48 40M62 482L48 560" />
+        </svg>
+        <ol class="strings">
+          {o.phrases.map((p) => (
+            <li>
+              <p class="say">{quote(p.say[lang])}</p>
+              <p class="does">{p.does[lang]}</p>
+              <svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q500 20 1000 20" /></svg>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="wrap lyre-notes">
+        <p>{o.phrasesNote[lang]}</p>
+        <p class="ancient">{o.myth.text[lang]} <span>{o.myth.source[lang]}</span></p>
+      </div>
+    </section>
+
+    <section class="wrap demo" id="video">
+      <div class="demo-head">
+        <h2>{o.video.title[lang]}</h2>
+        <p>{o.video.text[lang]}</p>
+      </div>
+      <div class="demo-frame" data-loading={o.video.loading[lang]}>
+        <video controls playsinline preload="none" poster={poster.src} width="2560" height="1440" src="/orfeo/demo.mp4" aria-label={o.video.poster[lang]}></video>
+        <button class="btn btn-primary" type="button" hidden>{o.video.play[lang]}</button>
+      </div>
+      <p class="meta">{o.video.note[lang]}</p>
+    </section>
+
+    <section class="privacy">
+      <div class="wrap">
+        <div class="privacy-why">
+          <h2>{o.privacy.title[lang]}</h2>
+          <div class="prose">{o.privacy.text.map((p) => <p>{p[lang]}</p>)}</div>
+          <figure>
+            <pre tabindex="0"><code>{config}</code></pre>
+            <figcaption>{o.privacy.configNote[lang]}</figcaption>
+          </figure>
+        </div>
+        <div class="ledger">
+          {[o.privacy.stays, o.privacy.leaves].map((side) => (
+            <div>
+              <h3>{side.title[lang]}</h3>
+              <dl>
+                {side.items.map((i) => (
+                  <div><dt>{i.what[lang]}</dt><dd>{i.how[lang]}</dd></div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap know">
+      <h2>{o.privacy.knowTitle[lang]}</h2>
+      <ul>{o.privacy.know.map((k) => <li>{k[lang]}</li>)}</ul>
+    </section>
+
+    <section class="wrap safety">
+      <div>
+        <h2>{o.safety.title[lang]}</h2>
+        <div class="prose">{o.safety.text.map((p) => <p>{p[lang]}</p>)}</div>
+      </div>
+      <Image src={confirm} alt={o.safety.alt[lang]} widths={[480, 800, 1200]} sizes="(max-width: 880px) 94vw, 600px" />
+    </section>
+
+    <section class="install">
+      <div class="wrap">
+        <div class="install-head">
+          <h2>{o.install.title[lang]}</h2>
+          <p>{o.install.text[lang]}</p>
+        </div>
+        <dl class="specs">
+          {o.install.specs.map((s) => <div><dt>{s.title[lang]}</dt><dd>{s.text[lang]}</dd></div>)}
+        </dl>
+        <pre tabindex="0"><code>{commands}</code></pre>
+        <div class="actions">
+          <a class="btn btn-primary" href={o.links.guide}>{o.actions.guide[lang]}</a>
+          <a class="btn" href={o.links.status}>{o.actions.status[lang]}</a>
+          <a class="btn" href={`${homePath(lang)}#proyectos`}>{t('project.back')}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<script>
+  import '../scripts/orfeo';
+</script>
