@@ -49,12 +49,13 @@ export const pantheon: PantheonEntry[] = [
   {
     name: 'Orfeo',
     lead: true,
+    repo: 'orfeo',
     myth: { es: 'Orfeo, cuya voz movía las piedras', en: 'Orpheus, whose voice moved the stones' },
     description: {
       es: 'Asistente de voz para Linux que controla todo el escritorio, en español e inglés. Mueve ventanas, abre apps, dicta, pulsa botones y llena campos por su nombre, responde sobre lo que hay en pantalla y encadena varias acciones en una sola orden. Los modelos de voz, lenguaje y visión corren por defecto en tu propio equipo, así que ni tu voz ni tu pantalla salen de él. Las acciones delicadas piden confirmación.',
       en: 'Voice assistant for Linux that controls the whole desktop, in Spanish and English. It moves windows, opens apps, takes dictation, presses buttons and fills in fields by name, answers questions about what’s on screen and chains several actions in a single request. The speech, language and vision models run on your own machine by default, so neither your voice nor your screen leaves it. Sensitive actions ask for confirmation.',
     },
-    status: 'private',
+    status: 'active',
     stack: ['Python', 'LLM', 'STT/TTS', 'Hyprland'],
     figure: 'lyre',
   },
